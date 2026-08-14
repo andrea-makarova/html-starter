@@ -1,96 +1,931 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Max UX Research Survey</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f9fafb;
+        }
+        
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #16a34a;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .intro-section {
+            background: #dbeafe;
+            border: 1px solid #7dd3fc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+        
+        .intro-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        
+        .intro-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .country-btn {
+            padding: 16px;
+            border: 2px solid #16a34a;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .country-btn:hover {
+            background: #f0fdf4;
+        }
+        
+        .flag {
+            font-size: 32px;
+        }
+        
+        .requirement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .requirement-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .requirement-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .requirement-label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .qr-container {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        #qrCode {
+            margin: 0 auto;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        .qr-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        
+        .qr-url {
+            font-size: 12px;
+            color: #9ca3af;
+            font-family: monospace;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            word-break: break-all;
+        }
+        
+        .instruction-box {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .instruction-box ol {
+            margin-left: 20px;
+        }
+        
+        .instruction-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .task-counter {
+            font-size: 13px;
+            color: #6b7280;
+            background: #dcfce7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        
+        .form-section {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .radio-item input {
+            cursor: pointer;
+        }
+        
+        .steps-container {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+        }
+        
+        .step-input-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .step-number {
+            font-weight: 600;
+            color: #6b7280;
+            min-width: 24px;
+        }
+        
+        .step-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        
+        .help-link {
+            color: #2563eb;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #16a34a;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #15803d;
+        }
+        
+        .btn-secondary {
+            background: white;
+            border: 2px solid #16a34a;
+            color: #16a34a;
+        }
+        
+        .btn-secondary:hover {
+            background: #f0fdf4;
+        }
+        
+        .success-screen {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        
+        .success-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #16a34a;
+            margin-bottom: 16px;
+        }
+        
+        .success-text {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .modal-example {
+            margin: 16px 0;
+            padding: 12px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .example-list {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+        
+        .example-list li {
+            margin-bottom: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Country Selection Screen -->
+    <div id="countryScreen" class="screen active">
+        <div class="container">
+            <div class="header">
+                <h1>Dr. Max</h1>
+                <p>UX Research Test</p>
+            </div>
+            
+            <div class="intro-section">
+                <div class="intro-title" id="introTitle">Where are you from?</div>
+                <div class="intro-text" id="introText">We're conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about 15 minutes and is completely anonymous.</div>
+            </div>
+            
+            <div style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">Select your country:</div>
+            
+            <div class="country-grid" id="countryGrid"></div>
+        </div>
+    </div>
+
+    <!-- Requirements Screen -->
+    <div id="requirementsScreen" class="screen">
+        <div class="container">
+            <div class="header">
+                <h1 id="reqTitle">Co budete potřebovat</h1>
+                <p id="reqSubtitle">Příprava na test</p>
+            </div>
+            
+            <div class="requirement-grid">
+                <div class="requirement-card">
+                    <div class="requirement-icon">📱</div>
+                    <div class="requirement-label" id="reqMobile">Mobilní telefon</div>
+                </div>
+                <div class="requirement-card">
+                    <div class="requirement-icon">💻</div>
+                    <div class="requirement-label" id="reqComputer">Počítač</div>
+                </div>
+                <div class="requirement-card">
+                    <div class="requirement-icon">⏱️</div>
+                    <div class="requirement-label" id="reqTime">15 minut</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToScreen('countryScreen')">Zpět</button>
+                <button class="btn-primary" onclick="goToScreen('qrScreen')">Pokračovat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Screen -->
+    <div id="qrScreen" class="screen">
+        <div class="container">
+            <div class="header">
+                <h1 id="qrTitle">Příprava</h1>
+                <p id="qrSubtitle">Na mobilu naskenuj fotoaparátem:</p>
+            </div>
+            
+            <div class="qr-container">
+                <div id="qrCode"></div>
+                <div class="qr-label" id="qrLabel">QR kód vytvořený pro:</div>
+                <div class="qr-url" id="qrUrl">https://yourapp.com</div>
+            </div>
+            
+            <div class="instruction-box" id="instructionsBox">
+                <ol id="instructionsList"></ol>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToScreen('requirementsScreen')">Zpět</button>
+                <button class="btn-primary" onclick="goToFormScreen()">Začít test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Screen -->
+    <div id="formScreen" class="screen">
+        <div class="container">
+            <div class="task-counter" id="taskCounter">1 / 3</div>
+            <h1 id="taskTitle" style="font-size: 24px; font-weight: 700; color: #16a34a; margin-bottom: 8px;">Úkol 1</h1>
+            <p id="taskDesc" style="font-size: 16px; color: #6b7280; margin-bottom: 24px;">Task description</p>
+            
+            <div class="form-section">
+                <label class="form-label" id="labelCompleted">Podařilo se mi úkol dokončit?</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="completed" value="yes">
+                        <span id="optYes">Ano, podařilo</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="completed" value="no">
+                        <span id="optNo">Ne, nepodařilo</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="completed" value="unsure">
+                        <span id="optUnsure">Nejsem si jistý</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">
+                    <span id="labelSteps">Jakými kroky jsem postupoval/a:</span>
+                    <a class="help-link" onclick="showHelp()">Jak vyplnit?</a>
+                </label>
+                <div class="steps-container" id="stepsContainer"></div>
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label" id="labelDifficulty">Jaká to byla?</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="difficulty" value="easy">
+                        <span id="optEasy">Snadné</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="difficulty" value="medium">
+                        <span id="optMedium">Matoucí</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="difficulty" value="difficult">
+                        <span id="optDifficult">Dlouhé</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="difficulty" value="fast">
+                        <span id="optFast">Rychlé</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToScreen('qrScreen')">Zpět</button>
+                <button class="btn-primary" id="nextBtn" onclick="nextTask()">Další</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="screen">
+        <div class="container success-screen">
+            <div class="success-icon">✓</div>
+            <div class="success-title" id="thankYou">To je vše, moc děkujeme!</div>
+            <p class="success-text" id="submitted">Vaše odpovědi byly úspěšně odeslány.</p>
+            <button class="btn-primary" onclick="goToScreen('countryScreen')">Zpět na začátek</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="helpTitle">Jak vyplnit kroky</h2>
+            <div class="modal-example">
+                <strong id="helpExample">Příklad úkolu: "Přihlaste se na webové stránky."</strong>
+            </div>
+            <div style="margin-top: 16px;">
+                <p style="font-size: 14px; margin-bottom: 12px; font-weight: 500;"><strong id="helpStepsLabel">Jakými kroky jsem postupoval/a:</strong></p>
+                <ol class="example-list" id="helpStepsList">
+                    <li>Otevřel jsem aplikaci</li>
+                </ol>
+            </div>
+            <button class="btn-primary" style="margin-top: 24px;" onclick="closeHelp()">Zavřít</button>
+        </div>
+    </div>
+
+    <script>
+        // YOUR GOOGLE APPS SCRIPT URL
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtzKRufkyWq79o0Qb334erpIfzJhmT1MZrxf4N705am6tEXzw_s6oSFMN-Ysa2Fl8-TA/exec';
+
+        const countries = [
+            { code: 'sk', name: 'Slovensko', flag: '🇸🇰' },
+            { code: 'cs', name: 'Česká republika', flag: '🇨🇿' },
+            { code: 'ro', name: 'România', flag: '🇷🇴' },
+            { code: 'pl', name: 'Polska', flag: '🇵🇱' },
+            { code: 'it', name: 'Italia', flag: '🇮🇹' },
+        ];
+
+        const translations = {
+            sk: {
+                introTitle: 'Kde ste z?',
+                introText: 'Robíme výskum o online lekárni Dr. Max, aby sme pochopili, ako používatelia hľadajú a kupujú produkty. Vaša spätná väzba nám pomáha zlepšiť skúsenosť. Test trvá približne 15 minút a je úplne anonymný.',
+                reqTitle: 'Čo budete potrebovať',
+                reqSubtitle: 'Príprava na test',
+                reqMobile: 'Mobilný telefón',
+                reqComputer: 'Počítač',
+                reqTime: '15 minút',
+                prepTitle: 'Príprava',
+                prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
+                qrLabel: 'QR kód vytvorený pre:',
+                instructions: ['Na počítači si prečítaj pokyny úlohy', 'Na mobile sa pokus úlohu vyriešiť', 'Na počítači zapíš výsledok', 'Pokračuj na ďalšiu úlohu'],
+                tasks: [
+                    { title: 'Úloha 1 - Hľadanie na mobile', desc: 'Pomocou vyhľadávania nájdi Ibalgin 200mg a pridaj dva do košíka' },
+                    { title: 'Úloha 2 - Hľadanie na mobile', desc: 'Nájdi informácie o produktoch z rady "Vichy Liftactiv"' },
+                    { title: 'Úloha 3 - Hľadanie na mobile', desc: 'Nájdi informácie o Benefitných poukazech. Použi hľadání.' }
+                ],
+                labelCompleted: 'Podarilo sa mi úlohu dokončiť?',
+                optYes: 'Áno, podarilo',
+                optNo: 'Nie, nepodarilo',
+                optUnsure: 'Nie som si istý',
+                labelSteps: 'Aké kroky som vykonala:',
+                labelDifficulty: 'Ako to bolo?',
+                optEasy: 'Ľahké',
+                optMedium: 'Zmätočné',
+                optDifficult: 'Dlhé',
+                optFast: 'Rýchle',
+                helpExample: 'Príklad úlohy: "Prihláste sa na webovú stránku."',
+                exampleSteps: ['Otvorila som aplikáciu', 'Klikla som na ikonu profilu v rohu', 'Otvorilo sa okno, ale neboli tu ponuky na prihlásenie', 'Klikla som na registráciu a vyplnila formulár', 'Po skončení registrácie som bola prihlásená'],
+                btnClose: 'Zavrieť',
+                btnStart: 'Začať test',
+                btnNext: 'Ďalší',
+                btnSubmit: 'Poslať',
+                thankYou: 'To je všetko, moc ďakujeme!',
+                submitted: 'Vaše odpovede boli úspešne odoslané.'
+            },
+            cs: {
+                introTitle: 'Odkud jste?',
+                introText: 'Provádíme výzkum lékárny Dr. Max online, abychom porozuměli tomu, jak uživatelé hledají a kupují produkty. Vaše zpětná vazba nám pomáhá zlepšit zkušenost. Test trvá přibližně 15 minut a je zcela anonymní.',
+                reqTitle: 'Co budete potřebovat',
+                reqSubtitle: 'Příprava na test',
+                reqMobile: 'Mobilní telefon',
+                reqComputer: 'Počítač',
+                reqTime: '15 minut',
+                prepTitle: 'Příprava',
+                prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
+                qrLabel: 'QR kód vytvořený pro:',
+                instructions: ['Na počítači si přečteš zadání úkolu', 'Na mobilu se pokusíš úkol vyřešit', 'Na počítači zapíšeš výsledek', 'Pokračuješ na další úkol'],
+                tasks: [
+                    { title: 'Úkol 1 - Vyhledávání v mobilu', desc: 'Pomocí hledání najdi Ibalgin 200mg a přidej dva do košíku' },
+                    { title: 'Úkol 2 - Vyhledávání v mobilu', desc: 'Najděte informace o produktech z řady "Vichy Liftactiv"' },
+                    { title: 'Úkol 3 - Vyhledávání v mobilu', desc: 'Najděte informace o Benefitních poukazech. Použijte hledání.' }
+                ],
+                labelCompleted: 'Podařilo se mi úkol dokončit?',
+                optYes: 'Ano, podařilo',
+                optNo: 'Ne, nepodařilo',
+                optUnsure: 'Nejsem si jistý',
+                labelSteps: 'Jakými kroky jsem postupoval/a:',
+                labelDifficulty: 'Jaká to byla?',
+                optEasy: 'Snadné',
+                optMedium: 'Matoucí',
+                optDifficult: 'Dlouhé',
+                optFast: 'Rychlé',
+                helpExample: 'Příklad úkolu: "Přihlaste se na webové stránky."',
+                exampleSteps: ['Jsem si aplikaci otevřel', 'Kliknul jsem na ikonu profilu v rohu', 'Otevřelo se okno, ale nebyly tam nabídky přihlášení', 'Kliknul jsem na registraci a vyplnil jsem formulář', 'Po skončení registrace jsem se přihlásil'],
+                btnClose: 'Zavřít',
+                btnStart: 'Začít test',
+                btnNext: 'Další',
+                btnSubmit: 'Odeslat',
+                thankYou: 'To je vše, moc děkujeme!',
+                submitted: 'Vaše odpovědi byly úspěšně odeslány.'
+            },
+            ro: {
+                introTitle: 'De unde ești?',
+                introText: 'Realizăm o cercetare cu privire la farmacie online Dr. Max pentru a înțelege cum utilizatorii caută și cumpără produse. Feedback-ul dvs. ne ajută să îmbunătățim experiența. Testul durează aproximativ 15 minute și este complet anonim.',
+                reqTitle: 'Ce vei avea nevoie',
+                reqSubtitle: 'Pregătire pentru test',
+                reqMobile: 'Telefon mobil',
+                reqComputer: 'Calculator',
+                reqTime: '15 minute',
+                prepTitle: 'Pregătire',
+                prepSubtitle: 'Pe telefon scaneaza cu camera foto:',
+                qrLabel: 'Cod QR generat pentru:',
+                instructions: ['Pe calculator citește instrucțiunile sarcinii', 'Pe telefon încearcă să rezolvi sarcina', 'Pe calculator notează rezultatul', 'Continuă la următoarea sarcină'],
+                tasks: [
+                    { title: 'Sarcina 1 - Căutare pe telefon', desc: 'Folosind căutarea, găsește Ibalgin 200mg și adaugă doi în coș' },
+                    { title: 'Sarcina 2 - Căutare pe telefon', desc: 'Găsește informații despre produsele din linia "Vichy Liftactiv"' },
+                    { title: 'Sarcina 3 - Căutare pe telefon', desc: 'Găsește informații despre voucherele Benefitare. Folosește căutarea.' }
+                ],
+                labelCompleted: 'Am reușit să termin sarcina?',
+                optYes: 'Da, am reușit',
+                optNo: 'Nu, nu am reușit',
+                optUnsure: 'Nu sunt sigur',
+                labelSteps: 'Pașii pe care i-am urmat:',
+                labelDifficulty: 'Cum a fost?',
+                optEasy: 'Ușor',
+                optMedium: 'Confuz',
+                optDifficult: 'Lung',
+                optFast: 'Rapid',
+                helpExample: 'Exemplu de sarcină: "Autentifică-te pe site-ul web."',
+                exampleSteps: ['Am deschis aplicația', 'Am apăsat pe iconă de profil în colț', 'S-a deschis o fereastră, dar nu au existat opțiuni de autentificare', 'Am apăsat pe înregistrare și am completat formularul', 'După finalizarea înregistrării, m-am autentificat'],
+                btnClose: 'Inchide',
+                btnStart: 'Începe testul',
+                btnNext: 'Următorul',
+                btnSubmit: 'Trimite',
+                thankYou: 'Asta-i tot, vă mulțumim!',
+                submitted: 'Răspunsurile tale au fost trimise cu succes.'
+            },
+            pl: {
+                introTitle: 'Skąd jesteś?',
+                introText: 'Prowadzimy badania dotyczące apteki internetowej Dr. Max, aby zrozumieć, jak użytkownicy szukają i kupują produkty. Twoja opinia pomaga nam poprawiać doświadczenie. Test trwa około 15 minut i jest całkowicie anonimowy.',
+                reqTitle: 'Co będziesz potrzebować',
+                reqSubtitle: 'Przygotowanie do testu',
+                reqMobile: 'Telefon komórkowy',
+                reqComputer: 'Komputer',
+                reqTime: '15 minut',
+                prepTitle: 'Przygotowanie',
+                prepSubtitle: 'Na telefonie zeskanuj kamerą:',
+                qrLabel: 'Kod QR wygenerowany dla:',
+                instructions: ['Na komputerze przeczytaj polecenie zadania', 'Na telefonie spróbuj rozwiązać zadanie', 'Na komputerze zapisz wynik', 'Przejdź do następnego zadania'],
+                tasks: [
+                    { title: 'Zadanie 1 - Wyszukiwanie na telefonie', desc: 'Korzystając z wyszukiwania, znajdź Ibalgin 200mg i dodaj dwa do koszyka' },
+                    { title: 'Zadanie 2 - Wyszukiwanie na telefonie', desc: 'Znajdź informacje o produktach z linii "Vichy Liftactiv"' },
+                    { title: 'Zadanie 3 - Wyszukiwanie na telefonie', desc: 'Znajdź informacje o voucherach promocyjnych. Użyj wyszukiwania.' }
+                ],
+                labelCompleted: 'Czy udało mi się ukończyć zadanie?',
+                optYes: 'Tak, udało się',
+                optNo: 'Nie, nie udało się',
+                optUnsure: 'Nie jestem pewny',
+                labelSteps: 'Jakie kroki wykonałem:',
+                labelDifficulty: 'Jak to było?',
+                optEasy: 'Łatwe',
+                optMedium: 'Mylące',
+                optDifficult: 'Długie',
+                optFast: 'Szybkie',
+                helpExample: 'Przykład zadania: "Zaloguj się na stronie internetowej."',
+                exampleSteps: ['Otworzyłem aplikację', 'Kliknąłem na ikonę profilu w rogu', 'Otworzyło się okno, ale nie było opcji logowania', 'Kliknąłem na rejestrację i wypełniłem formularz', 'Po zakończeniu rejestracji byłem zalogowany'],
+                btnClose: 'Zamknij',
+                btnStart: 'Rozpocznij test',
+                btnNext: 'Następny',
+                btnSubmit: 'Wyślij',
+                thankYou: 'To wszystko, dziękuję!',
+                submitted: 'Twoje odpowiedzi zostały pomyślnie wysłane.'
+            },
+            it: {
+                introTitle: 'Da dove vieni?',
+                introText: 'Stiamo conducendo una ricerca sulla farmacia online Dr. Max per capire come gli utenti cercano e acquistano prodotti. I tuoi commenti ci aiutano a migliorare l\'esperienza. Il test dura circa 15 minuti ed è completamente anonimo.',
+                reqTitle: 'Di cosa avrai bisogno',
+                reqSubtitle: 'Preparazione per il test',
+                reqMobile: 'Telefono cellulare',
+                reqComputer: 'Computer',
+                reqTime: '15 minuti',
+                prepTitle: 'Preparazione',
+                prepSubtitle: 'Sul cellulare scannerizza con la fotocamera:',
+                qrLabel: 'Codice QR generato per:',
+                instructions: ['Sul computer leggi le istruzioni del compito', 'Sul cellulare prova a completare il compito', 'Sul computer scrivi il risultato', 'Procedi al compito successivo'],
+                tasks: [
+                    { title: 'Compito 1 - Ricerca sul cellulare', desc: 'Usando la ricerca, trova Ibalgin 200mg e aggiungi due al carrello' },
+                    { title: 'Compito 2 - Ricerca sul cellulare', desc: 'Trova informazioni sui prodotti della linea "Vichy Liftactiv"' },
+                    { title: 'Compito 3 - Ricerca sul cellulare', desc: 'Trova informazioni sui buoni vantaggi. Usa la ricerca.' }
+                ],
+                labelCompleted: 'Sono riuscito a completare il compito?',
+                optYes: 'Sì, sono riuscito',
+                optNo: 'No, non sono riuscito',
+                optUnsure: 'Non sono sicuro',
+                labelSteps: 'I passaggi che ho seguito:',
+                labelDifficulty: 'Com\'è stato?',
+                optEasy: 'Facile',
+                optMedium: 'Confuso',
+                optDifficult: 'Lungo',
+                optFast: 'Veloce',
+                helpExample: 'Esempio di compito: "Accedi al sito web."',
+                exampleSteps: ['Ho aperto l\'app', 'Ho toccato l\'icona del profilo nell\'angolo', 'Si è aperta una finestra, ma non c\'era l\'opzione di accesso', 'Ho fatto clic su registra e ho compilato il modulo', 'Dopo la registrazione ero connesso'],
+                btnClose: 'Chiudi',
+                btnStart: 'Inizia il test',
+                btnNext: 'Successivo',
+                btnSubmit: 'Invia',
+                thankYou: 'Questo è tutto, grazie mille!',
+                submitted: 'Le tue risposte sono state inviate con successo.'
+            }
+        };
+
+        let currentLang = 'cs';
+        let currentTask = 0;
+        let formData = {};
+
+        function t(lang) {
+            return translations[lang] || translations.cs;
+        }
+
+        function initCountryGrid() {
+            const grid = document.getElementById('countryGrid');
+            grid.innerHTML = countries.map(country => `
+                <button class="country-btn" onclick="selectCountry('${country.code}')">
+                    <span class="flag">${country.flag}</span>
+                    <span>${country.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectCountry(lang) {
+            currentLang = lang;
+            currentTask = 0;
+            formData = {};
+            updateLanguage();
+            goToScreen('requirementsScreen');
+        }
+
+        function updateLanguage() {
+            const trans = t(currentLang);
+            document.getElementById('introTitle').textContent = trans.introTitle;
+            document.getElementById('introText').textContent = trans.introText;
+            document.getElementById('reqTitle').textContent = trans.reqTitle;
+            document.getElementById('reqSubtitle').textContent = trans.reqSubtitle;
+            document.getElementById('reqMobile').textContent = trans.reqMobile;
+            document.getElementById('reqComputer').textContent = trans.reqComputer;
+            document.getElementById('reqTime').textContent = trans.reqTime;
+            document.getElementById('qrTitle').textContent = trans.prepTitle;
+            document.getElementById('qrSubtitle').textContent = trans.prepSubtitle;
+            document.getElementById('qrLabel').textContent = trans.qrLabel;
+            
+            const instrList = document.getElementById('instructionsList');
+            instrList.innerHTML = trans.instructions.map(instr => `<li>${instr}</li>`).join('');
+            
+            document.getElementById('labelCompleted').textContent = trans.labelCompleted;
+            document.getElementById('optYes').textContent = trans.optYes;
+            document.getElementById('optNo').textContent = trans.optNo;
+            document.getElementById('optUnsure').textContent = trans.optUnsure;
+            document.getElementById('labelSteps').textContent = trans.labelSteps;
+            document.getElementById('labelDifficulty').textContent = trans.labelDifficulty;
+            document.getElementById('optEasy').textContent = trans.optEasy;
+            document.getElementById('optMedium').textContent = trans.optMedium;
+            document.getElementById('optDifficult').textContent = trans.optDifficult;
+            document.getElementById('optFast').textContent = trans.optFast;
+            document.getElementById('thankYou').textContent = trans.thankYou;
+            document.getElementById('submitted').textContent = trans.submitted;
+            
+            document.getElementById('helpTitle').textContent = trans.helpExample.split(':')[0];
+            document.getElementById('helpExample').textContent = trans.helpExample;
+            document.getElementById('helpStepsLabel').textContent = trans.labelSteps;
+            
+            const helpList = document.getElementById('helpStepsList');
+            helpList.innerHTML = trans.exampleSteps.map(step => `<li>${step}</li>`).join('');
+        }
+
+        function goToFormScreen() {
+            currentTask = 0;
+            goToScreen('formScreen');
+            updateFormUI();
+        }
+
+        function updateFormUI() {
+            const trans = t(currentLang);
+            const task = trans.tasks[currentTask];
+            
+            document.getElementById('taskCounter').textContent = `${currentTask + 1} / ${trans.tasks.length}`;
+            document.getElementById('taskTitle').textContent = task.title;
+            document.getElementById('taskDesc').textContent = task.desc;
+            document.getElementById('nextBtn').textContent = currentTask === trans.tasks.length - 1 ? trans.btnSubmit : trans.btnNext;
+            
+            const stepsContainer = document.getElementById('stepsContainer');
+            stepsContainer.innerHTML = [1, 2, 3, 4, 5].map(num => `
+                <div class="step-input-wrapper">
+                    <span class="step-number">${num}.</span>
+                    <input type="text" class="step-input" placeholder="Krok ${num}...">
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        }
+
+        function nextTask() {
+            const trans = t(currentLang);
+            const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
+            const completed = document.querySelector('input[name="completed"]:checked')?.value;
+            const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+            
+            formData[`task_${currentTask}_completed`] = completed;
+            formData[`task_${currentTask}_steps`] = steps;
+            formData[`task_${currentTask}_difficulty`] = difficulty;
+            
+            if (currentTask < trans.tasks.length - 1) {
+                currentTask++;
+                updateFormUI();
+            } else {
+                submitForm();
+            }
+        }
+
+        async function submitForm() {
+            try {
+                const trans = t(currentLang);
+                const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
+                const completed = document.querySelector('input[name="completed"]:checked')?.value;
+                const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+                
+                formData[`task_${currentTask}_completed`] = completed;
+                formData[`task_${currentTask}_steps`] = steps;
+                formData[`task_${currentTask}_difficulty`] = difficulty;
+                
+                const dataToSubmit = {
+                    timestamp: new Date().toISOString(),
+                    language: currentLang,
+                    country: currentLang,
+                    task_0_completed: formData.task_0_completed || '',
+                    task_0_steps: formData.task_0_steps || [],
+                    task_0_difficulty: formData.task_0_difficulty || '',
+                    task_1_completed: formData.task_1_completed || '',
+                    task_1_steps: formData.task_1_steps || [],
+                    task_1_difficulty: formData.task_1_difficulty || '',
+                    task_2_completed: formData.task_2_completed || '',
+                    task_2_steps: formData.task_2_steps || [],
+                    task_2_difficulty: formData.task_2_difficulty || ''
+                };
+
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(dataToSubmit)
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    goToScreen('successScreen');
+                    setTimeout(() => goToScreen('countryScreen'), 3000);
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Error submitting data: ' + error.message);
+            }
+        }
+
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showHelp() {
+            document.getElementById('helpModal').classList.add('active');
+        }
+
+        function closeHelp() {
+            document.getElementById('helpModal').classList.remove('active');
+        }
+
+        function generateQRCode() {
+            const qrUrl = window.location.href.split('?')[0] + '?lang=' + currentLang;
+            document.getElementById('qrUrl').textContent = qrUrl;
+            
+            const qrDiv = document.getElementById('qrCode');
+            qrDiv.innerHTML = '';
+            new QRCode(qrDiv, {
+                text: qrUrl,
+                width: 180,
+                height: 180,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        window.addEventListener('load', () => {
+            initCountryGrid();
+            
+            // Handle lang parameter
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('lang');
+            if (lang && translations[lang]) {
+                currentLang = lang;
+                updateLanguage();
+                generateQRCode();
+                goToScreen('formScreen');
+                updateFormUI();
+            }
+        });
+
+        // Generate QR code when going to QR screen
+        document.getElementById('qrScreen')?.addEventListener('click', () => {
+            setTimeout(generateQRCode, 100);
+        });
+    </script>
+</body>
 </html>
