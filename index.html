@@ -11,24 +11,20 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #f9fafb;
         }
-        
         .screen {
             display: none;
             min-height: 100vh;
             padding: 24px;
         }
-        
         .screen.active {
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-        
         .container {
             max-width: 800px;
             margin: 0 auto;
@@ -37,24 +33,20 @@
             padding: 32px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
-        
         .header {
             text-align: center;
             margin-bottom: 32px;
         }
-        
         .header h1 {
             font-size: 32px;
             font-weight: 700;
             color: #16a34a;
             margin-bottom: 8px;
         }
-        
         .header p {
             font-size: 14px;
             color: #6b7280;
         }
-        
         .intro-section {
             background: #dbeafe;
             border: 1px solid #7dd3fc;
@@ -62,27 +54,23 @@
             padding: 20px;
             margin-bottom: 28px;
         }
-        
         .intro-title {
             font-size: 18px;
             font-weight: 600;
             color: #1f2937;
             margin-bottom: 12px;
         }
-        
         .intro-text {
             font-size: 14px;
             line-height: 1.6;
             color: #1f2937;
         }
-        
         .country-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             gap: 12px;
             margin-bottom: 24px;
         }
-        
         .country-btn {
             padding: 16px;
             border: 2px solid #16a34a;
@@ -97,22 +85,18 @@
             font-weight: 600;
             transition: all 0.2s;
         }
-        
         .country-btn:hover {
             background: #f0fdf4;
         }
-        
         .flag {
             font-size: 32px;
         }
-        
         .requirement-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 16px;
             margin-bottom: 32px;
         }
-        
         .requirement-card {
             background: white;
             border: 1px solid #e5e7eb;
@@ -120,17 +104,14 @@
             padding: 20px;
             text-align: center;
         }
-        
         .requirement-icon {
             font-size: 48px;
             margin-bottom: 12px;
         }
-        
         .requirement-label {
             font-size: 16px;
             font-weight: 600;
         }
-        
         .qr-container {
             background: #f9fafb;
             border: 1px solid #e5e7eb;
@@ -139,19 +120,16 @@
             text-align: center;
             margin-bottom: 24px;
         }
-        
         #qrCode {
             margin: 0 auto;
             display: block;
             margin-bottom: 16px;
         }
-        
         .qr-label {
             font-size: 13px;
             color: #6b7280;
             margin-bottom: 8px;
         }
-        
         .qr-url {
             font-size: 12px;
             color: #9ca3af;
@@ -161,7 +139,6 @@
             border-radius: 6px;
             word-break: break-all;
         }
-        
         .instruction-box {
             background: #dcfce7;
             border: 1px solid #86efac;
@@ -169,16 +146,13 @@
             padding: 16px;
             margin-bottom: 20px;
         }
-        
         .instruction-box ol {
             margin-left: 20px;
         }
-        
         .instruction-box li {
             margin-bottom: 8px;
             font-size: 14px;
         }
-        
         .task-counter {
             font-size: 13px;
             color: #6b7280;
@@ -188,11 +162,9 @@
             display: inline-block;
             margin-bottom: 16px;
         }
-        
         .form-section {
             margin-bottom: 24px;
         }
-        
         .form-label {
             display: block;
             font-size: 16px;
@@ -200,13 +172,11 @@
             margin-bottom: 12px;
             color: #1f2937;
         }
-        
         .radio-group {
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
         }
-        
         .radio-item {
             display: flex;
             align-items: center;
@@ -214,31 +184,26 @@
             cursor: pointer;
             font-size: 14px;
         }
-        
         .radio-item input {
             cursor: pointer;
         }
-        
         .steps-container {
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 6px;
             padding: 16px;
         }
-        
         .step-input-wrapper {
             display: flex;
             gap: 8px;
             align-items: center;
             margin-bottom: 8px;
         }
-        
         .step-number {
             font-weight: 600;
             color: #6b7280;
             min-width: 24px;
         }
-        
         .step-input {
             flex: 1;
             padding: 10px 12px;
@@ -247,7 +212,6 @@
             font-family: inherit;
             font-size: 14px;
         }
-        
         .help-link {
             color: #2563eb;
             cursor: pointer;
@@ -255,7 +219,6 @@
             font-size: 14px;
             margin-left: 12px;
         }
-        
         .button-group {
             display: flex;
             gap: 12px;
@@ -263,7 +226,6 @@
             margin-top: 32px;
             flex-wrap: wrap;
         }
-        
         button {
             padding: 10px 24px;
             border: none;
@@ -273,54 +235,44 @@
             font-weight: 600;
             transition: all 0.3s;
         }
-        
         .btn-primary {
             background: #16a34a;
             color: white;
         }
-        
         .btn-primary:hover {
             background: #15803d;
         }
-        
         .btn-primary:disabled {
             background: #9ca3af;
             cursor: not-allowed;
         }
-        
         .btn-secondary {
             background: white;
             border: 2px solid #16a34a;
             color: #16a34a;
         }
-        
         .btn-secondary:hover {
             background: #f0fdf4;
         }
-        
         .success-screen {
             text-align: center;
             padding: 60px 20px;
         }
-        
         .success-icon {
             font-size: 64px;
             margin-bottom: 16px;
         }
-        
         .success-title {
             font-size: 32px;
             font-weight: 700;
             color: #16a34a;
             margin-bottom: 16px;
         }
-        
         .success-text {
             font-size: 16px;
             color: #6b7280;
             margin-bottom: 24px;
         }
-        
         .modal {
             display: none;
             position: fixed;
@@ -334,11 +286,9 @@
             align-items: center;
             padding: 20px;
         }
-        
         .modal.active {
             display: flex;
         }
-        
         .modal-content {
             background: white;
             border-radius: 12px;
@@ -347,13 +297,11 @@
             max-height: 80vh;
             overflow-y: auto;
         }
-        
         .modal-title {
             font-size: 20px;
             font-weight: 700;
             margin-bottom: 16px;
         }
-        
         .modal-example {
             margin: 16px 0;
             padding: 12px;
@@ -361,12 +309,10 @@
             border-radius: 6px;
             font-size: 14px;
         }
-        
         .example-list {
             margin-left: 20px;
             margin-top: 12px;
         }
-        
         .example-list li {
             margin-bottom: 8px;
             font-size: 13px;
@@ -375,33 +321,27 @@
     </style>
 </head>
 <body>
-    <!-- Country Selection Screen -->
     <div id="countryScreen" class="screen active">
         <div class="container">
             <div class="header">
                 <h1>Dr. Max</h1>
                 <p>UX Research Test</p>
             </div>
-            
             <div class="intro-section">
                 <div class="intro-title" id="introTitle">Where are you from?</div>
                 <div class="intro-text" id="introText">We're conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about 15 minutes and is completely anonymous.</div>
             </div>
-            
             <div style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">Select your country:</div>
-            
             <div class="country-grid" id="countryGrid"></div>
         </div>
     </div>
 
-    <!-- Requirements Screen -->
     <div id="requirementsScreen" class="screen">
         <div class="container">
             <div class="header">
                 <h1 id="reqTitle">Co budete potřebovat</h1>
                 <p id="reqSubtitle">Příprava na test</p>
             </div>
-            
             <div class="requirement-grid">
                 <div class="requirement-card">
                     <div class="requirement-icon">📱</div>
@@ -416,7 +356,6 @@
                     <div class="requirement-label" id="reqTime">15 minut</div>
                 </div>
             </div>
-            
             <div class="button-group">
                 <button class="btn-secondary" onclick="goToScreen('countryScreen')">Zpět</button>
                 <button class="btn-primary" onclick="goToScreen('qrScreen')">Pokračovat</button>
@@ -424,24 +363,20 @@
         </div>
     </div>
 
-    <!-- QR Code Screen -->
     <div id="qrScreen" class="screen">
         <div class="container">
             <div class="header">
                 <h1 id="qrTitle">Příprava</h1>
                 <p id="qrSubtitle">Na mobilu naskenuj fotoaparátem:</p>
             </div>
-            
             <div class="qr-container">
                 <div id="qrCode"></div>
                 <div class="qr-label" id="qrLabel">QR kód vytvořený pro:</div>
                 <div class="qr-url" id="qrUrl">https://yourapp.com</div>
             </div>
-            
             <div class="instruction-box" id="instructionsBox">
                 <ol id="instructionsList"></ol>
             </div>
-            
             <div class="button-group">
                 <button class="btn-secondary" onclick="goToScreen('requirementsScreen')">Zpět</button>
                 <button class="btn-primary" onclick="goToFormScreen()">Začít test</button>
@@ -449,7 +384,6 @@
         </div>
     </div>
 
-    <!-- Form Screen -->
     <div id="formScreen" class="screen">
         <div class="container">
             <div class="task-counter" id="taskCounter">1 / 3</div>
@@ -459,48 +393,24 @@
             <div class="form-section">
                 <label class="form-label" id="labelCompleted">Podařilo se mi úkol dokončit?</label>
                 <div class="radio-group">
-                    <label class="radio-item">
-                        <input type="radio" name="completed" value="yes">
-                        <span id="optYes">Ano, podařilo</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="completed" value="no">
-                        <span id="optNo">Ne, nepodařilo</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="completed" value="unsure">
-                        <span id="optUnsure">Nejsem si jistý</span>
-                    </label>
+                    <label class="radio-item"><input type="radio" name="completed" value="yes"><span id="optYes">Ano, podařilo</span></label>
+                    <label class="radio-item"><input type="radio" name="completed" value="no"><span id="optNo">Ne, nepodařilo</span></label>
+                    <label class="radio-item"><input type="radio" name="completed" value="unsure"><span id="optUnsure">Nejsem si jistý</span></label>
                 </div>
             </div>
             
             <div class="form-section">
-                <label class="form-label">
-                    <span id="labelSteps">Jakými kroky jsem postupoval/a:</span>
-                    <a class="help-link" onclick="showHelp()">Jak vyplnit?</a>
-                </label>
+                <label class="form-label"><span id="labelSteps">Jakými kroky jsem postupoval/a:</span> <a class="help-link" onclick="showHelp()">Jak vyplnit?</a></label>
                 <div class="steps-container" id="stepsContainer"></div>
             </div>
             
             <div class="form-section">
                 <label class="form-label" id="labelDifficulty">Jaká to byla?</label>
                 <div class="radio-group">
-                    <label class="radio-item">
-                        <input type="radio" name="difficulty" value="easy">
-                        <span id="optEasy">Snadné</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="difficulty" value="medium">
-                        <span id="optMedium">Matoucí</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="difficulty" value="difficult">
-                        <span id="optDifficult">Dlouhé</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="difficulty" value="fast">
-                        <span id="optFast">Rychlé</span>
-                    </label>
+                    <label class="radio-item"><input type="radio" name="difficulty" value="easy"><span id="optEasy">Snadné</span></label>
+                    <label class="radio-item"><input type="radio" name="difficulty" value="medium"><span id="optMedium">Matoucí</span></label>
+                    <label class="radio-item"><input type="radio" name="difficulty" value="difficult"><span id="optDifficult">Dlouhé</span></label>
+                    <label class="radio-item"><input type="radio" name="difficulty" value="fast"><span id="optFast">Rychlé</span></label>
                 </div>
             </div>
             
@@ -511,7 +421,6 @@
         </div>
     </div>
 
-    <!-- Success Screen -->
     <div id="successScreen" class="screen">
         <div class="container success-screen">
             <div class="success-icon">✓</div>
@@ -521,73 +430,30 @@
         </div>
     </div>
 
-    <!-- Help Modal -->
     <div id="helpModal" class="modal">
         <div class="modal-content">
             <h2 class="modal-title" id="helpTitle">Jak vyplnit kroky</h2>
-            <div class="modal-example">
-                <strong id="helpExample">Příklad úkolu: "Přihlaste se na webové stránky."</strong>
-            </div>
+            <div class="modal-example"><strong id="helpExample">Příklad úkolu: "Přihlaste se na webové stránky."</strong></div>
             <div style="margin-top: 16px;">
                 <p style="font-size: 14px; margin-bottom: 12px; font-weight: 500;"><strong id="helpStepsLabel">Jakými kroky jsem postupoval/a:</strong></p>
-                <ol class="example-list" id="helpStepsList">
-                    <li>Otevřel jsem aplikaci</li>
-                </ol>
+                <ol class="example-list" id="helpStepsList"><li>Otevřel jsem aplikaci</li></ol>
             </div>
             <button class="btn-primary" style="margin-top: 24px;" onclick="closeHelp()">Zavřít</button>
         </div>
     </div>
 
     <script>
-        // Firebase Realtime Database REST API
-        const FIREBASE_DB_URL = 'https://search-b530a-default-rtdb.europe-west1.firebasedatabase.app/responses.json';
-    </script>
+        const FIREBASE_URL = 'https://search-b530a-default-rtdb.europe-west1.firebasedatabase.app/responses.json';
 
         const countries = [
             { code: 'sk', name: 'Slovensko', flag: '🇸🇰' },
             { code: 'cs', name: 'Česká republika', flag: '🇨🇿' },
             { code: 'ro', name: 'România', flag: '🇷🇴' },
             { code: 'pl', name: 'Polska', flag: '🇵🇱' },
-            { code: 'it', name: 'Italia', flag: '🇮🇹' },
+            { code: 'it', name: 'Italia', flag: '🇮🇹' }
         ];
 
         const translations = {
-            sk: {
-                introTitle: 'Kde ste z?',
-                introText: 'Robíme výskum o online lekárni Dr. Max, aby sme pochopili, ako používatelia hľadajú a kupujú produkty. Vaša spätná väzba nám pomáha zlepšiť skúsenosť. Test trvá približne 15 minút a je úplne anonymný.',
-                reqTitle: 'Čo budete potrebovať',
-                reqSubtitle: 'Príprava na test',
-                reqMobile: 'Mobilný telefón',
-                reqComputer: 'Počítač',
-                reqTime: '15 minút',
-                prepTitle: 'Príprava',
-                prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
-                qrLabel: 'QR kód vytvorený pre:',
-                instructions: ['Na počítači si prečítaj pokyny úlohy', 'Na mobile sa pokus úlohu vyriešiť', 'Na počítači zapíš výsledok', 'Pokračuj na ďalšiu úlohu'],
-                tasks: [
-                    { title: 'Úloha 1 - Hľadanie na mobile', desc: 'Pomocou vyhľadávania nájdi Ibalgin 200mg a pridaj dva do košíka' },
-                    { title: 'Úloha 2 - Hľadanie na mobile', desc: 'Nájdi informácie o produktoch z rady "Vichy Liftactiv"' },
-                    { title: 'Úloha 3 - Hľadanie na mobile', desc: 'Nájdi informácie o Benefitných poukazech. Použi hľadání.' }
-                ],
-                labelCompleted: 'Podarilo sa mi úlohu dokončiť?',
-                optYes: 'Áno, podarilo',
-                optNo: 'Nie, nepodarilo',
-                optUnsure: 'Nie som si istý',
-                labelSteps: 'Aké kroky som vykonala:',
-                labelDifficulty: 'Ako to bolo?',
-                optEasy: 'Ľahké',
-                optMedium: 'Zmätočné',
-                optDifficult: 'Dlhé',
-                optFast: 'Rýchle',
-                helpExample: 'Príklad úlohy: "Prihláste sa na webovú stránku."',
-                exampleSteps: ['Otvorila som aplikáciu', 'Klikla som na ikonu profilu v rohu', 'Otvorilo sa okno, ale neboli tu ponuky na prihlásenie', 'Klikla som na registráciu a vyplnila formulár', 'Po skončení registrácie som bola prihlásená'],
-                btnClose: 'Zavrieť',
-                btnStart: 'Začať test',
-                btnNext: 'Ďalší',
-                btnSubmit: 'Poslať',
-                thankYou: 'To je všetko, moc ďakujeme!',
-                submitted: 'Vaše odpovede boli uložené do databázy.'
-            },
             cs: {
                 introTitle: 'Odkud jste?',
                 introText: 'Provádíme výzkum lékárny Dr. Max online, abychom porozuměli tomu, jak uživatelé hledají a kupují produkty. Vaše zpětná vazba nám pomáhá zlepšit zkušenost. Test trvá přibližně 15 minut a je zcela anonymní.',
@@ -617,12 +483,40 @@
                 optFast: 'Rychlé',
                 helpExample: 'Příklad úkolu: "Přihlaste se na webové stránky."',
                 exampleSteps: ['Jsem si aplikaci otevřel', 'Kliknul jsem na ikonu profilu v rohu', 'Otevřelo se okno, ale nebyly tam nabídky přihlášení', 'Kliknul jsem na registraci a vyplnil jsem formulář', 'Po skončení registrace jsem se přihlásil'],
-                btnClose: 'Zavřít',
-                btnStart: 'Začít test',
-                btnNext: 'Další',
-                btnSubmit: 'Odeslat',
                 thankYou: 'To je vše, moc děkujeme!',
                 submitted: 'Vaše odpovědi byly uloženy do databáze.'
+            },
+            sk: {
+                introTitle: 'Kde ste z?',
+                introText: 'Robíme výskum o online lekárni Dr. Max, aby sme pochopili, ako používatelia hľadajú a kupujú produkty. Vaša spätná väzba nám pomáha zlepšiť skúsenosť. Test trvá približne 15 minút a je úplne anonymný.',
+                reqTitle: 'Čo budete potrebovať',
+                reqSubtitle: 'Príprava na test',
+                reqMobile: 'Mobilný telefón',
+                reqComputer: 'Počítač',
+                reqTime: '15 minút',
+                prepTitle: 'Príprava',
+                prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
+                qrLabel: 'QR kód vytvorený pre:',
+                instructions: ['Na počítači si prečítaj pokyny úlohy', 'Na mobile sa pokus úlohu vyriešiť', 'Na počítači zapíš výsledok', 'Pokračuj na ďalšiu úlohu'],
+                tasks: [
+                    { title: 'Úloha 1 - Hľadanie na mobile', desc: 'Pomocou vyhľadávania nájdi Ibalgin 200mg a pridaj dva do košíka' },
+                    { title: 'Úloha 2 - Hľadanie na mobile', desc: 'Nájdi informácie o produktoch z rady "Vichy Liftactiv"' },
+                    { title: 'Úloha 3 - Hľadanie na mobile', desc: 'Nájdi informácie o Benefitných poukazech. Použi hľadání.' }
+                ],
+                labelCompleted: 'Podarilo sa mi úlohu dokončiť?',
+                optYes: 'Áno, podarilo',
+                optNo: 'Nie, nepodarilo',
+                optUnsure: 'Nie som si istý',
+                labelSteps: 'Aké kroky som vykonala:',
+                labelDifficulty: 'Ako to bolo?',
+                optEasy: 'Ľahké',
+                optMedium: 'Zmätočné',
+                optDifficult: 'Dlhé',
+                optFast: 'Rýchle',
+                helpExample: 'Príklad úlohy: "Prihláste sa na webovú stránku."',
+                exampleSteps: ['Otvorila som aplikáciu', 'Klikla som na ikonu profilu v rohu', 'Otvorilo sa okno, ale neboli tu ponuky na prihlásenie', 'Klikla som na registráciu a vyplnila formulár', 'Po skončení registrácie som bola prihlásená'],
+                thankYou: 'To je všetko, moc ďakujeme!',
+                submitted: 'Vaše odpovede boli uložené do databázy.'
             },
             ro: {
                 introTitle: 'De unde ești?',
@@ -653,10 +547,6 @@
                 optFast: 'Rapid',
                 helpExample: 'Exemplu de sarcină: "Autentifică-te pe site-ul web."',
                 exampleSteps: ['Am deschis aplicația', 'Am apăsat pe iconă de profil în colț', 'S-a deschis o fereastră, dar nu au existat opțiuni de autentificare', 'Am apăsat pe înregistrare și am completat formularul', 'După finalizarea înregistrării, m-am autentificat'],
-                btnClose: 'Inchide',
-                btnStart: 'Începe testul',
-                btnNext: 'Următorul',
-                btnSubmit: 'Trimite',
                 thankYou: 'Asta-i tot, vă mulțumim!',
                 submitted: 'Răspunsurile tale au fost salvate în bază de date.'
             },
@@ -689,10 +579,6 @@
                 optFast: 'Szybkie',
                 helpExample: 'Przykład zadania: "Zaloguj się na stronie internetowej."',
                 exampleSteps: ['Otworzyłem aplikację', 'Kliknąłem na ikonę profilu w rogu', 'Otworzyło się okno, ale nie było opcji logowania', 'Kliknąłem na rejestrację i wypełniłem formularz', 'Po zakończeniu rejestracji byłem zalogowany'],
-                btnClose: 'Zamknij',
-                btnStart: 'Rozpocznij test',
-                btnNext: 'Następny',
-                btnSubmit: 'Wyślij',
                 thankYou: 'To wszystko, dziękuję!',
                 submitted: 'Twoje odpowiedzi zostały zapisane w bazie danych.'
             },
@@ -725,10 +611,6 @@
                 optFast: 'Veloce',
                 helpExample: 'Esempio di compito: "Accedi al sito web."',
                 exampleSteps: ['Ho aperto l\'app', 'Ho toccato l\'icona del profilo nell\'angolo', 'Si è aperta una finestra, ma non c\'era l\'opzione di accesso', 'Ho fatto clic su registra e ho compilato il modulo', 'Dopo la registrazione ero connesso'],
-                btnClose: 'Chiudi',
-                btnStart: 'Inizia il test',
-                btnNext: 'Successivo',
-                btnSubmit: 'Invia',
                 thankYou: 'Questo è tutto, grazie mille!',
                 submitted: 'Le tue risposte sono state salvate nel database.'
             }
@@ -738,16 +620,12 @@
         let currentTask = 0;
         let formData = {};
 
-        function t(lang) {
-            return translations[lang] || translations.cs;
-        }
-
-        function initCountryGrid() {
+        function initUI() {
             const grid = document.getElementById('countryGrid');
-            grid.innerHTML = countries.map(country => `
-                <button class="country-btn" onclick="selectCountry('${country.code}')">
-                    <span class="flag">${country.flag}</span>
-                    <span>${country.name}</span>
+            grid.innerHTML = countries.map(c => `
+                <button class="country-btn" onclick="selectCountry('${c.code}')">
+                    <span class="flag">${c.flag}</span>
+                    <span>${c.name}</span>
                 </button>
             `).join('');
         }
@@ -761,40 +639,33 @@
         }
 
         function updateLanguage() {
-            const trans = t(currentLang);
-            document.getElementById('introTitle').textContent = trans.introTitle;
-            document.getElementById('introText').textContent = trans.introText;
-            document.getElementById('reqTitle').textContent = trans.reqTitle;
-            document.getElementById('reqSubtitle').textContent = trans.reqSubtitle;
-            document.getElementById('reqMobile').textContent = trans.reqMobile;
-            document.getElementById('reqComputer').textContent = trans.reqComputer;
-            document.getElementById('reqTime').textContent = trans.reqTime;
-            document.getElementById('qrTitle').textContent = trans.prepTitle;
-            document.getElementById('qrSubtitle').textContent = trans.prepSubtitle;
-            document.getElementById('qrLabel').textContent = trans.qrLabel;
-            
-            const instrList = document.getElementById('instructionsList');
-            instrList.innerHTML = trans.instructions.map(instr => `<li>${instr}</li>`).join('');
-            
-            document.getElementById('labelCompleted').textContent = trans.labelCompleted;
-            document.getElementById('optYes').textContent = trans.optYes;
-            document.getElementById('optNo').textContent = trans.optNo;
-            document.getElementById('optUnsure').textContent = trans.optUnsure;
-            document.getElementById('labelSteps').textContent = trans.labelSteps;
-            document.getElementById('labelDifficulty').textContent = trans.labelDifficulty;
-            document.getElementById('optEasy').textContent = trans.optEasy;
-            document.getElementById('optMedium').textContent = trans.optMedium;
-            document.getElementById('optDifficult').textContent = trans.optDifficult;
-            document.getElementById('optFast').textContent = trans.optFast;
-            document.getElementById('thankYou').textContent = trans.thankYou;
-            document.getElementById('submitted').textContent = trans.submitted;
-            
-            document.getElementById('helpTitle').textContent = trans.helpExample.split(':')[0];
-            document.getElementById('helpExample').textContent = trans.helpExample;
-            document.getElementById('helpStepsLabel').textContent = trans.labelSteps;
-            
-            const helpList = document.getElementById('helpStepsList');
-            helpList.innerHTML = trans.exampleSteps.map(step => `<li>${step}</li>`).join('');
+            const t = translations[currentLang] || translations.cs;
+            document.getElementById('introTitle').textContent = t.introTitle;
+            document.getElementById('introText').textContent = t.introText;
+            document.getElementById('reqTitle').textContent = t.reqTitle;
+            document.getElementById('reqSubtitle').textContent = t.reqSubtitle;
+            document.getElementById('reqMobile').textContent = t.reqMobile;
+            document.getElementById('reqComputer').textContent = t.reqComputer;
+            document.getElementById('reqTime').textContent = t.reqTime;
+            document.getElementById('qrTitle').textContent = t.prepTitle;
+            document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
+            document.getElementById('qrLabel').textContent = t.qrLabel;
+            document.getElementById('instructionsList').innerHTML = t.instructions.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('labelCompleted').textContent = t.labelCompleted;
+            document.getElementById('optYes').textContent = t.optYes;
+            document.getElementById('optNo').textContent = t.optNo;
+            document.getElementById('optUnsure').textContent = t.optUnsure;
+            document.getElementById('labelSteps').textContent = t.labelSteps;
+            document.getElementById('labelDifficulty').textContent = t.labelDifficulty;
+            document.getElementById('optEasy').textContent = t.optEasy;
+            document.getElementById('optMedium').textContent = t.optMedium;
+            document.getElementById('optDifficult').textContent = t.optDifficult;
+            document.getElementById('optFast').textContent = t.optFast;
+            document.getElementById('thankYou').textContent = t.thankYou;
+            document.getElementById('submitted').textContent = t.submitted;
+            document.getElementById('helpExample').textContent = t.helpExample;
+            document.getElementById('helpStepsLabel').textContent = t.labelSteps;
+            document.getElementById('helpStepsList').innerHTML = t.exampleSteps.map(s => `<li>${s}</li>`).join('');
         }
 
         function goToFormScreen() {
@@ -804,47 +675,36 @@
         }
 
         function updateFormUI() {
-            const trans = t(currentLang);
-            const task = trans.tasks[currentTask];
-            
-            document.getElementById('taskCounter').textContent = `${currentTask + 1} / ${trans.tasks.length}`;
-            document.getElementById('taskTitle').textContent = task.title;
-            document.getElementById('taskDesc').textContent = task.desc;
-            document.getElementById('nextBtn').textContent = currentTask === trans.tasks.length - 1 ? trans.btnSubmit : trans.btnNext;
-            
-            const stepsContainer = document.getElementById('stepsContainer');
-            stepsContainer.innerHTML = [1, 2, 3, 4, 5].map(num => `
+            const t = translations[currentLang].tasks[currentTask];
+            document.getElementById('taskCounter').textContent = `${currentTask + 1} / 3`;
+            document.getElementById('taskTitle').textContent = t.title;
+            document.getElementById('taskDesc').textContent = t.desc;
+            document.getElementById('nextBtn').textContent = currentTask === 2 ? 'Odeslat' : 'Další';
+            document.getElementById('stepsContainer').innerHTML = [1,2,3,4,5].map(n => `
                 <div class="step-input-wrapper">
-                    <span class="step-number">${num}.</span>
-                    <input type="text" class="step-input" placeholder="Krok ${num}...">
+                    <span class="step-number">${n}.</span>
+                    <input type="text" class="step-input" placeholder="Krok ${n}...">
                 </div>
             `).join('');
-            
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             document.getElementById('nextBtn').disabled = true;
         }
 
-        // Enable next button when form is filled
         document.addEventListener('change', () => {
-            const completed = document.querySelector('input[name="completed"]:checked');
-            const difficulty = document.querySelector('input[name="difficulty"]:checked');
-            const nextBtn = document.getElementById('nextBtn');
-            if (completed && difficulty) {
-                nextBtn.disabled = false;
+            if (document.querySelector('input[name="completed"]:checked') && document.querySelector('input[name="difficulty"]:checked')) {
+                document.getElementById('nextBtn').disabled = false;
             }
         });
 
         function nextTask() {
-            const trans = t(currentLang);
             const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
             const completed = document.querySelector('input[name="completed"]:checked')?.value;
             const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
-            
             formData[`task_${currentTask}_completed`] = completed;
             formData[`task_${currentTask}_steps`] = steps;
             formData[`task_${currentTask}_difficulty`] = difficulty;
-            
-            if (currentTask < trans.tasks.length - 1) {
+
+            if (currentTask < 2) {
                 currentTask++;
                 updateFormUI();
             } else {
@@ -853,59 +713,41 @@
         }
 
         async function submitForm() {
+            const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
+            const completed = document.querySelector('input[name="completed"]:checked')?.value;
+            const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+            formData[`task_${currentTask}_completed`] = completed;
+            formData[`task_${currentTask}_steps`] = steps;
+            formData[`task_${currentTask}_difficulty`] = difficulty;
+
+            const data = {
+                timestamp: new Date().toLocaleString(),
+                language: currentLang,
+                country: currentLang,
+                task_0_completed: formData.task_0_completed || '',
+                task_0_steps: (formData.task_0_steps || []).join(' | '),
+                task_0_difficulty: formData.task_0_difficulty || '',
+                task_1_completed: formData.task_1_completed || '',
+                task_1_steps: (formData.task_1_steps || []).join(' | '),
+                task_1_difficulty: formData.task_1_difficulty || '',
+                task_2_completed: formData.task_2_completed || '',
+                task_2_steps: (formData.task_2_steps || []).join(' | '),
+                task_2_difficulty: formData.task_2_difficulty || ''
+            };
+
             try {
-                const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
-                const completed = document.querySelector('input[name="completed"]:checked')?.value;
-                const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
-                
-                formData[`task_${currentTask}_completed`] = completed;
-                formData[`task_${currentTask}_steps`] = steps;
-                formData[`task_${currentTask}_difficulty`] = difficulty;
-                
-                const responseData = {
-                    timestamp: new Date().toLocaleString(),
-                    language: currentLang,
-                    country: currentLang,
-                    task_0_completed: formData.task_0_completed || '',
-                    task_0_steps: (formData.task_0_steps || []).join(' | '),
-                    task_0_difficulty: formData.task_0_difficulty || '',
-                    task_1_completed: formData.task_1_completed || '',
-                    task_1_steps: (formData.task_1_steps || []).join(' | '),
-                    task_1_difficulty: formData.task_1_difficulty || '',
-                    task_2_completed: formData.task_2_completed || '',
-                    task_2_steps: (formData.task_2_steps || []).join(' | '),
-                    task_2_difficulty: formData.task_2_difficulty || ''
-                };
-
-                // Save to Firebase using REST API
-                const response = await fetch(FIREBASE_DB_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(responseData)
-                });
-
-                if (response.ok) {
-                    console.log('Data saved to Firebase successfully');
-                } else {
-                    console.error('Firebase save failed:', response.status);
-                }
-                
-                goToScreen('successScreen');
-                setTimeout(() => goToScreen('countryScreen'), 3000);
-                
-            } catch (error) {
-                console.error('Error saving data:', error);
-                // Show success anyway - data might still be saved
-                goToScreen('successScreen');
-                setTimeout(() => goToScreen('countryScreen'), 3000);
+                await fetch(FIREBASE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+            } catch (e) {
+                console.error(e);
             }
+
+            goToScreen('successScreen');
+            setTimeout(() => goToScreen('countryScreen'), 3000);
         }
 
-        function goToScreen(screenId) {
+        function goToScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(screenId).classList.add('active');
+            document.getElementById(id).classList.add('active');
         }
 
         function showHelp() {
@@ -917,23 +759,14 @@
         }
 
         function generateQRCode() {
-            const qrUrl = window.location.href.split('?')[0] + '?lang=' + currentLang;
-            document.getElementById('qrUrl').textContent = qrUrl;
-            
-            const qrDiv = document.getElementById('qrCode');
-            qrDiv.innerHTML = '';
-            new QRCode(qrDiv, {
-                text: qrUrl,
-                width: 180,
-                height: 180,
-                correctLevel: QRCode.CorrectLevel.H
-            });
+            const url = window.location.href.split('?')[0] + '?lang=' + currentLang;
+            document.getElementById('qrUrl').textContent = url;
+            document.getElementById('qrCode').innerHTML = '';
+            new QRCode(document.getElementById('qrCode'), { text: url, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.H });
         }
 
-        // Initialize UI immediately
-        initCountryGrid();
-        
         window.addEventListener('load', () => {
+            initUI();
             const params = new URLSearchParams(window.location.search);
             const lang = params.get('lang');
             if (lang && translations[lang]) {
