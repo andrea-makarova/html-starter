@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Max UX Research Survey</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,7 +13,7 @@
             box-sizing: border-box;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #f9fafb;
         }
         .screen {
@@ -27,11 +28,15 @@
         }
         .container {
             max-width: 800px;
+            width: 100%;
+            min-width: 300px;
             margin: 0 auto;
             background: white;
             border-radius: 12px;
             padding: 32px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
         }
         .header {
             text-align: center;
@@ -40,7 +45,7 @@
         .header h1 {
             font-size: 32px;
             font-weight: 700;
-            color: #16a34a;
+            color: #48860A;
             margin-bottom: 8px;
         }
         .header p {
@@ -48,8 +53,8 @@
             color: #6b7280;
         }
         .intro-section {
-            background: #dbeafe;
-            border: 1px solid #7dd3fc;
+            background: #F0F8E5;
+            border: 1px solid #D4E5B0;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 28px;
@@ -73,7 +78,7 @@
         }
         .country-btn {
             padding: 16px;
-            border: 2px solid #16a34a;
+            border: 2px solid #48860A;
             border-radius: 8px;
             background: white;
             cursor: pointer;
@@ -86,7 +91,7 @@
             transition: all 0.2s;
         }
         .country-btn:hover {
-            background: #f0fdf4;
+            background: #F0F8E5;
         }
         .flag {
             font-size: 32px;
@@ -140,8 +145,8 @@
             word-break: break-all;
         }
         .instruction-box {
-            background: #dcfce7;
-            border: 1px solid #86efac;
+            background: #F0F8E5;
+            border: 1px solid #D4E5B0;
             border-radius: 6px;
             padding: 16px;
             margin-bottom: 20px;
@@ -155,8 +160,8 @@
         }
         .task-counter {
             font-size: 13px;
-            color: #6b7280;
-            background: #dcfce7;
+            color: #48860A;
+            background: #F0F8E5;
             padding: 8px 12px;
             border-radius: 6px;
             display: inline-block;
@@ -164,6 +169,7 @@
         }
         .form-section {
             margin-bottom: 24px;
+            min-height: 60px;
         }
         .form-label {
             display: block;
@@ -213,7 +219,7 @@
             font-size: 14px;
         }
         .help-link {
-            color: #2563eb;
+            color: #0055BB;
             cursor: pointer;
             text-decoration: underline;
             font-size: 14px;
@@ -225,6 +231,7 @@
             justify-content: center;
             margin-top: 32px;
             flex-wrap: wrap;
+            min-height: 44px;
         }
         button {
             padding: 10px 24px;
@@ -236,23 +243,35 @@
             transition: all 0.3s;
         }
         .btn-primary {
-            background: #16a34a;
-            color: white;
+            background: #48860A;
+            color: #F8F9EB;
         }
         .btn-primary:hover {
-            background: #15803d;
+            background: #5AA412;
+        }
+        .btn-primary:active {
+            background: #2F5A06;
         }
         .btn-primary:disabled {
-            background: #9ca3af;
+            background: #E8E8E0;
+            color: #9CA3AF;
             cursor: not-allowed;
         }
         .btn-secondary {
             background: white;
-            border: 2px solid #16a34a;
-            color: #16a34a;
+            border: 2px solid #0055BB;
+            color: #0055BB;
         }
         .btn-secondary:hover {
-            background: #f0fdf4;
+            background: #E3F2FD;
+        }
+        .btn-secondary:active {
+            background: #0055BB;
+            color: white;
+        }
+        .btn-secondary:disabled {
+            border-color: #D1D5DB;
+            color: #9CA3AF;
         }
         .success-screen {
             text-align: center;
@@ -265,7 +284,7 @@
         .success-title {
             font-size: 32px;
             font-weight: 700;
-            color: #16a34a;
+            color: #48860A;
             margin-bottom: 16px;
         }
         .success-text {
@@ -387,7 +406,7 @@
     <div id="formScreen" class="screen">
         <div class="container">
             <div class="task-counter" id="taskCounter">1 / 3</div>
-            <h1 id="taskTitle" style="font-size: 24px; font-weight: 700; color: #16a34a; margin-bottom: 8px;">Úkol 1</h1>
+            <h1 id="taskTitle" style="font-size: 24px; font-weight: 700; color: #48860A; margin-bottom: 8px;">Úkol 1</h1>
             <p id="taskDesc" style="font-size: 16px; color: #6b7280; margin-bottom: 24px;">Task description</p>
             
             <div class="form-section">
