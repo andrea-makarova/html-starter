@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Max UX Research Survey</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js"></script>
     <style>
         * {
             margin: 0;
@@ -283,6 +285,11 @@
             background: #15803d;
         }
         
+        .btn-primary:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
         .btn-secondary {
             background: white;
             border: 2px solid #16a34a;
@@ -501,7 +508,7 @@
             
             <div class="button-group">
                 <button class="btn-secondary" onclick="goToScreen('qrScreen')">Zpět</button>
-                <button class="btn-primary" id="nextBtn" onclick="nextTask()">Další</button>
+                <button class="btn-primary" id="nextBtn" onclick="nextTask()" disabled>Další</button>
             </div>
         </div>
     </div>
@@ -511,7 +518,7 @@
         <div class="container success-screen">
             <div class="success-icon">✓</div>
             <div class="success-title" id="thankYou">To je vše, moc děkujeme!</div>
-            <p class="success-text" id="submitted">Vaše odpovědi byly úspěšně odeslány.</p>
+            <p class="success-text" id="submitted">Vaše odpovědi byly úspěšně uloženy.</p>
             <button class="btn-primary" onclick="goToScreen('countryScreen')">Zpět na začátek</button>
         </div>
     </div>
@@ -534,7 +541,20 @@
     </div>
 
     <script>
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhlVT2DDmsLIDZjC3n5-k0xyhaMpK0Hj_cEJ_l104oOntAOHv_Z4--NImcwqL4LkODCQ/exec';
+        // Firebase Config
+        const firebaseConfig = {
+          apiKey: "AIzaSyAUzNg2ayuDr9_gxG5_q_kSAk73T2B6lJs",
+          authDomain: "search-b530a.firebaseapp.com",
+          databaseURL: "https://search-b530a-default-rtdb.europe-west1.firebasedatabase.app",
+          projectId: "search-b530a",
+          storageBucket: "search-b530a.firebasestorage.app",
+          messagingSenderId: "63743734666",
+          appId: "1:63743734666:web:893d3f736063abfa43ce73"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
 
         const countries = [
             { code: 'sk', name: 'Slovensko', flag: '🇸🇰' },
@@ -579,7 +599,7 @@
                 btnNext: 'Ďalší',
                 btnSubmit: 'Poslať',
                 thankYou: 'To je všetko, moc ďakujeme!',
-                submitted: 'Vaše odpovede boli úspešne odoslané.'
+                submitted: 'Vaše odpovede boli uložené do databázy.'
             },
             cs: {
                 introTitle: 'Odkud jste?',
@@ -615,7 +635,7 @@
                 btnNext: 'Další',
                 btnSubmit: 'Odeslat',
                 thankYou: 'To je vše, moc děkujeme!',
-                submitted: 'Vaše odpovědi byly úspěšně odeslány.'
+                submitted: 'Vaše odpovědi byly uloženy do databáze.'
             },
             ro: {
                 introTitle: 'De unde ești?',
@@ -651,7 +671,7 @@
                 btnNext: 'Următorul',
                 btnSubmit: 'Trimite',
                 thankYou: 'Asta-i tot, vă mulțumim!',
-                submitted: 'Răspunsurile tale au fost trimise cu succes.'
+                submitted: 'Răspunsurile tale au fost salvate în bază de date.'
             },
             pl: {
                 introTitle: 'Skąd jesteś?',
@@ -687,7 +707,7 @@
                 btnNext: 'Następny',
                 btnSubmit: 'Wyślij',
                 thankYou: 'To wszystko, dziękuję!',
-                submitted: 'Twoje odpowiedzi zostały pomyślnie wysłane.'
+                submitted: 'Twoje odpowiedzi zostały zapisane w bazie danych.'
             },
             it: {
                 introTitle: 'Da dove vieni?',
@@ -723,7 +743,7 @@
                 btnNext: 'Successivo',
                 btnSubmit: 'Invia',
                 thankYou: 'Questo è tutto, grazie mille!',
-                submitted: 'Le tue risposte sono state inviate con successo.'
+                submitted: 'Le tue risposte sono state salvate nel database.'
             }
         };
 
@@ -814,7 +834,18 @@
             `).join('');
             
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('nextBtn').disabled = true;
         }
+
+        // Enable next button when form is filled
+        document.addEventListener('change', () => {
+            const completed = document.querySelector('input[name="completed"]:checked');
+            const difficulty = document.querySelector('input[name="difficulty"]:checked');
+            const nextBtn = document.getElementById('nextBtn');
+            if (completed && difficulty) {
+                nextBtn.disabled = false;
+            }
+        });
 
         function nextTask() {
             const trans = t(currentLang);
@@ -844,39 +875,33 @@
                 formData[`task_${currentTask}_steps`] = steps;
                 formData[`task_${currentTask}_difficulty`] = difficulty;
                 
-                // Create FormData instead of JSON
-                const formDataObj = new FormData();
-                formDataObj.append('language', currentLang);
-                formDataObj.append('country', currentLang);
-                formDataObj.append('task_0_completed', formData.task_0_completed || '');
-                formDataObj.append('task_0_steps', (formData.task_0_steps || []).join(' | '));
-                formDataObj.append('task_0_difficulty', formData.task_0_difficulty || '');
-                formDataObj.append('task_1_completed', formData.task_1_completed || '');
-                formDataObj.append('task_1_steps', (formData.task_1_steps || []).join(' | '));
-                formDataObj.append('task_1_difficulty', formData.task_1_difficulty || '');
-                formDataObj.append('task_2_completed', formData.task_2_completed || '');
-                formDataObj.append('task_2_steps', (formData.task_2_steps || []).join(' | '));
-                formDataObj.append('task_2_difficulty', formData.task_2_difficulty || '');
+                const responseData = {
+                    timestamp: new Date().toLocaleString(),
+                    language: currentLang,
+                    country: currentLang,
+                    task_0_completed: formData.task_0_completed || '',
+                    task_0_steps: (formData.task_0_steps || []).join(' | '),
+                    task_0_difficulty: formData.task_0_difficulty || '',
+                    task_1_completed: formData.task_1_completed || '',
+                    task_1_steps: (formData.task_1_steps || []).join(' | '),
+                    task_1_difficulty: formData.task_1_difficulty || '',
+                    task_2_completed: formData.task_2_completed || '',
+                    task_2_steps: (formData.task_2_steps || []).join(' | '),
+                    task_2_difficulty: formData.task_2_difficulty || ''
+                };
 
-                console.log('Submitting with FormData');
-
-                // Send as FormData with no-cors
-                await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    body: formDataObj
-                });
-
-                console.log('FormData sent');
+                // Save to Firebase
+                const responsesRef = database.ref('responses');
+                await responsesRef.push(responseData);
                 
-                // Show success
+                console.log('Data saved to Firebase successfully');
+                
                 goToScreen('successScreen');
                 setTimeout(() => goToScreen('countryScreen'), 3000);
                 
             } catch (error) {
-                console.error('Submission error:', error);
-                goToScreen('successScreen');
-                setTimeout(() => goToScreen('countryScreen'), 3000);
+                console.error('Error saving data:', error);
+                alert('Error: ' + error.message);
             }
         }
 
