@@ -535,7 +535,7 @@
 
     <script>
         // YOUR GOOGLE APPS SCRIPT URL
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynS9NV2utClupPUC0uLModVcYPBv-zFyQGfY_2dThlCEAm_CBlOEegX1NWOX38w8cOfA/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhlVT2DDmsLIDZjC3n5-k0xyhaMpK0Hj_cEJ_l104oOntAOHv_Z4--NImcwqL4LkODCQ/exec';
 
         const countries = [
             { code: 'sk', name: 'Slovensko', flag: '🇸🇰' },
@@ -863,13 +863,12 @@
 
                 const response = await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    mode: 'no-cors',
                     body: JSON.stringify(dataToSubmit)
                 });
 
+                const result = await response.text();
+                console.log('Response:', result);
+                
                 goToScreen('successScreen');
                 setTimeout(() => goToScreen('countryScreen'), 3000);
                 
@@ -929,3 +928,4 @@
     </script>
 </body>
 </html>
+
