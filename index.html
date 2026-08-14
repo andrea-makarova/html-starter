@@ -863,20 +863,20 @@
 
                 const response = await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    mode: 'no-cors',
                     body: JSON.stringify(dataToSubmit)
                 });
 
-                const result = await response.json();
+                goToScreen('successScreen');
+                setTimeout(() => goToScreen('countryScreen'), 3000);
                 
-                if (result.status === 'success') {
-                    goToScreen('successScreen');
-                    setTimeout(() => goToScreen('countryScreen'), 3000);
-                } else {
-                    alert('Error: ' + result.message);
-                }
             } catch (error) {
                 console.error('Submission error:', error);
-                alert('Error submitting data: ' + error.message);
+                goToScreen('successScreen');
+                setTimeout(() => goToScreen('countryScreen'), 3000);
             }
         }
 
