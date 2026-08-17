@@ -278,19 +278,39 @@
             padding: 60px 20px;
         }
         .success-icon {
-            font-size: 64px;
-            margin-bottom: 16px;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border: 4px solid #48860A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 80px;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border: 4px solid #48860A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 60px;
+            color: #48860A;
         }
         .success-title {
             font-size: 32px;
             font-weight: 700;
-            color: #48860A;
+            color: #1f2937;
             margin-bottom: 16px;
         }
         .success-text {
             font-size: 16px;
             color: #6b7280;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
+            line-height: 1.6;
         }
         .modal {
             display: none;
@@ -389,9 +409,7 @@
                 <p id="qrSubtitle">Na mobilu naskenuj fotoaparátem:</p>
             </div>
             <div class="qr-container">
-                <img src="qr-code.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
-                <div class="qr-label" id="qrLabel">QR kód vytvořený pro:</div>
-                <div class="qr-url" id="qrUrl">https://discovery-prototype.drmax.zone/search?lang=cs&tabber</div>
+                <img src="./qr-code.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
             </div>
             <div class="instruction-box" id="instructionsBox">
                 <ol id="instructionsList"></ol>
@@ -410,11 +428,9 @@
             <p id="taskDesc" style="font-size: 16px; color: #6b7280; margin-bottom: 24px;">Task description</p>
             
             <div style="background: #F0F8E5; border: 1px solid #D4E5B0; border-radius: 8px; padding: 16px; margin-bottom: 24px; text-align: center;">
-                <p style="font-size: 13px; color: #48860A; font-weight: 600; margin-bottom: 12px;">🔗 Discovery Prototype</p>
                 <div id="formQRCode" style="display: flex; justify-content: center;">
                     <img src="./qr-code.png" alt="QR Code" style="max-width: 140px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 8px; background: white;">
                 </div>
-                <p style="font-size: 12px; color: #6b7280; margin-top: 12px; margin-bottom: 0;">Scan to open in your language</p>
             </div>
             
             <div class="form-section">
@@ -450,10 +466,12 @@
 
     <div id="successScreen" class="screen">
         <div class="container success-screen">
-            <div class="success-icon">✓</div>
-            <div class="success-title" id="thankYou">To je vše, moc děkujeme!</div>
-            <p class="success-text" id="submitted">Vaše odpovědi byly úspěšně uloženy.</p>
-            <button class="btn-primary" onclick="goToScreen('countryScreen')">Zpět na začátek</button>
+            <div class="success-icon">
+                <img src="Check.svg" alt="Success" style="width: 70px; height: 70px;">
+            </div>
+            <div class="success-title">Test completed!</div>
+            <p class="success-text">Thank you for participating in our Dr. Max research study. Your feedback helps us improve the online pharmacy experience.</p>
+            <button class="btn-primary" onclick="goToScreen('countryScreen')">Start Over</button>
         </div>
     </div>
 
