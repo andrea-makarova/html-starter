@@ -775,6 +775,14 @@
         function goToScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
+            if (id === 'countryScreen') {
+                setEnglishWelcome();
+            }
+        }
+
+        function setEnglishWelcome() {
+            document.getElementById('introTitle').textContent = 'Where are you from?';
+            document.getElementById('introText').textContent = 'We\'re conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about 15 minutes and is completely anonymous.';
         }
 
         function showHelp() {
