@@ -713,11 +713,9 @@
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
             const instructions = t.instructions;
             let instructionsHTML = `
-                <li style="margin-bottom: 24px; display: flex; gap: 24px; align-items: flex-start;">
-                    <div style="flex: 1;">${instructions[0]}</div>
-                    <div style="flex-shrink: 0;">
-                        <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 160px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
-                    </div>
+                <li style="margin-bottom: 12px;">${instructions[0]}</li>
+                <li style="margin: 24px 0; display: flex; justify-content: center;">
+                    <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 160px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
                 </li>
             `;
             for (let i = 1; i < instructions.length; i++) {
