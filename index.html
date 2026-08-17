@@ -278,15 +278,10 @@
             padding: 60px 20px;
         }
         .success-icon {
-            width: 120px;
-            height: 120px;
-            background: white;
-            border: 4px solid #48860A;
-            border-radius: 50%;
+            margin: 0 auto 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 16px;
         }
         .success-title {
             font-size: 32px;
@@ -458,7 +453,7 @@
     <div id="successScreen" class="screen">
         <div class="container success-screen">
             <div class="success-icon">
-                <img src="Check.svg" alt="Success" style="width: 70px; height: 70px;">
+                <img src="Check.svg" alt="Success" style="width: 100px; height: 100px;">
             </div>
             <div class="success-title">Test completed!</div>
             <p class="success-text">Thank you for participating in our Dr. Max research study. Your feedback helps us improve the online pharmacy experience.</p>
@@ -775,7 +770,6 @@
             }
 
             goToScreen('successScreen');
-            setTimeout(() => goToScreen('countryScreen'), 3000);
         }
 
         function goToScreen(id) {
