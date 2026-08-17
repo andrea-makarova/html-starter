@@ -145,10 +145,10 @@
             word-break: break-all;
         }
         .instruction-box {
-            background: #F0F8E5;
-            border: 1px solid #D4E5B0;
+            background: transparent;
+            border: none;
             border-radius: 6px;
-            padding: 12px 16px;
+            padding: 0;
             margin-bottom: 20px;
         }
         .instruction-box ol {
@@ -402,11 +402,8 @@
                 <h1 id="qrTitle">Příprava</h1>
                 <p id="qrSubtitle">Na mobilu naskenuj fotoaparátem:</p>
             </div>
-            <div class="qr-container">
-                <img id="qrImage" src="qr-code-cs.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
-            </div>
             <div class="instruction-box" id="instructionsBox">
-                <ol id="instructionsList"></ol>
+                <ol id="instructionsList" style="margin: 0; padding-left: 20px;"></ol>
             </div>
             <div class="button-group">
                 <button class="btn-secondary" onclick="goToScreen('requirementsScreen')">Zpět</button>
@@ -714,8 +711,20 @@
             document.getElementById('reqTime').textContent = t.reqTime;
             document.getElementById('qrTitle').textContent = t.prepTitle;
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
-            document.getElementById('qrImage').src = `qr-code-${currentLang}.png`;
-            document.getElementById('instructionsList').innerHTML = t.instructions.map(i => `<li>${i}</li>`).join('');
+            const instructions = t.instructions;
+            let instructionsHTML = `
+                <li style="margin-bottom: 24px; display: flex; gap: 24px; align-items: flex-start;">
+                    <div style="flex: 1;">${instructions[0]}</div>
+                    <div style="flex-shrink: 0;">
+                        <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 160px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
+                    </div>
+                </li>
+            `;
+            for (let i = 1; i < instructions.length; i++) {
+                const marginBottom = i === instructions.length - 1 ? '0' : '12px';
+                instructionsHTML += `<li style="margin-bottom: ${marginBottom};">${instructions[i]}</li>`;
+            }
+            document.getElementById('instructionsList').innerHTML = instructionsHTML;
             document.getElementById('labelCompleted').textContent = t.labelCompleted;
             document.getElementById('optYes').textContent = t.optYes;
             document.getElementById('optNo').textContent = t.optNo;
