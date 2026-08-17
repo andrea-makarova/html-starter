@@ -688,8 +688,25 @@
 
         function updateLanguage() {
             const t = translations[currentLang] || translations.cs;
-            document.getElementById('introTitle').textContent = t.introTitle;
-            document.getElementById('introText').textContent = t.introText;
+            let introTextContent = t.introText;
+            // Add bold formatting to duration and anonymity keywords based on language
+            if (currentLang === 'cs') {
+                introTextContent = introTextContent.replace('15 minut', '<strong>15 minut</strong>')
+                    .replace('zcela anonymní', '<strong>zcela anonymní</strong>');
+            } else if (currentLang === 'sk') {
+                introTextContent = introTextContent.replace('15 minút', '<strong>15 minút</strong>')
+                    .replace('úplne anonymný', '<strong>úplne anonymný</strong>');
+            } else if (currentLang === 'ro') {
+                introTextContent = introTextContent.replace('15 minute', '<strong>15 minute</strong>')
+                    .replace('complet anonim', '<strong>complet anonim</strong>');
+            } else if (currentLang === 'pl') {
+                introTextContent = introTextContent.replace('15 minut', '<strong>15 minut</strong>')
+                    .replace('całkowicie anonimowy', '<strong>całkowicie anonimowy</strong>');
+            } else if (currentLang === 'it') {
+                introTextContent = introTextContent.replace('15 minuti', '<strong>15 minuti</strong>')
+                    .replace('completamente anonimo', '<strong>completamente anonimo</strong>');
+            }
+            document.getElementById('introText').innerHTML = introTextContent;
             document.getElementById('reqTitle').textContent = t.reqTitle;
             document.getElementById('reqSubtitle').textContent = t.reqSubtitle;
             document.getElementById('reqMobile').textContent = t.reqMobile;
@@ -834,8 +851,7 @@
         }
 
         function setEnglishWelcome() {
-            document.getElementById('introTitle').textContent = 'Where are you from?';
-            document.getElementById('introText').textContent = 'We\'re conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about 15 minutes and is completely anonymous.';
+            document.getElementById('introText').innerHTML = 'We\'re conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about <strong>15 minutes</strong> and is <strong>completely anonymous</strong>.';
             // Reset URL to remove language parameter
             window.history.replaceState({}, '', window.location.pathname);
         }
