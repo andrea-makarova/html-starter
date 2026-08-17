@@ -389,7 +389,7 @@
             </div>
             <div class="button-group">
                 <button class="btn-secondary" onclick="goToScreen('countryScreen')">Zpět</button>
-                <button class="btn-primary" onclick="goToScreen('qrScreen'); generateQRCode();">Pokračovat</button>
+                <button class="btn-primary" onclick="goToScreen('qrScreen');">Pokračovat</button>
             </div>
         </div>
     </div>
@@ -401,7 +401,7 @@
                 <p id="qrSubtitle">Na mobilu naskenuj fotoaparátem:</p>
             </div>
             <div class="qr-container">
-                <img src="qr-code.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
+                <img id="qrImage" src="qr-code-cs.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
             </div>
             <div class="instruction-box" id="instructionsBox">
                 <ol id="instructionsList"></ol>
@@ -448,7 +448,7 @@
             </div>
             
             <div class="button-group">
-                <button class="btn-secondary" onclick="goToScreen('qrScreen'); generateQRCode();">Zpět</button>
+                <button class="btn-secondary" onclick="goToScreen('qrScreen');">Zpět</button>
                 <button class="btn-primary" id="nextBtn" onclick="nextTask()" disabled>Další</button>
             </div>
         </div>
@@ -678,6 +678,8 @@
             currentLang = lang;
             currentTask = 0;
             formData = {};
+            // Update URL with language parameter
+            window.history.replaceState({}, '', `?lang=${lang}`);
             updateLanguage();
             goToScreen('requirementsScreen');
         }
@@ -693,6 +695,7 @@
             document.getElementById('reqTime').textContent = t.reqTime;
             document.getElementById('qrTitle').textContent = t.prepTitle;
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
+            document.getElementById('qrImage').src = `qr-code-${currentLang}.png`;
             document.getElementById('instructionsList').innerHTML = t.instructions.map(i => `<li>${i}</li>`).join('');
             document.getElementById('labelCompleted').textContent = t.labelCompleted;
             document.getElementById('optYes').textContent = t.optYes;
@@ -831,6 +834,8 @@
         function setEnglishWelcome() {
             document.getElementById('introTitle').textContent = 'Where are you from?';
             document.getElementById('introText').textContent = 'We\'re conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about 15 minutes and is completely anonymous.';
+            // Reset URL to remove language parameter
+            window.history.replaceState({}, '', window.location.pathname);
         }
 
         function showHelp() {
@@ -839,31 +844,6 @@
 
         function closeHelp() {
             document.getElementById('helpModal').classList.remove('active');
-        }
-
-        function generateQRCode() {
-            const qrUrl = window.location.href.split('?')[0] + '?lang=' + currentLang;
-            
-            const qrDiv = document.getElementById('qrCode');
-            if (!qrDiv) {
-                console.error('QR code container not found');
-                return;
-            }
-            
-            qrDiv.innerHTML = '';
-            try {
-                new QRCode(qrDiv, {
-                    text: qrUrl,
-                    width: 200,
-                    height: 200,
-                    correctLevel: QRCode.CorrectLevel.H,
-                    colorDark: '#000000',
-                    colorLight: '#ffffff'
-                });
-            } catch (e) {
-                console.error('QR Code generation error:', e);
-                qrDiv.innerHTML = '<p style="color: red; padding: 20px;">Error generating QR code</p>';
-            }
         }
 
         window.addEventListener('load', () => {
