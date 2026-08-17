@@ -712,12 +712,10 @@
             document.getElementById('qrTitle').textContent = t.prepTitle;
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
             const instructions = t.instructions;
-            let instructionsHTML = `
-                <li style="margin-bottom: 12px;">${instructions[0]}</li>
-                <li style="margin: 24px 0; display: flex; justify-content: center;">
-                    <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 160px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
-                </li>
-            `;
+            let instructionsHTML = `<li style="margin-bottom: 12px;">${instructions[0]}</li>`;
+            instructionsHTML += `<li style="margin: 24px auto; display: flex; justify-content: center; list-style: none; text-indent: 0;">
+                    <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
+                </li>`;
             for (let i = 1; i < instructions.length; i++) {
                 const marginBottom = i === instructions.length - 1 ? '0' : '12px';
                 instructionsHTML += `<li style="margin-bottom: ${marginBottom};">${instructions[i]}</li>`;
