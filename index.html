@@ -152,12 +152,16 @@
             margin-bottom: 20px;
         }
         .instruction-box ol {
-            margin: 0;
-            padding-left: 20px;
+            margin: 0 auto;
+            padding-left: 0;
+            text-align: center;
+            list-style-position: inside;
+            display: inline-block;
         }
         .instruction-box li {
             margin-bottom: 12px;
             font-size: 16px;
+            text-align: left;
         }
         .instruction-box li:last-child {
             margin-bottom: 0;
@@ -502,6 +506,7 @@
                 prepTitle: 'Příprava',
                 prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvořený pro:',
+                qrInstructions: ['Na mobile si naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začít test" sa to zobrazia pokyny k úlohe', 'Na mobile sa pokús úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
                 instructions: ['Na počítači si přečteš zadání úkolu', 'Na mobilu se pokusíš úkol vyřešit', 'Na počítači zapíšeš výsledek', 'Pokračuješ na další úkol'],
                 tasks: [
                     { title: 'Search and add product to cart', desc: 'Pomocí hledání najdi Ibalgin 200mg a přidej dva do košíku' },
@@ -536,6 +541,7 @@
                 prepTitle: 'Príprava',
                 prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvorený pre:',
+                qrInstructions: ['Na mobile si naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začať test" sa to zobrazia pokyny k úlohe', 'Na mobile sa pokúš úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
                 instructions: ['Na počítači si prečítaj pokyny úlohy', 'Na mobile sa pokus úlohu vyriešiť', 'Na počítači zapíš výsledok', 'Pokračuj na ďalšiu úlohu'],
                 tasks: [
                     { title: 'Hľadaj a pridaj produkt do košíka', desc: 'Pomocou vyhľadávania nájdi Ibalgin 200mg a pridaj dva do košíka' },
@@ -570,6 +576,7 @@
                 prepTitle: 'Pregătire',
                 prepSubtitle: 'Pe telefon scaneaza cu camera foto:',
                 qrLabel: 'Cod QR generat pentru:',
+                qrInstructions: ['Pe telefon scaneaza codul QR, asteapta sa se incarce pagina si continua la pasul urmator.', 'Dupa ce dai click pe butonul "incepe testul" se vor afisa instructiunile pentru sarcina', 'Pe telefon incearca sa rezolvi sarcina', 'Dupa ce ai rezolvat rescrie rezultatul pe computer', 'Continua la sarcina urmatoare'],
                 instructions: ['Pe calculator citește instrucțiunile sarcinii', 'Pe telefon încearcă să rezolvi sarcina', 'Pe calculator notează rezultatul', 'Continuă la următoarea sarcină'],
                 tasks: [
                     { title: 'Caută și adaugă produs în coș', desc: 'Folosind căutarea, găsește Ibalgin 200mg și adaugă doi în coș' },
@@ -604,6 +611,7 @@
                 prepTitle: 'Przygotowanie',
                 prepSubtitle: 'Na telefonie zeskanuj kamerą:',
                 qrLabel: 'Kod QR wygenerowany dla:',
+                qrInstructions: ['Na telefonie zeskanuj kod QR, poczekaj na załadowanie strony i przejdź do następnego punktu.', 'Po kliknięciu na przycisk "zacznij test" pojawią się instrukcje do zadania', 'Na telefonie spróbuj rozwiązać zadanie', 'Po rozwiązaniu wpisz rezultat na komputerze', 'Przejdź do następnego zadania'],
                 instructions: ['Na komputerze przeczytaj polecenie zadania', 'Na telefonie spróbuj rozwiązać zadanie', 'Na komputerze zapisz wynik', 'Przejdź do następnego zadania'],
                 tasks: [
                     { title: 'Szukaj i dodaj produkt do koszyka', desc: 'Korzystając z wyszukiwania, znajdź Ibalgin 200mg i dodaj dwa do koszyka' },
@@ -638,6 +646,7 @@
                 prepTitle: 'Preparazione',
                 prepSubtitle: 'Sul cellulare scannerizza con la fotocamera:',
                 qrLabel: 'Codice QR generato per:',
+                qrInstructions: ['Sul cellulare scansiona il codice QR, attendi che la pagina si carichi e procedi al punto successivo.', 'Dopo aver fatto clic sul pulsante "inizia il test" compariranno le istruzioni per il compito', 'Sul cellulare prova a completare il compito', 'Dopo aver risolto scrivi il risultato sul computer', 'Procedi al compito successivo'],
                 instructions: ['Sul computer leggi le istruzioni del compito', 'Sul cellulare prova a completare il compito', 'Sul computer scrivi il risultato', 'Procedi al compito successivo'],
                 tasks: [
                     { title: 'Cerca e aggiungi prodotto al carrello', desc: 'Usando la ricerca, trova Ibalgin 200mg e aggiungi due al carrello' },
@@ -711,9 +720,9 @@
             document.getElementById('reqTime').textContent = t.reqTime;
             document.getElementById('qrTitle').textContent = t.prepTitle;
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
-            const instructions = t.instructions;
+            const instructions = t.qrInstructions || t.instructions;
             let instructionsHTML = `<li style="margin-bottom: 12px;">${instructions[0]}</li>`;
-            instructionsHTML += `<li style="margin: 24px auto; display: flex; justify-content: center; list-style: none; text-indent: 0;">
+            instructionsHTML += `<li style="margin: 24px 0; display: flex; justify-content: flex-start; list-style: none; text-indent: 0;">
                     <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
                 </li>`;
             for (let i = 1; i < instructions.length; i++) {
@@ -721,6 +730,7 @@
                 instructionsHTML += `<li style="margin-bottom: ${marginBottom};">${instructions[i]}</li>`;
             }
             document.getElementById('instructionsList').innerHTML = instructionsHTML;
+            document.getElementById('instructionsList').style.textAlign = 'center';
             document.getElementById('labelCompleted').textContent = t.labelCompleted;
             document.getElementById('optYes').textContent = t.optYes;
             document.getElementById('optNo').textContent = t.optNo;
