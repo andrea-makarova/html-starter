@@ -206,8 +206,8 @@
         }
         .radio-group {
             display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 12px;
         }
         .radio-item {
             display: flex;
@@ -853,6 +853,16 @@
                         const newInput = wrapper.querySelector('.step-input');
                         newInput.addEventListener('input', handleStepInput);
                     }
+                } else if (value.length < 3) {
+                    // If current step has less than 3 characters, remove all steps after it
+                    let nextStep = currentStep + 1;
+                    while (nextStep <= 5) {
+                        const stepToRemove = document.querySelector(`[data-step="${nextStep}"]`);
+                        if (stepToRemove) {
+                            stepToRemove.closest('.step-input-wrapper').remove();
+                        }
+                        nextStep++;
+                    }
                 }
                 
                 // Validate form
@@ -988,4 +998,4 @@
         });
     </script>
 </body>
-</html>   
+</html>
