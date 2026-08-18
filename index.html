@@ -407,8 +407,8 @@
                 </div>
             </div>
             <div class="button-group">
-                <button class="btn-secondary" onclick="goToScreen('countryScreen')">Zpět</button>
-                <button class="btn-primary" onclick="goToScreen('qrScreen');">Pokračovat</button>
+                <button class="btn-secondary" id="reqBackBtn" onclick="goToScreen('countryScreen')">Zpět</button>
+                <button class="btn-primary" id="reqContinueBtn" onclick="goToScreen('qrScreen');">Pokračovat</button>
             </div>
         </div>
     </div>
@@ -422,8 +422,8 @@
                 <ol id="instructionsList" style="margin: 0; padding-left: 20px;"></ol>
             </div>
             <div class="button-group">
-                <button class="btn-secondary" onclick="goToScreen('requirementsScreen')">Zpět</button>
-                <button class="btn-primary" onclick="goToFormScreen()">Začít test</button>
+                <button class="btn-secondary" id="qrBackBtn" onclick="goToScreen('requirementsScreen')">Zpět</button>
+                <button class="btn-primary" id="qrStartTestBtn" onclick="goToFormScreen()">Začít test</button>
             </div>
         </div>
     </div>
@@ -463,7 +463,7 @@
             </div>
             
             <div class="button-group">
-                <button class="btn-secondary" onclick="goToScreen('qrScreen');">Zpět</button>
+                <button class="btn-secondary" id="formBackBtn" onclick="goToScreen('qrScreen');">Zpět</button>
                 <button class="btn-primary" id="nextBtn" onclick="nextTask()" disabled>Další</button>
             </div>
         </div>
@@ -539,6 +539,9 @@
                 helpExample: 'Příklad úkolu: "Přihlaste se na webové stránky."',
                 exampleSteps: ['Jsem si aplikaci otevřel', 'Kliknul jsem na ikonu profilu v rohu', 'Otevřelo se okno, ale nebyly tam nabídky přihlášení', 'Kliknul jsem na registraci a vyplnil jsem formulář', 'Po skončení registrace jsem se přihlásil'],
                 stepsError: 'Prosím vyplňte první krok alespoň 3 znaky',
+                backBtn: 'Zpět',
+                continueBtn: 'Pokračovat',
+                startTestBtn: 'Začít test',
                 nextBtn: 'Další',
                 submitBtn: 'Odeslat',
                 thankYou: 'To je vše, moc děkujeme!',
@@ -577,6 +580,9 @@
                 helpExample: 'Príklad úlohy: "Prihláste sa na webovú stránku."',
                 exampleSteps: ['Otvorila som aplikáciu', 'Klikla som na ikonu profilu v rohu', 'Otvorilo sa okno, ale neboli tu ponuky na prihlásenie', 'Klikla som na registráciu a vyplnila formulár', 'Po skončení registrácie som bola prihlásená'],
                 stepsError: 'Prosím vyplňte prvý krok aspoň 3 znaky',
+                backBtn: 'Späť',
+                continueBtn: 'Pokračovať',
+                startTestBtn: 'Začať test',
                 nextBtn: 'Ďalej',
                 submitBtn: 'Odoslať',
                 thankYou: 'To je všetko, moc ďakujeme!',
@@ -615,6 +621,9 @@
                 helpExample: 'Exemplu de sarcină: "Autentifică-te pe site-ul web."',
                 exampleSteps: ['Am deschis aplicația', 'Am apăsat pe iconă de profil în colț', 'S-a deschis o fereastră, dar nu au existat opțiuni de autentificare', 'Am apăsat pe înregistrare și am completat formularul', 'După finalizarea înregistrării, m-am autentificat'],
                 stepsError: 'Te rog completează primul pas cu cel puțin 3 caractere',
+                backBtn: 'Înapoi',
+                continueBtn: 'Continuă',
+                startTestBtn: 'Începe testul',
                 nextBtn: 'Următoarea',
                 submitBtn: 'Trimite',
                 thankYou: 'Asta-i tot, vă mulțumim!',
@@ -653,6 +662,9 @@
                 helpExample: 'Przykład zadania: "Zaloguj się na stronie internetowej."',
                 exampleSteps: ['Otworzyłem aplikację', 'Kliknąłem na ikonę profilu w rogu', 'Otworzyło się okno, ale nie było opcji logowania', 'Kliknąłem na rejestrację i wypełniłem formularz', 'Po zakończeniu rejestracji byłem zalogowany'],
                 stepsError: 'Proszę wypełnij pierwszy krok co najmniej 3 znakami',
+                backBtn: 'Wstecz',
+                continueBtn: 'Kontynuuj',
+                startTestBtn: 'Zacznij test',
                 nextBtn: 'Dalej',
                 submitBtn: 'Prześlij',
                 thankYou: 'To wszystko, dziękuję!',
@@ -691,6 +703,9 @@
                 helpExample: 'Esempio di compito: "Accedi al sito web."',
                 exampleSteps: ['Ho aperto l\'app', 'Ho toccato l\'icona del profilo nell\'angolo', 'Si è aperta una finestra, ma non c\'era l\'opzione di accesso', 'Ho fatto clic su registra e ho compilato il modulo', 'Dopo la registrazione ero connesso'],
                 stepsError: 'Per favore completa il primo passaggio con almeno 3 caratteri',
+                backBtn: 'Indietro',
+                continueBtn: 'Continua',
+                startTestBtn: 'Inizia il test',
                 nextBtn: 'Avanti',
                 submitBtn: 'Invia',
                 thankYou: 'Questo è tutto, grazie mille!',
@@ -770,6 +785,14 @@
             if (document.getElementById('helpStepsLabel')) document.getElementById('helpStepsLabel').textContent = t.labelSteps;
             if (document.getElementById('helpStepsList')) document.getElementById('helpStepsList').innerHTML = t.exampleSteps.map(s => `<li>${s}</li>`).join('');
             if (document.getElementById('stepsError')) document.getElementById('stepsError').textContent = t.stepsError;
+            
+            // Update navigation buttons
+            if (document.getElementById('reqBackBtn')) document.getElementById('reqBackBtn').textContent = t.backBtn;
+            if (document.getElementById('reqContinueBtn')) document.getElementById('reqContinueBtn').textContent = t.continueBtn;
+            if (document.getElementById('qrBackBtn')) document.getElementById('qrBackBtn').textContent = t.backBtn;
+            if (document.getElementById('qrStartTestBtn')) document.getElementById('qrStartTestBtn').textContent = t.startTestBtn;
+            if (document.getElementById('formBackBtn')) document.getElementById('formBackBtn').textContent = t.backBtn;
+            if (document.getElementById('nextBtn')) document.getElementById('nextBtn').textContent = currentTask === 2 ? t.submitBtn : t.nextBtn;
         }
 
         function goToFormScreen() {
