@@ -163,9 +163,9 @@
         }
         #qrScreen .instruction-box ol {
             margin: 0 auto;
-            padding-left: 20px;
-            text-align: left;
-            list-style-position: outside;
+            padding-left: 0;
+            text-align: center;
+            list-style-position: inside;
             display: block;
         }
         .instruction-box li {
@@ -174,8 +174,7 @@
             text-align: left;
         }
         #qrScreen .instruction-box li {
-            text-align: left;
-            padding-left: 0;
+            text-align: center;
         }
         .instruction-box li:last-child {
             margin-bottom: 0;
@@ -748,13 +747,13 @@
             if (document.getElementById('reqTime')) document.getElementById('reqTime').textContent = t.reqTime;
             if (document.getElementById('qrTitle')) document.getElementById('qrTitle').textContent = t.prepTitle;
             const instructions = t.qrInstructions || t.instructions;
-            let instructionsHTML = `<li style="margin-bottom: 12px;">${instructions[0]}</li>`;
-            instructionsHTML += `<li style="margin: 24px auto; display: flex; justify-content: center; list-style: none; text-indent: 0;">
+            let instructionsHTML = `<li style="margin-bottom: 12px; text-align: center;">${instructions[0]}</li>`;
+            instructionsHTML += `<li style="margin: 24px 0; display: flex; justify-content: center; list-style: none; text-indent: 0; width: 100%;">
                     <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
                 </li>`;
             for (let i = 1; i < instructions.length; i++) {
                 const marginBottom = i === instructions.length - 1 ? '0' : '12px';
-                instructionsHTML += `<li style="margin-bottom: ${marginBottom};">${instructions[i]}</li>`;
+                instructionsHTML += `<li style="margin-bottom: ${marginBottom}; text-align: center;">${instructions[i]}</li>`;
             }
             if (document.getElementById('instructionsList')) document.getElementById('instructionsList').innerHTML = instructionsHTML;
             if (document.getElementById('labelCompleted')) document.getElementById('labelCompleted').textContent = t.labelCompleted;
