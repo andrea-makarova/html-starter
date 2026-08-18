@@ -220,16 +220,15 @@
             cursor: pointer;
         }
         .steps-container {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
-            padding: 16px;
+            background: transparent;
+            border: none;
+            padding: 0;
         }
         .step-input-wrapper {
             display: flex;
             gap: 8px;
-            align-items: center;
-            margin-bottom: 8px;
+            align-items: flex-start;
+            margin-bottom: 12px;
         }
         .step-number {
             font-weight: 600;
@@ -811,15 +810,59 @@
             document.getElementById('taskTitle').textContent = t.title;
             document.getElementById('taskDesc').textContent = t.desc;
             document.getElementById('nextBtn').textContent = currentTask === 2 ? tLang.submitBtn : tLang.nextBtn;
-            document.getElementById('stepsContainer').innerHTML = [1,2,3,4,5].map(n => `
+            
+            // Only show first step initially
+            document.getElementById('stepsContainer').innerHTML = `
                 <div class="step-input-wrapper">
-                    <span class="step-number">${n}.</span>
-                    <input type="text" class="step-input" placeholder="${tLang.stepPlaceholder} ${n}...">
+                    <span class="step-number">1.</span>
+                    <input type="text" class="step-input" data-step="1" placeholder="${tLang.stepPlaceholder} 1...">
                 </div>
-            `).join('');
+            `;
+            
+            // Add event listeners for dynamic step display
+            attachStepListeners(tLang);
+            
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
+        }
+        
+        function attachStepListeners(tLang) {
+            const stepsContainer = document.getElementById('stepsContainer');
+            const existingInputs = document.querySelectorAll('.step-input');
+            
+            const handleStepInput = function() {
+                const currentStep = parseInt(this.getAttribute('data-step'));
+                const value = this.value.trim();
+                
+                // If current step has 3+ characters and next step doesn't exist, add it
+                if (value.length >= 3 && currentStep < 5) {
+                    const nextStep = currentStep + 1;
+                    const existingNextStep = document.querySelector(`[data-step="${nextStep}"]`);
+                    
+                    if (!existingNextStep) {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'step-input-wrapper';
+                        wrapper.innerHTML = `
+                            <span class="step-number">${nextStep}.</span>
+                            <input type="text" class="step-input" data-step="${nextStep}" placeholder="${tLang.stepPlaceholder} ${nextStep}...">
+                        `;
+                        stepsContainer.appendChild(wrapper);
+                        
+                        // Attach listener to the new input
+                        const newInput = wrapper.querySelector('.step-input');
+                        newInput.addEventListener('input', handleStepInput);
+                    }
+                }
+                
+                // Validate form
+                document.getElementById('nextBtn').disabled = !validateFormComplete();
+            };
+            
+            existingInputs.forEach((input) => {
+                input.removeEventListener('input', null);
+                input.addEventListener('input', handleStepInput);
+            });
         }
 
         function validateFormComplete() {
@@ -945,4 +988,4 @@
         });
     </script>
 </body>
-</html>
+</html>   
