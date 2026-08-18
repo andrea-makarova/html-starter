@@ -43,7 +43,7 @@
             margin-bottom: 32px;
         }
         #qrScreen .header {
-            text-align: left;
+            text-align: center;
         }
         .header h1 {
             font-size: 28px;
@@ -161,10 +161,21 @@
             list-style-position: outside;
             display: block;
         }
+        #qrScreen .instruction-box ol {
+            margin: 0 auto;
+            padding-left: 0;
+            text-align: center;
+            list-style-position: inside;
+            display: inline-block;
+        }
         .instruction-box li {
             margin-bottom: 12px;
             font-size: 16px;
             text-align: left;
+        }
+        #qrScreen .instruction-box li {
+            text-align: center;
+            padding-left: 0;
         }
         .instruction-box li:last-child {
             margin-bottom: 0;
@@ -740,7 +751,7 @@
             document.getElementById('qrSubtitle').textContent = t.prepSubtitle;
             const instructions = t.qrInstructions || t.instructions;
             let instructionsHTML = `<li style="margin-bottom: 12px;">${instructions[0]}</li>`;
-            instructionsHTML += `<li style="margin: 24px 0 24px -20px; display: flex; justify-content: flex-start; list-style: none; text-indent: 0;">
+            instructionsHTML += `<li style="margin: 24px auto; display: flex; justify-content: center; list-style: none; text-indent: 0;">
                     <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
                 </li>`;
             for (let i = 1; i < instructions.length; i++) {
