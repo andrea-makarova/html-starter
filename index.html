@@ -382,6 +382,42 @@
         #readyForQuestionsBtn {
             transition: background-color 0.2s ease;
         }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #48860A;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #48860A;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #E5E7EB;
+            height: 6px;
+            border-radius: 3px;
+        }
+        input[type="range"]::-moz-range-track {
+            background: #E5E7EB;
+            height: 6px;
+            border-radius: 3px;
+            border: none;
+        }
     </style>
 </head>
 <body>
@@ -473,10 +509,13 @@
             
             <div class="form-section">
                 <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
-                <div class="radio-group">
-                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="easy"><span id="optDiffEasy">Snadné</span></label>
-                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="medium"><span id="optDiffMedium">Normální</span></label>
-                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="difficult"><span id="optDiffDifficult">Obtížné</span></label>
+                <div style="padding: 20px 0;">
+                    <input type="range" id="taskDifficultySlider" name="taskDifficulty" min="1" max="5" value="3" style="width: 100%; cursor: pointer; height: 6px;">
+                    <div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: #6b7280;">
+                        <span id="diffLabel1">Snadné</span>
+                        <span id="diffLabel2">Normální</span>
+                        <span id="diffLabel3">Obtížné</span>
+                    </div>
                 </div>
             </div>
             
@@ -833,9 +872,9 @@
             if (document.getElementById('labelSteps')) document.getElementById('labelSteps').textContent = t.labelSteps;
             if (document.getElementById('labelTaskDifficulty')) document.getElementById('labelTaskDifficulty').textContent = t.labelTaskDifficulty;
             if (document.getElementById('labelUX')) document.getElementById('labelUX').textContent = t.labelUX;
-            if (document.getElementById('optDiffEasy')) document.getElementById('optDiffEasy').textContent = t.optDiffEasy;
-            if (document.getElementById('optDiffMedium')) document.getElementById('optDiffMedium').textContent = t.optDiffMedium;
-            if (document.getElementById('optDiffDifficult')) document.getElementById('optDiffDifficult').textContent = t.optDiffDifficult;
+            if (document.getElementById('diffLabel1')) document.getElementById('diffLabel1').textContent = t.optDiffEasy;
+            if (document.getElementById('diffLabel2')) document.getElementById('diffLabel2').textContent = t.optDiffMedium;
+            if (document.getElementById('diffLabel3')) document.getElementById('diffLabel3').textContent = t.optDiffDifficult;
             if (document.getElementById('optIntuit')) document.getElementById('optIntuit').textContent = t.optIntuit;
             if (document.getElementById('optClear')) document.getElementById('optClear').textContent = t.optClear;
             if (document.getElementById('optUnclear')) document.getElementById('optUnclear').textContent = t.optUnclear;
@@ -906,6 +945,7 @@
             hideQuestions();
             
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('taskDifficultySlider').value = 3;
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
         }
@@ -960,12 +1000,12 @@
 
         function validateFormComplete() {
             const completedChecked = document.querySelector('input[name="completed"]:checked');
-            const taskDifficultyChecked = document.querySelector('input[name="taskDifficulty"]:checked');
+            const taskDifficultySlider = document.getElementById('taskDifficultySlider');
             const uxChecked = document.querySelector('input[name="ux"]:checked');
             const firstStep = document.querySelector('.step-input');
             const firstStepLength = firstStep ? firstStep.value.trim().length : 0;
             
-            return completedChecked && taskDifficultyChecked && uxChecked && firstStepLength >= 3;
+            return completedChecked && taskDifficultySlider && uxChecked && firstStepLength >= 3;
         }
 
         document.addEventListener('change', () => {
@@ -975,6 +1015,9 @@
         document.addEventListener('input', (e) => {
             if (e.target.classList.contains('step-input')) {
                 document.getElementById('stepsError').classList.remove('show');
+                document.getElementById('nextBtn').disabled = !validateFormComplete();
+            }
+            if (e.target.id === 'taskDifficultySlider') {
                 document.getElementById('nextBtn').disabled = !validateFormComplete();
             }
         });
@@ -1016,7 +1059,7 @@
         function saveCurrentTaskData() {
             const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
             const completed = document.querySelector('input[name="completed"]:checked')?.value;
-            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
+            const taskDifficulty = document.getElementById('taskDifficultySlider')?.value;
             const ux = document.querySelector('input[name="ux"]:checked')?.value;
             
             formData[`task_${currentTask}_completed`] = completed;
@@ -1026,6 +1069,8 @@
         }
 
         function loadTaskData() {
+            const tLang = translations[currentLang];
+            
             // Show questions immediately when loading previous task data
             document.getElementById('readyForQuestionsBtn').style.display = 'none';
             document.getElementById('formQuestionsContainer').classList.add('show');
@@ -1046,7 +1091,7 @@
                     stepsContainer.innerHTML = `
                         <div class="step-input-wrapper">
                             <span class="step-number">1.</span>
-                            <input type="text" class="step-input" data-step="1" placeholder="Krok 1...">
+                            <input type="text" class="step-input" data-step="1" placeholder="${tLang.stepPlaceholder} 1...">
                         </div>
                     `;
                     stepsContainer.querySelector('.step-input').value = step;
@@ -1055,7 +1100,6 @@
 
             // Add remaining steps dynamically
             if (steps.length > 1) {
-                const tLang = translations[currentLang];
                 for (let i = 1; i < steps.length; i++) {
                     const wrapper = document.createElement('div');
                     wrapper.className = 'step-input-wrapper';
@@ -1070,10 +1114,10 @@
                 attachStepListeners(tLang);
             }
 
-            // Restore task difficulty radio
+            // Restore task difficulty slider
             const taskDifficulty = formData[`task_${currentTask}_taskDifficulty`];
             if (taskDifficulty) {
-                document.querySelector(`input[name="taskDifficulty"][value="${taskDifficulty}"]`).checked = true;
+                document.getElementById('taskDifficultySlider').value = taskDifficulty;
             }
 
             // Restore UX radio
@@ -1083,7 +1127,6 @@
             }
 
             // Re-attach all listeners
-            const tLang = translations[currentLang];
             attachStepListeners(tLang);
             
             // Update button state
@@ -1091,14 +1134,7 @@
         }
 
         async function submitForm() {
-            const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
-            const completed = document.querySelector('input[name="completed"]:checked')?.value;
-            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
-            const ux = document.querySelector('input[name="ux"]:checked')?.value;
-            formData[`task_${currentTask}_completed`] = completed;
-            formData[`task_${currentTask}_steps`] = steps;
-            formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
-            formData[`task_${currentTask}_ux`] = ux;
+            saveCurrentTaskData();
 
             const data = {
                 timestamp: new Date().toLocaleString(),
