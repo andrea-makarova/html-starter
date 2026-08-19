@@ -454,13 +454,22 @@
                 <div class="error-message" id="stepsError">Please fill in at least one step</div>
             </div>
             
-            <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
-                <label class="form-label" id="labelDifficulty">Jaká to byla?</label>
+            <div class="form-section">
+                <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
                 <div class="radio-group">
-                    <label class="radio-item"><input type="radio" name="difficulty" value="easy"><span id="optEasy">Snadné</span></label>
-                    <label class="radio-item"><input type="radio" name="difficulty" value="medium"><span id="optMedium">Matoucí</span></label>
-                    <label class="radio-item"><input type="radio" name="difficulty" value="difficult"><span id="optDifficult">Dlouhé</span></label>
-                    <label class="radio-item"><input type="radio" name="difficulty" value="fast"><span id="optFast">Rychlé</span></label>
+                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="easy"><span id="optDiffEasy">Snadné</span></label>
+                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="medium"><span id="optDiffMedium">Normální</span></label>
+                    <label class="radio-item"><input type="radio" name="taskDifficulty" value="difficult"><span id="optDiffDifficult">Obtížné</span></label>
+                </div>
+            </div>
+            
+            <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                <label class="form-label" id="labelUX">Jaký byl zážitek?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="ux" value="intuitive"><span id="optIntuit">Intuitivní</span></label>
+                    <label class="radio-item"><input type="radio" name="ux" value="clear"><span id="optClear">Srozumitelné</span></label>
+                    <label class="radio-item"><input type="radio" name="ux" value="unclear"><span id="optUnclear">Nejasné</span></label>
+                    <label class="radio-item"><input type="radio" name="ux" value="confusing"><span id="optConfusing">Matoucí</span></label>
                 </div>
             </div>
             
@@ -533,11 +542,15 @@
                 optUnsure: 'Nejsem si jistý',
                 labelSteps: 'Jakými kroky jsem postupoval/a:',
                 stepPlaceholder: 'Krok',
-                labelDifficulty: 'Jaká to byla?',
-                optEasy: 'Snadné',
-                optMedium: 'Matoucí',
-                optDifficult: 'Dlouhé',
-                optFast: 'Rychlé',
+                labelTaskDifficulty: 'Jaká byla obtížnost?',
+                labelUX: 'Jaký byl zážitek?',
+                optDiffEasy: 'Snadné',
+                optDiffMedium: 'Normální',
+                optDiffDifficult: 'Obtížné',
+                optIntuit: 'Intuitivní',
+                optClear: 'Srozumitelné',
+                optUnclear: 'Nejasné',
+                optConfusing: 'Matoucí',
                 helpExample: 'Příklad úkolu: "Přihlas se na webové stránky."',
                 exampleSteps: ['Jsem si aplikaci otevřel/a', 'Kliknul/a jsem na ikonu profilu v rohu', 'Otevřelo se okno, ale nebyly tam nabídky přihlášení', 'Kliknul/a jsem na registraci a vyplnil/a jsem formulář', 'Po skončení registrace jsem se přihlásil/a'],
                 stepsError: 'Prosím vyplň první krok alespoň 3 znaky',
@@ -574,11 +587,15 @@
                 optUnsure: 'Nie som si istý',
                 labelSteps: 'Aké kroky som vykonala/vykonal:',
                 stepPlaceholder: 'Krok',
-                labelDifficulty: 'Ako to bolo?',
-                optEasy: 'Ľahké',
-                optMedium: 'Zmätočné',
-                optDifficult: 'Dlhé',
-                optFast: 'Rýchle',
+                labelTaskDifficulty: 'Aká bola obťažnosť?',
+                labelUX: 'Aký bol zážitok?',
+                optDiffEasy: 'Ľahké',
+                optDiffMedium: 'Normálne',
+                optDiffDifficult: 'Ťažké',
+                optIntuit: 'Intuitívne',
+                optClear: 'Zrozumiteľné',
+                optUnclear: 'Nejasné',
+                optConfusing: 'Zmätočné',
                 helpExample: 'Príklad úlohy: "Prihlás sa na webovú stránku."',
                 exampleSteps: ['Otvorila/otvoril som aplikáciu', 'Klikla/klikol som na ikonu profilu v rohu', 'Otvorilo sa okno, ale neboli tu ponuky na prihlásenie', 'Klikla/klikol som na registráciu a vyplnila/vyplnil som formulár', 'Po skončení registrácie som bola/bol prihlásená/prihlásený'],
                 stepsError: 'Prosím vyplň prvý krok aspoň 3 znaky',
@@ -615,11 +632,15 @@
                 optUnsure: 'Nu sunt sigur',
                 labelSteps: 'Pașii pe care i-am urmat:',
                 stepPlaceholder: 'Pasul',
-                labelDifficulty: 'Cum a fost?',
-                optEasy: 'Ușor',
-                optMedium: 'Confuz',
-                optDifficult: 'Lung',
-                optFast: 'Rapid',
+                labelTaskDifficulty: 'Care a fost dificultatea?',
+                labelUX: 'Care a fost experiența?',
+                optDiffEasy: 'Ușor',
+                optDiffMedium: 'Normal',
+                optDiffDifficult: 'Dificil',
+                optIntuit: 'Intuitiv',
+                optClear: 'Clar',
+                optUnclear: 'Neclar',
+                optConfusing: 'Confuz',
                 helpExample: 'Exemplu de sarcină: "Autentifică-te pe site-ul web."',
                 exampleSteps: ['Am deschis/deschisă aplicația', 'Am apăsat/apăsată pe iconă de profil în colț', 'S-a deschis o fereastră, dar nu au existat opțiuni de autentificare', 'Am apăsat/apăsată pe înregistrare și am completat/completată formularul', 'După finalizarea înregistrării, m-am autentificat/autentificată'],
                 stepsError: 'Te rog completează primul pas cu cel puțin 3 caractere',
@@ -656,11 +677,15 @@
                 optUnsure: 'Nie jestem pewny',
                 labelSteps: 'Jakie kroki wykonałem/am:',
                 stepPlaceholder: 'Krok',
-                labelDifficulty: 'Jak to było?',
-                optEasy: 'Łatwe',
-                optMedium: 'Mylące',
-                optDifficult: 'Długie',
-                optFast: 'Szybkie',
+                labelTaskDifficulty: 'Jaki była trudność?',
+                labelUX: 'Jakie było doświadczenie?',
+                optDiffEasy: 'Łatwe',
+                optDiffMedium: 'Normalne',
+                optDiffDifficult: 'Trudne',
+                optIntuit: 'Intuicyjne',
+                optClear: 'Jasne',
+                optUnclear: 'Niejasne',
+                optConfusing: 'Mylące',
                 helpExample: 'Przykład zadania: "Zaloguj się na stronie internetowej."',
                 exampleSteps: ['Otworzyłem/am aplikację', 'Kliknąłem/am na ikonę profilu w rogu', 'Otworzyło się okno, ale nie było opcji logowania', 'Kliknąłem/am na rejestrację i wypełniłem/am formularz', 'Po zakończeniu rejestracji byłem/am zalogowany/a'],
                 stepsError: 'Proszę wypełnij pierwszy krok co najmniej 3 znakami',
@@ -697,11 +722,15 @@
                 optUnsure: 'Non sono sicuro',
                 labelSteps: 'I passaggi che ho seguito:',
                 stepPlaceholder: 'Passaggio',
-                labelDifficulty: 'Com\'è stato?',
-                optEasy: 'Facile',
-                optMedium: 'Confuso',
-                optDifficult: 'Lungo',
-                optFast: 'Veloce',
+                labelTaskDifficulty: 'Quale è stata la difficoltà?',
+                labelUX: 'Come è stata l\'esperienza?',
+                optDiffEasy: 'Facile',
+                optDiffMedium: 'Normale',
+                optDiffDifficult: 'Difficile',
+                optIntuit: 'Intuitivo',
+                optClear: 'Chiaro',
+                optUnclear: 'Poco chiaro',
+                optConfusing: 'Confuso',
                 helpExample: 'Esempio di compito: "Accedi al sito web."',
                 exampleSteps: ['Ho/a aperto l\'app', 'Ho/a toccato l\'icona del profilo nell\'angolo', 'Si è aperta una finestra, ma non c\'era l\'opzione di accesso', 'Ho/a fatto clic su registra e ho/a compilato il modulo', 'Dopo la registrazione ero/a connesso/a'],
                 stepsError: 'Per favore completa il primo passaggio con almeno 3 caratteri',
@@ -778,11 +807,15 @@
             if (document.getElementById('optNo')) document.getElementById('optNo').textContent = t.optNo;
             if (document.getElementById('optUnsure')) document.getElementById('optUnsure').textContent = t.optUnsure;
             if (document.getElementById('labelSteps')) document.getElementById('labelSteps').textContent = t.labelSteps;
-            if (document.getElementById('labelDifficulty')) document.getElementById('labelDifficulty').textContent = t.labelDifficulty;
-            if (document.getElementById('optEasy')) document.getElementById('optEasy').textContent = t.optEasy;
-            if (document.getElementById('optMedium')) document.getElementById('optMedium').textContent = t.optMedium;
-            if (document.getElementById('optDifficult')) document.getElementById('optDifficult').textContent = t.optDifficult;
-            if (document.getElementById('optFast')) document.getElementById('optFast').textContent = t.optFast;
+            if (document.getElementById('labelTaskDifficulty')) document.getElementById('labelTaskDifficulty').textContent = t.labelTaskDifficulty;
+            if (document.getElementById('labelUX')) document.getElementById('labelUX').textContent = t.labelUX;
+            if (document.getElementById('optDiffEasy')) document.getElementById('optDiffEasy').textContent = t.optDiffEasy;
+            if (document.getElementById('optDiffMedium')) document.getElementById('optDiffMedium').textContent = t.optDiffMedium;
+            if (document.getElementById('optDiffDifficult')) document.getElementById('optDiffDifficult').textContent = t.optDiffDifficult;
+            if (document.getElementById('optIntuit')) document.getElementById('optIntuit').textContent = t.optIntuit;
+            if (document.getElementById('optClear')) document.getElementById('optClear').textContent = t.optClear;
+            if (document.getElementById('optUnclear')) document.getElementById('optUnclear').textContent = t.optUnclear;
+            if (document.getElementById('optConfusing')) document.getElementById('optConfusing').textContent = t.optConfusing;
             if (document.getElementById('helpExample')) document.getElementById('helpExample').textContent = t.helpExample;
             if (document.getElementById('helpStepsLabel')) document.getElementById('helpStepsLabel').textContent = t.labelSteps;
             if (document.getElementById('helpStepsList')) document.getElementById('helpStepsList').innerHTML = t.exampleSteps.map(s => `<li>${s}</li>`).join('');
@@ -881,11 +914,12 @@
 
         function validateFormComplete() {
             const completedChecked = document.querySelector('input[name="completed"]:checked');
-            const difficultyChecked = document.querySelector('input[name="difficulty"]:checked');
+            const taskDifficultyChecked = document.querySelector('input[name="taskDifficulty"]:checked');
+            const uxChecked = document.querySelector('input[name="ux"]:checked');
             const firstStep = document.querySelector('.step-input');
             const firstStepLength = firstStep ? firstStep.value.trim().length : 0;
             
-            return completedChecked && difficultyChecked && firstStepLength >= 3;
+            return completedChecked && taskDifficultyChecked && uxChecked && firstStepLength >= 3;
         }
 
         document.addEventListener('change', () => {
@@ -903,7 +937,8 @@
             const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
             const firstStep = document.querySelector('.step-input').value.trim();
             const completed = document.querySelector('input[name="completed"]:checked')?.value;
-            const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
+            const ux = document.querySelector('input[name="ux"]:checked')?.value;
             
             // Validate first step has at least 3 characters
             if (firstStep.length < 3) {
@@ -914,7 +949,8 @@
             document.getElementById('stepsError').classList.remove('show');
             formData[`task_${currentTask}_completed`] = completed;
             formData[`task_${currentTask}_steps`] = steps;
-            formData[`task_${currentTask}_difficulty`] = difficulty;
+            formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
+            formData[`task_${currentTask}_ux`] = ux;
 
             if (currentTask < 2) {
                 currentTask++;
@@ -928,10 +964,12 @@
         async function submitForm() {
             const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
             const completed = document.querySelector('input[name="completed"]:checked')?.value;
-            const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
+            const ux = document.querySelector('input[name="ux"]:checked')?.value;
             formData[`task_${currentTask}_completed`] = completed;
             formData[`task_${currentTask}_steps`] = steps;
-            formData[`task_${currentTask}_difficulty`] = difficulty;
+            formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
+            formData[`task_${currentTask}_ux`] = ux;
 
             const data = {
                 timestamp: new Date().toLocaleString(),
@@ -939,13 +977,16 @@
                 country: currentLang,
                 task_0_completed: formData.task_0_completed || '',
                 task_0_steps: (formData.task_0_steps || []).join(' | '),
-                task_0_difficulty: formData.task_0_difficulty || '',
+                task_0_taskDifficulty: formData.task_0_taskDifficulty || '',
+                task_0_ux: formData.task_0_ux || '',
                 task_1_completed: formData.task_1_completed || '',
                 task_1_steps: (formData.task_1_steps || []).join(' | '),
-                task_1_difficulty: formData.task_1_difficulty || '',
+                task_1_taskDifficulty: formData.task_1_taskDifficulty || '',
+                task_1_ux: formData.task_1_ux || '',
                 task_2_completed: formData.task_2_completed || '',
                 task_2_steps: (formData.task_2_steps || []).join(' | '),
-                task_2_difficulty: formData.task_2_difficulty || ''
+                task_2_taskDifficulty: formData.task_2_taskDifficulty || '',
+                task_2_ux: formData.task_2_ux || ''
             };
 
             try {
