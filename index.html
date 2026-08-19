@@ -421,6 +421,19 @@
     </style>
 </head>
 <body>
+    <div id="deviceWarning" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 12px; padding: 32px; max-width: 400px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            <div style="font-size: 48px; margin-bottom: 16px;">💻</div>
+            <h2 style="font-size: 24px; font-weight: 700; color: #1f2937; margin-bottom: 12px;" id="warningTitle">One more thing</h2>
+            <p style="font-size: 16px; color: #6b7280; line-height: 1.6; margin-bottom: 24px;" id="warningText">Please complete this survey on your desktop or laptop. You'll fill out the questionnaire there, and we'll give you a QR code to view the prototype on your mobile phone later. Keep your phone handy!</p>
+            <div style="margin-bottom: 24px; padding: 16px; background: #f3f4f6; border-radius: 8px;">
+                <p style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">Open this link on your desktop:</p>
+                <a href="https://drmax-survey.vercel.app/" target="_blank" style="display: inline-block; word-break: break-all; color: #0055BB; text-decoration: none; font-size: 14px; font-weight: 600;">https://drmax-survey.vercel.app/</a>
+            </div>
+            <button onclick="closeDeviceWarning()" style="background: #48860A; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%;">Got it, opening on desktop</button>
+        </div>
+    </div>
+    
     <div id="countryScreen" class="screen active">
         <div class="container">
             <div style="margin-bottom: 24px;">
@@ -457,6 +470,12 @@
                     <div class="requirement-icon">⏱️</div>
                     <div class="requirement-label" id="reqTime">15 minut</div>
                 </div>
+            </div>
+            <div style="margin: 32px 0; padding: 20px; background: #f3f4f6; border-radius: 8px;">
+                <p id="reqExplanation" style="font-size: 14px; color: #1f2937; line-height: 1.6; margin: 0;">
+                    <strong id="reqExplTitle">Jak to funguje:</strong><br>
+                    <span id="reqExplText">Na počítači vyplníte dotazník s otázkami. Mobilní telefon použijete pro prohlížení prototypu – naskenujete QR kód a testujete aplikaci přímo v mobilním prohlížeči.</span>
+                </p>
             </div>
             <div class="button-group">
                 <button class="btn-secondary" id="reqBackBtn" onclick="goToScreen('countryScreen')">Zpět</button>
@@ -571,6 +590,36 @@
     </div>
 
     <script>
+        // Device Detection
+        function detectDevice() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent.toLowerCase());
+            const isTablet = /ipad|android(?!.*mobi)/i.test(userAgent.toLowerCase());
+            return {
+                isMobile: isMobile && !isTablet,
+                isTablet: isTablet,
+                isDesktop: !isMobile && !isTablet
+            };
+        }
+
+        function showDeviceWarning() {
+            const device = detectDevice();
+            if (device.isMobile || device.isTablet) {
+                document.getElementById('deviceWarning').style.display = 'flex';
+                return true;
+            }
+            return false;
+        }
+
+        function closeDeviceWarning() {
+            document.getElementById('deviceWarning').style.display = 'none';
+        }
+
+        // Check device on page load
+        window.addEventListener('load', () => {
+            showDeviceWarning();
+        });
+
         const FIREBASE_URL = 'https://search-b530a-default-rtdb.europe-west1.firebasedatabase.app/responses.json';
         let currentLang = 'cs';
         let currentTask = 0;
@@ -588,11 +637,15 @@
             cs: {
                 introTitle: 'Odkud jste?',
                 introText: 'Provádíme výzkum lékárny Dr. Max online, abychom porozuměli tomu, jak uživatelé hledají a kupují produkty. Vaše zpětná vazba nám pomáhá zlepšit zkušenost. Test trvá přibližně 15 minut a je zcela anonymní.',
+                explTitle: 'Jak to funguje:',
+                explText: 'Na počítači vyplníš dotazník s otázkami. Mobilní telefon použiješ pro prohlížení prototypu – naskenuj QR kód a testuj aplikaci přímo v mobilním prohlížeči.',
                 reqTitle: 'Co budeš potřebovat',
                 reqSubtitle: 'Příprava na test',
                 reqMobile: 'Mobilní telefon',
                 reqComputer: 'Počítač',
                 reqTime: '15 minut',
+                reqExplTitle: 'Jak to funguje:',
+                reqExplText: 'Na počítači vyplníš dotazník s otázkami. Mobilní telefon použiješ pro prohlížení prototypu – naskenuj QR kód a testuj aplikaci přímo v mobilním prohlížeči.',
                 prepTitle: 'Příprava',
                 prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvořený pro:',
@@ -630,16 +683,22 @@
                 progressLabel: 'Postup',
                 thankYou: 'Děkujeme!',
                 submitted: 'Vaše odpovědi byly uloženy. Děkujeme za váš čas.',
-                startOver: 'Začít znovu'
+                startOver: 'Začít znovu',
+                deviceWarningTitle: 'Ještě jedna věc',
+                deviceWarningText: 'Vyplň prosím tento průzkum na svém počítači nebo notebooku. Vyplníš dotazník tady a pak ti dáme QR kód, kterým si můžeš prohlédnout prototyp na svém mobilním telefonu později. Drž si telefon po ruce!'
             },
             sk: {
                 introTitle: 'Kde ste z?',
                 introText: 'Robíme výskum o online lekárni Dr. Max, aby sme pochopili, ako používatelia hľadajú a kupujú produkty. Vaša spätná väzba nám pomáha zlepšiť skúsenosť. Test trvá približne 15 minút a je úplne anonymný.',
+                explTitle: 'Ako to funguje:',
+                explText: 'Na počítači vyplníš dotazník s otázkami. Mobilný telefón použiješ na prehliadanie prototypu – naskenuj QR kód a testuj aplikáciu priamo v mobilnom prehliadači.',
                 reqTitle: 'Čo budeš potrebovať',
                 reqSubtitle: 'Príprava na test',
                 reqMobile: 'Mobilný telefón',
                 reqComputer: 'Počítač',
                 reqTime: '15 minút',
+                reqExplTitle: 'Ako to funguje:',
+                reqExplText: 'Na počítači vyplníš dotazník s otázkami. Mobilný telefón použiješ na prehliadanie prototypu – naskenuj QR kód a testuj aplikáciu priamo v mobilnom prehliadači.',
                 prepTitle: 'Príprava',
                 prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvorený pre:',
@@ -677,16 +736,22 @@
                 progressLabel: 'Postup',
                 thankYou: 'Ďakujeme!',
                 submitted: 'Tvoje odpovede boli uložené. Ďakujeme za tvoj čas.',
-                startOver: 'Začať nanovo'
+                startOver: 'Začať nanovo',
+                deviceWarningTitle: 'Ešte jedna vec',
+                deviceWarningText: 'Vyplň prosím tento prieskum na svojom počítači alebo notebooku. Vyplníš dotazník tu a potom ti dáme QR kód, ktorým si môžeš prehliadnuť prototyp na svojom mobilnom telefóne neskôr. Maj si telefón po ruke!'
             },
             ro: {
                 introTitle: 'De unde ești?',
                 introText: 'Realizăm o cercetare cu privire la farmacie online Dr. Max pentru a înțelege cum utilizatorii caută și cumpără produse. Feedback-ul dvs. ne ajută să îmbunătățim experiența. Testul durează aproximativ 15 minute și este complet anonim.',
+                explTitle: 'Cum funcționează:',
+                explText: 'Pe computer vei completa chestionarul cu întrebări. Telefonul mobil va fi folosit pentru a vizualiza prototipul – scanează codul QR și testează aplicația direct în browserul mobil.',
                 reqTitle: 'Ce vei avea nevoie',
                 reqSubtitle: 'Pregătire pentru test',
                 reqMobile: 'Telefon mobil',
                 reqComputer: 'Calculator',
                 reqTime: '15 minute',
+                reqExplTitle: 'Cum funcționează:',
+                reqExplText: 'Pe computer vei completa chestionarul cu întrebări. Telefonul mobil va fi folosit pentru a vizualiza prototipul – scanează codul QR și testează aplicația direct în browserul mobil.',
                 prepTitle: 'Pregătire',
                 prepSubtitle: 'Pe telefon scaneaza cu camera foto:',
                 qrLabel: 'Cod QR generat pentru:',
@@ -724,16 +789,22 @@
                 progressLabel: 'Progres',
                 thankYou: 'Îți mulțumim!',
                 submitted: 'Răspunsurile tale au fost salvate. Mulțumim pentru timpul tău.',
-                startOver: 'Începe din nou'
+                startOver: 'Începe din nou',
+                deviceWarningTitle: 'Încă o chestie',
+                deviceWarningText: 'Te rog, completează acest sondaj pe computerul tău de birou sau laptop. Vei completa chestionarul aici și apoi îți vom da un cod QR pentru a vizualiza prototipul pe telefonul tău mobil mai târziu. Ține-ți telefonul la îndemână!'
             },
             pl: {
                 introTitle: 'Skąd jesteś?',
                 introText: 'Prowadzimy badania dotyczące apteki internetowej Dr. Max, aby zrozumieć, jak użytkownicy szukają i kupują produkty. Twoja opinia pomaga nam poprawiać doświadczenie. Test trwa około 15 minut i jest całkowicie anonimowy.',
+                explTitle: 'Jak to działa:',
+                explText: 'Na komputerze wypełnisz ankietę z pytaniami. Telefon komórkowy będzie używany do przeglądania prototypu – zeskanuj kod QR i testuj aplikację bezpośrednio w przeglądarce mobilnej.',
                 reqTitle: 'Co będziesz potrzebować',
                 reqSubtitle: 'Przygotowanie do testu',
                 reqMobile: 'Telefon komórkowy',
                 reqComputer: 'Komputer',
                 reqTime: '15 minut',
+                reqExplTitle: 'Jak to działa:',
+                reqExplText: 'Na komputerze wypełnisz ankietę z pytaniami. Telefon komórkowy będzie używany do przeglądania prototypu – zeskanuj kod QR i testuj aplikację bezpośrednio w przeglądarce mobilnej.',
                 prepTitle: 'Przygotowanie',
                 prepSubtitle: 'Na telefonie zeskanuj kamerą:',
                 qrLabel: 'Kod QR wygenerowany dla:',
@@ -771,16 +842,22 @@
                 progressLabel: 'Postęp',
                 thankYou: 'Dziękujemy!',
                 submitted: 'Twoje odpowiedzi zostały zapisane. Dziękujemy za Twój czas.',
-                startOver: 'Zacznij od nowa'
+                startOver: 'Zacznij od nowa',
+                deviceWarningTitle: 'Jeszcze jedna rzecz',
+                deviceWarningText: 'Proszę, wypełnij tę ankietę na swoim komputerze stacjonarnym lub laptopie. Wypełnisz ankietę tutaj, a potem damy ci kod QR, aby móc przeglądać prototyp na swoim telefonie komórkowym później. Trzymaj telefon blisko!'
             },
             it: {
                 introTitle: 'Da dove vieni?',
                 introText: 'Stiamo conducendo una ricerca sulla farmacia online Dr. Max per capire come gli utenti cercano e acquistano prodotti. I tuoi commenti ci aiutano a migliorare l\'esperienza. Il test dura circa 15 minuti ed è completamente anonimo.',
+                explTitle: 'Come funziona:',
+                explText: 'Sul computer completerai il questionario con le domande. Il telefono mobile verrà utilizzato per visualizzare il prototipo – scansiona il codice QR e testa l\'applicazione direttamente nel browser mobile.',
                 reqTitle: 'Di cosa avrai bisogno',
                 reqSubtitle: 'Preparazione per il test',
                 reqMobile: 'Telefono cellulare',
                 reqComputer: 'Computer',
                 reqTime: '15 minuti',
+                reqExplTitle: 'Come funziona:',
+                reqExplText: 'Sul computer completerai il questionario con le domande. Il telefono mobile verrà utilizzato per visualizzare il prototipo – scansiona il codice QR e testa l\'applicazione direttamente nel browser mobile.',
                 prepTitle: 'Preparazione',
                 prepSubtitle: 'Sul cellulare scannerizza con la fotocamera:',
                 qrLabel: 'Codice QR generato per:',
@@ -818,7 +895,9 @@
                 progressLabel: 'Progresso',
                 thankYou: 'Grazie!',
                 submitted: 'Le tue risposte sono state salvate. Grazie per il tuo tempo.',
-                startOver: 'Inizia di nuovo'
+                startOver: 'Inizia di nuovo',
+                deviceWarningTitle: 'Un\'ultima cosa',
+                deviceWarningText: 'Per favore, completa questo sondaggio sul tuo computer desktop o laptop. Completerai il questionario qui e poi ti daremo un codice QR per visualizzare il prototipo sul tuo cellulare in seguito. Tieni il tuo telefono a portata di mano!'
             }
         };
 
@@ -868,6 +947,10 @@
             if (document.getElementById('reqMobile')) document.getElementById('reqMobile').textContent = t.reqMobile;
             if (document.getElementById('reqComputer')) document.getElementById('reqComputer').textContent = t.reqComputer;
             if (document.getElementById('reqTime')) document.getElementById('reqTime').textContent = t.reqTime;
+            if (document.getElementById('reqExplTitle')) document.getElementById('reqExplTitle').textContent = t.reqExplTitle;
+            if (document.getElementById('reqExplText')) document.getElementById('reqExplText').textContent = t.reqExplText;
+            if (document.getElementById('warningTitle')) document.getElementById('warningTitle').textContent = t.deviceWarningTitle;
+            if (document.getElementById('warningText')) document.getElementById('warningText').textContent = t.deviceWarningText;
             if (document.getElementById('qrTitle')) document.getElementById('qrTitle').textContent = t.prepTitle;
             const instructions = t.qrInstructions || t.instructions;
             let instructionsHTML = `<li style="margin-bottom: 12px; text-align: center;">${instructions[0]}</li>`;
