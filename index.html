@@ -493,7 +493,7 @@
             </div>
             
             <div class="button-group">
-                <button class="btn-secondary" id="formBackBtn" onclick="goToScreen('qrScreen');">Zpět</button>
+                <button class="btn-secondary" id="formBackBtn" onclick="backTask();">Zpět</button>
                 <button class="btn-primary" id="nextBtn" onclick="nextTask()" disabled>Další</button>
             </div>
         </div>
@@ -980,11 +980,7 @@
         });
 
         function nextTask() {
-            const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
             const firstStep = document.querySelector('.step-input').value.trim();
-            const completed = document.querySelector('input[name="completed"]:checked')?.value;
-            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
-            const ux = document.querySelector('input[name="ux"]:checked')?.value;
             
             // Validate first step has at least 3 characters
             if (firstStep.length < 3) {
@@ -993,10 +989,7 @@
             }
             
             document.getElementById('stepsError').classList.remove('show');
-            formData[`task_${currentTask}_completed`] = completed;
-            formData[`task_${currentTask}_steps`] = steps;
-            formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
-            formData[`task_${currentTask}_ux`] = ux;
+            saveCurrentTaskData();
 
             if (currentTask < 2) {
                 currentTask++;
@@ -1005,6 +998,96 @@
             } else {
                 submitForm();
             }
+        }
+
+        function backTask() {
+            saveCurrentTaskData();
+
+            if (currentTask > 0) {
+                currentTask--;
+                goToScreen('formScreen');
+                updateFormUI();
+                loadTaskData();
+            } else {
+                goToScreen('qrScreen');
+            }
+        }
+
+        function saveCurrentTaskData() {
+            const steps = Array.from(document.querySelectorAll('.step-input')).map(i => i.value).filter(v => v);
+            const completed = document.querySelector('input[name="completed"]:checked')?.value;
+            const taskDifficulty = document.querySelector('input[name="taskDifficulty"]:checked')?.value;
+            const ux = document.querySelector('input[name="ux"]:checked')?.value;
+            
+            formData[`task_${currentTask}_completed`] = completed;
+            formData[`task_${currentTask}_steps`] = steps;
+            formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
+            formData[`task_${currentTask}_ux`] = ux;
+        }
+
+        function loadTaskData() {
+            // Show questions immediately when loading previous task data
+            document.getElementById('readyForQuestionsBtn').style.display = 'none';
+            document.getElementById('formQuestionsContainer').classList.add('show');
+            document.getElementById('formQuestionsContainer').style.display = 'block';
+
+            // Restore completed radio
+            const completed = formData[`task_${currentTask}_completed`];
+            if (completed) {
+                document.querySelector(`input[name="completed"][value="${completed}"]`).checked = true;
+            }
+
+            // Restore steps
+            const steps = formData[`task_${currentTask}_steps`] || [];
+            const stepsContainer = document.getElementById('stepsContainer');
+            stepsContainer.innerHTML = '';
+            steps.forEach((step, index) => {
+                if (index === 0) {
+                    stepsContainer.innerHTML = `
+                        <div class="step-input-wrapper">
+                            <span class="step-number">1.</span>
+                            <input type="text" class="step-input" data-step="1" placeholder="Krok 1...">
+                        </div>
+                    `;
+                    stepsContainer.querySelector('.step-input').value = step;
+                }
+            });
+
+            // Add remaining steps dynamically
+            if (steps.length > 1) {
+                const tLang = translations[currentLang];
+                for (let i = 1; i < steps.length; i++) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'step-input-wrapper';
+                    wrapper.innerHTML = `
+                        <span class="step-number">${i + 1}.</span>
+                        <input type="text" class="step-input" data-step="${i + 1}" placeholder="${tLang.stepPlaceholder} ${i + 1}...">
+                    `;
+                    const input = wrapper.querySelector('.step-input');
+                    input.value = steps[i];
+                    stepsContainer.appendChild(wrapper);
+                }
+                attachStepListeners(tLang);
+            }
+
+            // Restore task difficulty radio
+            const taskDifficulty = formData[`task_${currentTask}_taskDifficulty`];
+            if (taskDifficulty) {
+                document.querySelector(`input[name="taskDifficulty"][value="${taskDifficulty}"]`).checked = true;
+            }
+
+            // Restore UX radio
+            const ux = formData[`task_${currentTask}_ux`];
+            if (ux) {
+                document.querySelector(`input[name="ux"][value="${ux}"]`).checked = true;
+            }
+
+            // Re-attach all listeners
+            const tLang = translations[currentLang];
+            attachStepListeners(tLang);
+            
+            // Update button state
+            document.getElementById('nextBtn').disabled = !validateFormComplete();
         }
 
         async function submitForm() {
