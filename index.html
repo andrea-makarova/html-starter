@@ -471,12 +471,6 @@
                     <div class="requirement-label" id="reqTime">15 minut</div>
                 </div>
             </div>
-            <div style="margin: 32px 0; padding: 20px; background: #f3f4f6; border-radius: 8px;">
-                <p id="reqExplanation" style="font-size: 14px; color: #1f2937; line-height: 1.6; margin: 0;">
-                    <strong id="reqExplTitle">Jak to funguje:</strong><br>
-                    <span id="reqExplText">Na počítači vyplníte dotazník s otázkami. Mobilní telefon použijete pro prohlížení prototypu – naskenujete QR kód a testujete aplikaci přímo v mobilním prohlížeči.</span>
-                </p>
-            </div>
             <div class="button-group">
                 <button class="btn-secondary" id="reqBackBtn" onclick="goToScreen('countryScreen')">Zpět</button>
                 <button class="btn-primary" id="reqContinueBtn" onclick="goToScreen('qrScreen');">Pokračovat</button>
@@ -648,8 +642,6 @@
                 reqMobile: 'Mobilní telefon',
                 reqComputer: 'Počítač',
                 reqTime: '15 minut',
-                reqExplTitle: 'Jak to funguje:',
-                reqExplText: 'Na počítači vyplníš dotazník s otázkami. Mobilní telefon použiješ pro prohlížení prototypu – naskenuj QR kód a testuj aplikaci přímo v mobilním prohlížeči.',
                 prepTitle: 'Příprava',
                 prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvořený pro:',
@@ -701,8 +693,6 @@
                 reqMobile: 'Mobilný telefón',
                 reqComputer: 'Počítač',
                 reqTime: '15 minút',
-                reqExplTitle: 'Ako to funguje:',
-                reqExplText: 'Na počítači vyplníš dotazník s otázkami. Mobilný telefón použiješ na prehliadanie prototypu – naskenuj QR kód a testuj aplikáciu priamo v mobilnom prehliadači.',
                 prepTitle: 'Príprava',
                 prepSubtitle: 'Na mobile naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvorený pre:',
@@ -754,8 +744,6 @@
                 reqMobile: 'Telefon mobil',
                 reqComputer: 'Calculator',
                 reqTime: '15 minute',
-                reqExplTitle: 'Cum funcționează:',
-                reqExplText: 'Pe computer vei completa chestionarul cu întrebări. Telefonul mobil va fi folosit pentru a vizualiza prototipul – scanează codul QR și testează aplicația direct în browserul mobil.',
                 prepTitle: 'Pregătire',
                 prepSubtitle: 'Pe telefon scaneaza cu camera foto:',
                 qrLabel: 'Cod QR generat pentru:',
@@ -807,8 +795,6 @@
                 reqMobile: 'Telefon komórkowy',
                 reqComputer: 'Komputer',
                 reqTime: '15 minut',
-                reqExplTitle: 'Jak to działa:',
-                reqExplText: 'Na komputerze wypełnisz ankietę z pytaniami. Telefon komórkowy będzie używany do przeglądania prototypu – zeskanuj kod QR i testuj aplikację bezpośrednio w przeglądarce mobilnej.',
                 prepTitle: 'Przygotowanie',
                 prepSubtitle: 'Na telefonie zeskanuj kamerą:',
                 qrLabel: 'Kod QR wygenerowany dla:',
@@ -860,8 +846,6 @@
                 reqMobile: 'Telefono cellulare',
                 reqComputer: 'Computer',
                 reqTime: '15 minuti',
-                reqExplTitle: 'Come funziona:',
-                reqExplText: 'Sul computer completerai il questionario con le domande. Il telefono mobile verrà utilizzato per visualizzare il prototipo – scansiona il codice QR e testa l\'applicazione direttamente nel browser mobile.',
                 prepTitle: 'Preparazione',
                 prepSubtitle: 'Sul cellulare scannerizza con la fotocamera:',
                 qrLabel: 'Codice QR generato per:',
@@ -951,8 +935,6 @@
             if (document.getElementById('reqMobile')) document.getElementById('reqMobile').textContent = t.reqMobile;
             if (document.getElementById('reqComputer')) document.getElementById('reqComputer').textContent = t.reqComputer;
             if (document.getElementById('reqTime')) document.getElementById('reqTime').textContent = t.reqTime;
-            if (document.getElementById('reqExplTitle')) document.getElementById('reqExplTitle').textContent = t.reqExplTitle;
-            if (document.getElementById('reqExplText')) document.getElementById('reqExplText').textContent = t.reqExplText;
             if (document.getElementById('warningTitle')) document.getElementById('warningTitle').textContent = t.deviceWarningTitle;
             if (document.getElementById('warningText')) document.getElementById('warningText').textContent = t.deviceWarningText;
             if (document.getElementById('qrTitle')) document.getElementById('qrTitle').textContent = t.prepTitle;
