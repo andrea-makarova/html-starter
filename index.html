@@ -490,8 +490,8 @@
                 </div>
                 <span style="font-size: 12px; color: #9ca3af; white-space: nowrap;" id="progressText">1 / 3</span>
             </div>
-            <div class="task-counter" id="taskCounter" style="font-size: 13px; color: #6b7280; display: inline-block; margin-bottom: 40px;">1 / 3 - Dr. Max usability test</div>
-            <h1 id="taskTitle" style="font-size: 24px; font-weight: 700; color: #1f2937; margin-bottom: 16px;">Task title</h1>
+            <div class="task-counter" id="taskCounter" style="display: none;">1 / 3 - Dr. Max usability test</div>
+            <h1 id="taskTitle" style="display: none;">Task title</h1>
             <p id="taskDesc" style="font-size: 18px; font-weight: 600; color: #1f2937; margin-bottom: 40px; line-height: 1.6; padding: 20px; background-color: #E8F5E9; border-radius: 8px;">Task description</p>
             
             <button class="btn-primary" id="readyForQuestionsBtn" onclick="showQuestions()" style="width: 100%; margin-bottom: 40px;">Jsem hotový, pojďme na otázky</button>
@@ -942,10 +942,8 @@
             const tLang = translations[currentLang];
             const progressPercent = ((currentTask + 1) / 3) * 100;
             
-            document.getElementById('taskCounter').textContent = `${currentTask + 1} / 3 - Dr. Max usability test`;
             document.getElementById('progressText').textContent = `${currentTask + 1} / 3`;
             document.getElementById('progressBar').style.width = `${progressPercent}%`;
-            document.getElementById('taskTitle').textContent = t.title;
             document.getElementById('taskDesc').textContent = t.desc;
             document.getElementById('nextBtn').textContent = currentTask === 2 ? tLang.submitBtn : tLang.nextBtn;
             
@@ -1088,11 +1086,7 @@
         }
 
         function loadTaskData() {
-            const t = translations[currentLang].tasks[currentTask];
             const tLang = translations[currentLang];
-            
-            // Update title and description for loaded task
-            document.getElementById('taskTitle').textContent = t.title;
             
             // Show questions immediately when loading previous task data
             document.getElementById('readyForQuestionsBtn').style.display = 'none';
