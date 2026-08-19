@@ -603,11 +603,11 @@
         }
 
         function showDeviceWarning() {
-            const device = detectDevice();
             const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
             
-            // Only show modal on mobile/tablet devices AND screens smaller than 768px (actual mobile)
-            if ((device.isMobile || device.isTablet) && viewportWidth < 768) {
+            // Only show modal on screens smaller than 768px (phones only)
+            // Ignore user agent - viewport width is the primary check
+            if (viewportWidth < 768) {
                 document.getElementById('deviceWarning').style.display = 'flex';
                 return true;
             }
