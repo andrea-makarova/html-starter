@@ -436,6 +436,10 @@
             <div class="task-counter" id="taskCounter" style="font-size: 13px; color: #6b7280; display: inline-block; margin-bottom: 40px;">1 / 3 - Dr. Max usability test</div>
             <p id="taskDesc" style="font-size: 18px; font-weight: 600; color: #1f2937; margin-bottom: 40px; line-height: 1.6; padding: 20px; background-color: #E8F5E9; border-radius: 8px;">Task description</p>
             
+            <button class="btn-primary" id="readyForQuestionsBtn" onclick="showQuestions()" style="width: 100%; margin-bottom: 40px;">Jsem hotový, pojďme na otázky</button>
+            
+            <div id="formQuestionsContainer" style="display: none;">
+            
             <div class="form-section">
                 <label class="form-label" id="labelCompleted">Podařilo se mi úkol dokončit?</label>
                 <div class="radio-group">
@@ -471,6 +475,8 @@
                     <label class="radio-item"><input type="radio" name="ux" value="unclear"><span id="optUnclear">Nejasné</span></label>
                     <label class="radio-item"><input type="radio" name="ux" value="confusing"><span id="optConfusing">Matoucí</span></label>
                 </div>
+            </div>
+            </div>
             </div>
             
             <div class="button-group">
@@ -536,14 +542,14 @@
                     { title: 'Browse product information', desc: 'ℹ️ Najděte informace o produktech z řady "Vichy Liftactiv"' },
                     { title: 'Find program information', desc: '💳 Najděte informace o Benefitních poukazech. Použijte hledání.' }
                 ],
-                labelCompleted: 'Podařilo se mi úkol dokončit?',
+                labelCompleted: 'Podařilo se ti dokončit úlohu?',
                 optYes: 'Ano, podařilo',
                 optNo: 'Ne, nepodařilo',
                 optUnsure: 'Nejsem si jistý',
-                labelSteps: 'Jakými kroky jsem postupoval/a:',
+                labelSteps: 'Jaké kroky jsi vykonal/a?',
                 stepPlaceholder: 'Krok',
-                labelTaskDifficulty: 'Jaká byla obtížnost?',
-                labelUX: 'Jaký byl zážitek?',
+                labelTaskDifficulty: 'Jak obtížné bylo dokončení úlohy?',
+                labelUX: 'Jaké bylo dokončení úlohy?',
                 optDiffEasy: 'Snadné',
                 optDiffMedium: 'Normální',
                 optDiffDifficult: 'Obtížné',
@@ -559,6 +565,7 @@
                 startTestBtn: 'Začít test',
                 nextBtn: 'Další',
                 submitBtn: 'Odeslat',
+                readyForQuestionsBtn: 'Jsem hotový, pojďme na otázky',
                 thankYou: 'Děkujeme!',
                 submitted: 'Vaše odpovědi byly uloženy. Děkujeme za váš čas.',
                 startOver: 'Začít znovu'
@@ -581,14 +588,14 @@
                     { title: 'Prehliadaj informácie o produkte', desc: 'ℹ️ Nájdi informácie o produktoch z rady "Vichy Liftactiv"' },
                     { title: 'Nájdi informácie o programe', desc: '💳 Nájdi informácie o Benefitných poukazech. Použi hľadání.' }
                 ],
-                labelCompleted: 'Podarilo sa mi úlohu dokončiť?',
+                labelCompleted: 'Podarilo sa ti dokončiť úlohu?',
                 optYes: 'Áno, podarilo',
                 optNo: 'Nie, nepodarilo',
                 optUnsure: 'Nie som si istý',
-                labelSteps: 'Aké kroky som vykonala/vykonal:',
+                labelSteps: 'Aké kroky si vykonal/a?',
                 stepPlaceholder: 'Krok',
-                labelTaskDifficulty: 'Aká bola obťažnosť?',
-                labelUX: 'Aký bol zážitok?',
+                labelTaskDifficulty: 'Aké obtiažné bolo dokončenie úlohy?',
+                labelUX: 'Aké bolo dokončenie úlohy?',
                 optDiffEasy: 'Ľahké',
                 optDiffMedium: 'Normálne',
                 optDiffDifficult: 'Ťažké',
@@ -604,6 +611,7 @@
                 startTestBtn: 'Začať test',
                 nextBtn: 'Ďalej',
                 submitBtn: 'Odoslať',
+                readyForQuestionsBtn: 'Som hotový, poďme na otázky',
                 thankYou: 'Ďakujeme!',
                 submitted: 'Tvoje odpovede boli uložené. Ďakujeme za tvoj čas.',
                 startOver: 'Začať nanovo'
@@ -626,14 +634,14 @@
                     { title: 'Explorează informații produs', desc: 'ℹ️ Găsește informații despre produsele din linia "Vichy Liftactiv"' },
                     { title: 'Găsește informații program', desc: '💳 Găsește informații despre voucherele Benefitare. Folosește căutarea.' }
                 ],
-                labelCompleted: 'Am reușit să termin sarcina?',
+                labelCompleted: 'Ai reușit să termini sarcina?',
                 optYes: 'Da, am reușit',
                 optNo: 'Nu, nu am reușit',
                 optUnsure: 'Nu sunt sigur',
-                labelSteps: 'Pașii pe care i-am urmat:',
+                labelSteps: 'Pașii pe care i-ai urmat?',
                 stepPlaceholder: 'Pasul',
-                labelTaskDifficulty: 'Care a fost dificultatea?',
-                labelUX: 'Care a fost experiența?',
+                labelTaskDifficulty: 'Cât de greu a fost să termini sarcina?',
+                labelUX: 'Cum a fost completarea sarcinii?',
                 optDiffEasy: 'Ușor',
                 optDiffMedium: 'Normal',
                 optDiffDifficult: 'Dificil',
@@ -649,6 +657,7 @@
                 startTestBtn: 'Începe testul',
                 nextBtn: 'Următoarea',
                 submitBtn: 'Trimite',
+                readyForQuestionsBtn: 'Sunt gata, hai la intrebari',
                 thankYou: 'Îți mulțumim!',
                 submitted: 'Răspunsurile tale au fost salvate. Mulțumim pentru timpul tău.',
                 startOver: 'Începe din nou'
@@ -671,14 +680,14 @@
                     { title: 'Przeglądaj informacje produktu', desc: 'ℹ️ Znajdź informacje o produktach z linii "Vichy Liftactiv"' },
                     { title: 'Znajdź informacje programu', desc: '💳 Znajdź informacje o voucherach promocyjnych. Użyj wyszukiwania.' }
                 ],
-                labelCompleted: 'Czy udało mi się ukończyć zadanie?',
+                labelCompleted: 'Czy udało ci się ukończyć zadanie?',
                 optYes: 'Tak, udało się',
                 optNo: 'Nie, nie udało się',
                 optUnsure: 'Nie jestem pewny',
-                labelSteps: 'Jakie kroki wykonałem/am:',
+                labelSteps: 'Jakie kroki wykonałeś/aś?',
                 stepPlaceholder: 'Krok',
-                labelTaskDifficulty: 'Jaki była trudność?',
-                labelUX: 'Jakie było doświadczenie?',
+                labelTaskDifficulty: 'Jak trudne było wykonanie zadania?',
+                labelUX: 'Jakie było ukończenie zadania?',
                 optDiffEasy: 'Łatwe',
                 optDiffMedium: 'Normalne',
                 optDiffDifficult: 'Trudne',
@@ -694,6 +703,7 @@
                 startTestBtn: 'Zacznij test',
                 nextBtn: 'Dalej',
                 submitBtn: 'Prześlij',
+                readyForQuestionsBtn: 'Jestem gotowy, przejdźmy do pytań',
                 thankYou: 'Dziękujemy!',
                 submitted: 'Twoje odpowiedzi zostały zapisane. Dziękujemy za Twój czas.',
                 startOver: 'Zacznij od nowa'
@@ -716,14 +726,14 @@
                     { title: 'Esplora informazioni prodotto', desc: 'ℹ️ Trova informazioni sui prodotti della linea "Vichy Liftactiv"' },
                     { title: 'Trova informazioni programma', desc: '💳 Trova informazioni sui buoni vantaggi. Usa la ricerca.' }
                 ],
-                labelCompleted: 'Sono riuscito a completare il compito?',
+                labelCompleted: 'Sei riuscito a completare il compito?',
                 optYes: 'Sì, sono riuscito',
                 optNo: 'No, non sono riuscito',
                 optUnsure: 'Non sono sicuro',
-                labelSteps: 'I passaggi che ho seguito:',
+                labelSteps: 'I passaggi che hai seguito?',
                 stepPlaceholder: 'Passaggio',
-                labelTaskDifficulty: 'Quale è stata la difficoltà?',
-                labelUX: 'Come è stata l\'esperienza?',
+                labelTaskDifficulty: 'Quanto è stato difficile completare il compito?',
+                labelUX: 'Com\'è stato il completamento del compito?',
                 optDiffEasy: 'Facile',
                 optDiffMedium: 'Normale',
                 optDiffDifficult: 'Difficile',
@@ -739,6 +749,7 @@
                 startTestBtn: 'Inizia il test',
                 nextBtn: 'Avanti',
                 submitBtn: 'Invia',
+                readyForQuestionsBtn: 'Sono pronto, andiamo alle domande',
                 thankYou: 'Grazie!',
                 submitted: 'Le tue risposte sono state salvate. Grazie per il tuo tempo.',
                 startOver: 'Inizia di nuovo'
@@ -828,6 +839,17 @@
             if (document.getElementById('qrStartTestBtn')) document.getElementById('qrStartTestBtn').textContent = t.startTestBtn;
             if (document.getElementById('formBackBtn')) document.getElementById('formBackBtn').textContent = t.backBtn;
             if (document.getElementById('nextBtn')) document.getElementById('nextBtn').textContent = currentTask === 2 ? t.submitBtn : t.nextBtn;
+            if (document.getElementById('readyForQuestionsBtn')) document.getElementById('readyForQuestionsBtn').textContent = t.readyForQuestionsBtn;
+        }
+
+        function showQuestions() {
+            document.getElementById('readyForQuestionsBtn').style.display = 'none';
+            document.getElementById('formQuestionsContainer').style.display = 'block';
+        }
+
+        function hideQuestions() {
+            document.getElementById('readyForQuestionsBtn').style.display = 'block';
+            document.getElementById('formQuestionsContainer').style.display = 'none';
         }
 
         function goToForm() {
@@ -858,6 +880,9 @@
             
             // Add event listeners for dynamic step display
             attachStepListeners(tLang);
+            
+            // Hide questions initially
+            hideQuestions();
             
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             document.getElementById('nextBtn').disabled = true;
