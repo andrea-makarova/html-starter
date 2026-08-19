@@ -604,7 +604,10 @@
 
         function showDeviceWarning() {
             const device = detectDevice();
-            if (device.isMobile || device.isTablet) {
+            const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+            
+            // Only show modal on mobile/tablet devices AND screens smaller than 1024px
+            if ((device.isMobile || device.isTablet) && viewportWidth < 1024) {
                 document.getElementById('deviceWarning').style.display = 'flex';
                 return true;
             }
