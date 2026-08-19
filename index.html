@@ -369,6 +369,19 @@
         .error-message.show {
             display: block;
         }
+        #formQuestionsContainer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            display: none;
+        }
+        #formQuestionsContainer.show {
+            display: block;
+            max-height: 2000px;
+        }
+        #readyForQuestionsBtn {
+            transition: background-color 0.2s ease;
+        }
     </style>
 </head>
 <body>
@@ -438,7 +451,7 @@
             
             <button class="btn-primary" id="readyForQuestionsBtn" onclick="showQuestions()" style="width: 100%; margin-bottom: 40px;">Jsem hotový, pojďme na otázky</button>
             
-            <div id="formQuestionsContainer" style="display: none;">
+            <div id="formQuestionsContainer">
             
             <div class="form-section">
                 <label class="form-label" id="labelCompleted">Podařilo se mi úkol dokončit?</label>
@@ -844,12 +857,20 @@
 
         function showQuestions() {
             document.getElementById('readyForQuestionsBtn').style.display = 'none';
-            document.getElementById('formQuestionsContainer').style.display = 'block';
+            const container = document.getElementById('formQuestionsContainer');
+            container.style.display = 'block';
+            setTimeout(() => {
+                container.classList.add('show');
+            }, 10);
         }
 
         function hideQuestions() {
-            document.getElementById('readyForQuestionsBtn').style.display = 'block';
-            document.getElementById('formQuestionsContainer').style.display = 'none';
+            const container = document.getElementById('formQuestionsContainer');
+            container.classList.remove('show');
+            setTimeout(() => {
+                container.style.display = 'none';
+                document.getElementById('readyForQuestionsBtn').style.display = 'block';
+            }, 400);
         }
 
         function goToForm() {
