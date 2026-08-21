@@ -571,6 +571,11 @@
                     <label class="radio-item"><input type="radio" name="ux" value="confusing"><span id="optConfusing">Matoucí</span></label>
                 </div>
             </div>
+            
+            <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                <label class="form-label" id="labelAdditionalThoughts">Další poznámky</label>
+                <textarea id="additionalThoughts" placeholder="Máte něco dalšího, co byste chtěli nám sdělit?" style="width: 100%; min-height: 100px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; color: #1f2937; resize: vertical;"></textarea>
+            </div>
             </div>
             </div>
             
@@ -756,7 +761,9 @@
                 qrStep3: 'Po kliknutí na tlačítko "začít test" se zobrazí pokyny k úloze',
                 qrStep4: 'Na mobilu se pokus úlohu vyřešit',
                 qrStep5: 'Po vyřešení zapiš na počítači výsledek',
-                qrGotIt: 'Rozumím'
+                qrGotIt: 'Rozumím',
+                additionalThoughtsLabel: 'Další poznámky',
+                additionalThoughtsPlaceholder: 'Máte něco dalšího, co byste chtěli nám sdělit?'
             },
             sk: {
                 introTitle: 'Kde ste z?',
@@ -813,7 +820,9 @@
                 qrStep3: 'Po kliknutí na tlačítko "začať test" sa zobrazia pokyny k úlohe',
                 qrStep4: 'Na mobile sa pokús úlohu vyriešiť',
                 qrStep5: 'Po vyriešení zapíš na počítači výsledok',
-                qrGotIt: 'Rozumiem'
+                qrGotIt: 'Rozumiem',
+                additionalThoughtsLabel: 'Ďalšie poznámky',
+                additionalThoughtsPlaceholder: 'Máte niečo ďalšie, čo by ste chceli nám povedať?'
             },
             ro: {
                 introTitle: 'De unde ești?',
@@ -870,7 +879,9 @@
                 qrStep3: 'După ce ai apăsat pe butonul "Incepe testul" vor apărea instrucțiunile sarcinii',
                 qrStep4: 'Pe telefon, încearcă să rezolvi sarcina',
                 qrStep5: 'După rezolvare, scrie rezultatul pe calculator',
-                qrGotIt: 'Am înțeles'
+                qrGotIt: 'Am înțeles',
+                additionalThoughtsLabel: 'Observații suplimentare',
+                additionalThoughtsPlaceholder: 'Aveți ceva altceva pe care ați dori să ne spuneți?'
             },
             pl: {
                 introTitle: 'Skąd jesteś?',
@@ -927,7 +938,9 @@
                 qrStep3: 'Po kliknięciu przycisku "Zacznij test" pojawią się instrukcje zadania',
                 qrStep4: 'Na telefonie spróbuj rozwiązać zadanie',
                 qrStep5: 'Po rozwiązaniu wpisz wynik na komputerze',
-                qrGotIt: 'Rozumiem'
+                qrGotIt: 'Rozumiem',
+                additionalThoughtsLabel: 'Dodatkowe uwagi',
+                additionalThoughtsPlaceholder: 'Czy masz coś jeszcze, co chciałbyś nam powiedzieć?'
             },
             it: {
                 introTitle: 'Da dove vieni?',
@@ -984,7 +997,9 @@
                 qrStep3: 'Dopo aver fatto clic sul pulsante "Inizia il test" verranno visualizzate le istruzioni dell\'attività',
                 qrStep4: 'Sul telefono, prova a completare l\'attività',
                 qrStep5: 'Dopo il completamento, scrivi il risultato sul computer',
-                qrGotIt: 'Ho capito'
+                qrGotIt: 'Ho capito',
+                additionalThoughtsLabel: 'Osservazioni aggiuntive',
+                additionalThoughtsPlaceholder: 'Hai qualcos\'altro che vorresti condividere con noi?'
             }
         };
 
@@ -1054,6 +1069,8 @@
             if (document.getElementById('labelSteps')) document.getElementById('labelSteps').textContent = t.labelSteps;
             if (document.getElementById('labelTaskDifficulty')) document.getElementById('labelTaskDifficulty').textContent = t.labelTaskDifficulty;
             if (document.getElementById('labelUX')) document.getElementById('labelUX').textContent = t.labelUX;
+            if (document.getElementById('labelAdditionalThoughts')) document.getElementById('labelAdditionalThoughts').textContent = t.additionalThoughtsLabel;
+            if (document.getElementById('additionalThoughts')) document.getElementById('additionalThoughts').placeholder = t.additionalThoughtsPlaceholder;
             if (document.getElementById('diffLabel1')) document.getElementById('diffLabel1').textContent = t.optDiffEasy;
             if (document.getElementById('diffLabel2')) document.getElementById('diffLabel2').textContent = t.optDiffMedium;
             if (document.getElementById('diffLabel3')) document.getElementById('diffLabel3').textContent = t.optDiffDifficult;
@@ -1131,6 +1148,7 @@
             
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             setDifficulty('3');
+            document.getElementById('additionalThoughts').value = '';
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
         }
@@ -1246,11 +1264,13 @@
             const completed = document.querySelector('input[name="completed"]:checked')?.value;
             const taskDifficulty = document.getElementById('taskDifficultySlider')?.value;
             const ux = document.querySelector('input[name="ux"]:checked')?.value;
+            const additionalThoughts = document.getElementById('additionalThoughts')?.value;
             
             formData[`task_${currentTask}_completed`] = completed;
             formData[`task_${currentTask}_steps`] = steps;
             formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
             formData[`task_${currentTask}_ux`] = ux;
+            formData[`task_${currentTask}_additionalThoughts`] = additionalThoughts;
         }
 
         function loadTaskData() {
@@ -1316,6 +1336,14 @@
             // Re-attach all listeners
             attachStepListeners(tLang);
             
+            // Restore additional thoughts
+            const additionalThoughts = formData[`task_${currentTask}_additionalThoughts`];
+            if (additionalThoughts) {
+                document.getElementById('additionalThoughts').value = additionalThoughts;
+            } else {
+                document.getElementById('additionalThoughts').value = '';
+            }
+            
             // Update button state
             document.getElementById('nextBtn').disabled = !validateFormComplete();
         }
@@ -1331,14 +1359,17 @@
                 task_0_steps: (formData.task_0_steps || []).join(' | '),
                 task_0_taskDifficulty: formData.task_0_taskDifficulty || '',
                 task_0_ux: formData.task_0_ux || '',
+                task_0_additionalThoughts: formData.task_0_additionalThoughts || '',
                 task_1_completed: formData.task_1_completed || '',
                 task_1_steps: (formData.task_1_steps || []).join(' | '),
                 task_1_taskDifficulty: formData.task_1_taskDifficulty || '',
                 task_1_ux: formData.task_1_ux || '',
+                task_1_additionalThoughts: formData.task_1_additionalThoughts || '',
                 task_2_completed: formData.task_2_completed || '',
                 task_2_steps: (formData.task_2_steps || []).join(' | '),
                 task_2_taskDifficulty: formData.task_2_taskDifficulty || '',
-                task_2_ux: formData.task_2_ux || ''
+                task_2_ux: formData.task_2_ux || '',
+                task_2_additionalThoughts: formData.task_2_additionalThoughts || ''
             };
 
             try {
