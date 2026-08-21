@@ -418,9 +418,24 @@
             border-radius: 3px;
             border: none;
         }
+        .difficulty-btn:hover {
+            border-color: #48860A !important;
+            box-shadow: 0 0 0 2px rgba(72, 134, 10, 0.1);
+        }
+        .difficulty-btn:active {
+            transform: scale(0.98);
+        }
     </style>
 </head>
 <body>
+    <div id="qrInstructionsModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 12px; padding: 32px; max-width: 600px; margin: 16px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;">
+            <h2 style="font-size: 24px; font-weight: 700; color: #1f2937; margin-bottom: 20px; margin-top: 0;" id="qrInstructionsTitle">How to scan QR code</h2>
+            <img id="qrInstructionsImage" src="qr_instructions_czech.png" alt="QR Instructions" style="width: 100%; max-width: 500px; border-radius: 8px; margin-bottom: 24px;">
+            <button onclick="closeQRInstructions()" style="background: #48860A; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%;">Got it</button>
+        </div>
+    </div>
+    
     <div id="deviceWarning" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
         <div style="background: white; border-radius: 12px; padding: 32px; max-width: 400px; margin: 16px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
             <div style="font-size: 48px; margin-bottom: 16px;">💻</div>
@@ -485,6 +500,9 @@
             <div class="instruction-box" id="instructionsBox">
                 <ol id="instructionsList" style="margin: 0; padding-left: 20px;"></ol>
             </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <a id="qrHowToScanLink" onclick="showQRInstructions()" style="color: #0055BB; text-decoration: none; cursor: pointer; font-weight: 600; font-size: 14px;">Jak skenovat QR kód?</a>
+            </div>
             <div class="button-group">
                 <button class="btn-secondary" id="qrBackBtn" onclick="goToScreen('requirementsScreen')">Zpět</button>
                 <button class="btn-primary" id="qrStartTestBtn" onclick="goToForm()">Začít test</button>
@@ -530,23 +548,18 @@
             
             <div class="form-section">
                 <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
-                <div style="padding: 20px 0;">
-                    <input type="range" id="taskDifficultySlider" name="taskDifficulty" min="1" max="5" value="3" style="width: 100%; cursor: pointer; height: 6px;">
-                    <div style="display: flex; justify-content: space-between; margin-top: 24px; font-size: 12px; color: #6b7280; position: relative;">
-                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
-                            <div style="width: 2px; height: 8px; background: #d1d5db; margin-bottom: 4px;"></div>
-                            <span id="diffLabel1">Snadné</span>
-                        </div>
-                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
-                            <div style="width: 2px; height: 8px; background: #d1d5db; margin-bottom: 4px;"></div>
-                            <span id="diffLabel2">Normální</span>
-                        </div>
-                        <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
-                            <div style="width: 2px; height: 8px; background: #d1d5db; margin-bottom: 4px;"></div>
-                            <span id="diffLabel3">Obtížné</span>
-                        </div>
-                    </div>
+                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <button type="button" onclick="setDifficulty('1')" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="1">
+                        <span id="diffLabel1">Snadné</span>
+                    </button>
+                    <button type="button" onclick="setDifficulty('3')" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="3">
+                        <span id="diffLabel2">Normální</span>
+                    </button>
+                    <button type="button" onclick="setDifficulty('5')" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="5">
+                        <span id="diffLabel3">Obtížné</span>
+                    </button>
                 </div>
+                <input type="hidden" id="taskDifficultySlider" name="taskDifficulty" value="3">
             </div>
             
             <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
@@ -621,6 +634,53 @@
             document.getElementById('deviceWarning').style.display = 'none';
         }
 
+        function showQRInstructions() {
+            document.getElementById('qrInstructionsModal').style.display = 'flex';
+            updateQRInstructionsLanguage();
+        }
+
+        function closeQRInstructions() {
+            document.getElementById('qrInstructionsModal').style.display = 'none';
+        }
+
+        function updateQRInstructionsLanguage() {
+            const t = translations[currentLang];
+            document.getElementById('qrInstructionsTitle').textContent = t.qrHowToScanTitle;
+            
+            // Map language codes to image filenames
+            const imageMap = {
+                'cs': 'qr_instructions_czech.png',
+                'sk': 'qr_instructions_slovak.png',
+                'ro': 'qr_instructions_romanian.png',
+                'pl': 'qr_instructions_polish.png',
+                'it': 'qr_instructions_italian.png'
+            };
+            
+            const imageName = imageMap[currentLang] || 'qr_instructions_czech.png';
+            document.getElementById('qrInstructionsImage').src = imageName;
+        }
+
+        function setDifficulty(value) {
+            const input = document.getElementById('taskDifficultySlider');
+            input.value = value;
+            
+            // Trigger change event for validation
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            
+            // Update button styles
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                if (btn.getAttribute('data-value') === value) {
+                    btn.style.background = '#48860A';
+                    btn.style.color = 'white';
+                    btn.style.borderColor = '#48860A';
+                } else {
+                    btn.style.background = 'white';
+                    btn.style.color = '#6b7280';
+                    btn.style.borderColor = '#e5e7eb';
+                }
+            });
+        }
+
         // Check device on page load
         window.addEventListener('load', () => {
             showDeviceWarning();
@@ -688,7 +748,13 @@
                 submitted: 'Vaše odpovědi byly uloženy. Děkujeme za váš čas.',
                 startOver: 'Začít znovu',
                 deviceWarningTitle: 'Vyplň na počítači',
-                deviceWarningText: 'Vyplň prosím tento průzkum na svém počítači nebo notebooku. Vyplníš dotazník tady a pak ti dáme QR kód, kterým si můžeš prohlédnout prototyp na svém mobilním telefonu později. Drž si telefon po ruce!'
+                deviceWarningText: 'Vyplň prosím tento průzkum na svém počítači nebo notebooku. Vyplníš dotazník tady a pak ti dáme QR kód, kterým si můžeš prohlédnout prototyp na svém mobilním telefonu později. Drž si telefon po ruce!',
+                qrHowToScanTitle: 'Jak skenovat QR kód?',
+                qrStep1: 'Naskenuj QR kód z rámečku',
+                qrStep2: 'Fotoaparát poznámá QR kód',
+                qrStep3: 'Po kliknutí na tlačítko "začít test" se zobrazí pokyny k úloze',
+                qrStep4: 'Na mobilu se pokus úlohu vyřešit',
+                qrStep5: 'Po vyřešení zapiš na počítači výsledek'
             },
             sk: {
                 introTitle: 'Kde ste z?',
@@ -738,7 +804,13 @@
                 submitted: 'Tvoje odpovede boli uložené. Ďakujeme za tvoj čas.',
                 startOver: 'Začať nanovo',
                 deviceWarningTitle: 'Vyplň na počítači',
-                deviceWarningText: 'Vyplň prosím tento prieskum na svojom počítači alebo notebooku. Vyplníš dotazník tu a potom ti dáme QR kód, ktorým si môžeš prehliadnuť prototyp na svojom mobilnom telefóne neskôr. Maj si telefón po ruke!'
+                deviceWarningText: 'Vyplň prosím tento prieskum na svojom počítači alebo notebooku. Vyplníš dotazník tu a potom ti dáme QR kód, ktorým si môžeš prehliadnuť prototyp na svojom mobilnom telefóne neskôr. Maj si telefón po ruke!',
+                qrHowToScanTitle: 'Ako skenovat QR kód?',
+                qrStep1: 'Naskenuj QR kód z rámu',
+                qrStep2: 'Fotoaparát rozpozná QR kód',
+                qrStep3: 'Po kliknutí na tlačítko "začať test" sa zobrazia pokyny k úlohe',
+                qrStep4: 'Na mobile sa pokús úlohu vyriešiť',
+                qrStep5: 'Po vyriešení zapíš na počítači výsledok'
             },
             ro: {
                 introTitle: 'De unde ești?',
@@ -788,7 +860,13 @@
                 submitted: 'Răspunsurile tale au fost salvate. Mulțumim pentru timpul tău.',
                 startOver: 'Începe din nou',
                 deviceWarningTitle: 'Completează pe Desktop',
-                deviceWarningText: 'Te rog, completează acest sondaj pe computerul tău de birou sau laptop. Vei completa chestionarul aici și apoi îți vom da un cod QR pentru a vizualiza prototipul pe telefonul tău mobil mai târziu. Ține-ți telefonul la îndemână!'
+                deviceWarningText: 'Te rog, completează acest sondaj pe computerul tău de birou sau laptop. Vei completa chestionarul aici și apoi îți vom da un cod QR pentru a vizualiza prototipul pe telefonul tău mobil mai târziu. Ține-ți telefonul la îndemână!',
+                qrHowToScanTitle: 'Cum să scaneaza codul QR?',
+                qrStep1: 'Scanează codul QR din cadru',
+                qrStep2: 'Camera recunoaște codul QR',
+                qrStep3: 'După ce ai apăsat pe butonul "Incepe testul" vor apărea instrucțiunile sarcinii',
+                qrStep4: 'Pe telefon, încearcă să rezolvi sarcina',
+                qrStep5: 'După rezolvare, scrie rezultatul pe calculator'
             },
             pl: {
                 introTitle: 'Skąd jesteś?',
@@ -838,7 +916,13 @@
                 submitted: 'Twoje odpowiedzi zostały zapisane. Dziękujemy za Twój czas.',
                 startOver: 'Zacznij od nowa',
                 deviceWarningTitle: 'Wypełnij na komputerze',
-                deviceWarningText: 'Proszę, wypełnij tę ankietę na swoim komputerze stacjonarnym lub laptopie. Wypełnisz ankietę tutaj, a potem damy ci kod QR, aby móc przeglądać prototyp na swoim telefonie komórkowym później. Trzymaj telefon blisko!'
+                deviceWarningText: 'Proszę, wypełnij tę ankietę na swoim komputerze stacjonarnym lub laptopie. Wypełnisz ankietę tutaj, a potem damy ci kod QR, aby móc przeglądać prototyp na swoim telefonie komórkowym później. Trzymaj telefon blisko!',
+                qrHowToScanTitle: 'Jak skanować kod QR?',
+                qrStep1: 'Zeskanuj kod QR z ramki',
+                qrStep2: 'Aparat fotograf rozpoznaje kod QR',
+                qrStep3: 'Po kliknięciu przycisku "Zacznij test" pojawią się instrukcje zadania',
+                qrStep4: 'Na telefonie spróbuj rozwiązać zadanie',
+                qrStep5: 'Po rozwiązaniu wpisz wynik na komputerze'
             },
             it: {
                 introTitle: 'Da dove vieni?',
@@ -888,7 +972,13 @@
                 submitted: 'Le tue risposte sono state salvate. Grazie per il tuo tempo.',
                 startOver: 'Inizia di nuovo',
                 deviceWarningTitle: 'Completa su Desktop',
-                deviceWarningText: 'Per favore, completa questo sondaggio sul tuo computer desktop o laptop. Completerai il questionario qui e poi ti daremo un codice QR per visualizzare il prototipo sul tuo cellulare in seguito. Tieni il tuo telefono a portata di mano!'
+                deviceWarningText: 'Per favore, completa questo sondaggio sul tuo computer desktop o laptop. Completerai il questionario qui e poi ti daremo un codice QR per visualizzare il prototipo sul tuo cellulare in seguito. Tieni il tuo telefono a portata di mano!',
+                qrHowToScanTitle: 'Come scansionare il codice QR?',
+                qrStep1: 'Scansiona il codice QR dalla cornice',
+                qrStep2: 'La fotocamera riconosce il codice QR',
+                qrStep3: 'Dopo aver fatto clic sul pulsante "Inizia il test" verranno visualizzate le istruzioni dell\'attività',
+                qrStep4: 'Sul telefono, prova a completare l\'attività',
+                qrStep5: 'Dopo il completamento, scrivi il risultato sul computer'
             }
         };
 
@@ -940,6 +1030,7 @@
             if (document.getElementById('warningTitle')) document.getElementById('warningTitle').textContent = t.deviceWarningTitle;
             if (document.getElementById('warningText')) document.getElementById('warningText').textContent = t.deviceWarningText;
             if (document.getElementById('qrTitle')) document.getElementById('qrTitle').textContent = t.prepTitle;
+            if (document.getElementById('qrHowToScanLink')) document.getElementById('qrHowToScanLink').textContent = t.qrHowToScanTitle;
             const instructions = t.qrInstructions || t.instructions;
             let instructionsHTML = `<li style="margin-bottom: 12px; text-align: center;">${instructions[0]}</li>`;
             instructionsHTML += `<li style="margin: 24px 0; display: flex; justify-content: center; list-style: none; text-indent: 0; width: 100%;">
@@ -1033,7 +1124,7 @@
             hideQuestions();
             
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-            document.getElementById('taskDifficultySlider').value = 3;
+            setDifficulty('3');
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
         }
@@ -1205,7 +1296,9 @@
             // Restore task difficulty slider
             const taskDifficulty = formData[`task_${currentTask}_taskDifficulty`];
             if (taskDifficulty) {
-                document.getElementById('taskDifficultySlider').value = taskDifficulty;
+                setDifficulty(taskDifficulty);
+            } else {
+                setDifficulty('3');
             }
 
             // Restore UX radio
