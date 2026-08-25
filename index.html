@@ -387,7 +387,7 @@
             appearance: none;
             width: 100%;
             cursor: pointer;
-            height: 32px;
+            height: 10px;
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
@@ -399,6 +399,7 @@
             cursor: pointer;
             box-shadow: 0 4px 8px rgba(0,0,0,0.25);
             border: 3px solid white;
+            margin-top: -11px;
         }
         input[type="range"]::-moz-range-thumb {
             width: 32px;
@@ -432,6 +433,43 @@
         }
         .difficulty-btn:active {
             transform: scale(0.98);
+        }
+        .slider-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 16px 0;
+        }
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .tick-marks {
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+        .tick {
+            width: 2px;
+            height: 8px;
+            background: #D1D5DB;
+            border-radius: 1px;
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
         }
     </style>
 </head>
@@ -556,18 +594,18 @@
             
             <div class="form-section">
                 <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
-                <div style="padding: 20px 0; padding-top: 8px;">
-                    <div style="position: relative; height: 32px; margin-bottom: 20px; display: flex; align-items: center;">
-                        <input type="range" id="taskDifficultySlider" name="taskDifficulty" min="1" max="5" value="3" style="width: 100%; cursor: pointer; height: 32px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #48860A 0%, #48860A calc(var(--value, 50) * 25%), #E5E7EB calc(var(--value, 50) * 25%), #E5E7EB 100%); border-radius: 100px; outline: none; position: relative; z-index: 15; --value: 50%; flex: 1;">
-                        <div style="position: absolute; left: 0; right: 0; height: 10px; display: flex; justify-content: space-between; pointer-events: none; z-index: 5; padding: 0 10px; box-sizing: border-box;">
-                            <div style="width: 7px; height: 7px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
-                            <div style="width: 7px; height: 7px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
-                            <div style="width: 7px; height: 7px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
-                            <div style="width: 7px; height: 7px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
-                            <div style="width: 7px; height: 7px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        <div class="tick-marks">
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
                         </div>
+                        <input type="range" id="taskDifficultySlider" name="taskDifficulty" min="1" max="5" value="3" style="--value: 50%;">
                     </div>
-                    <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: #6b7280; font-weight: 500;">
+                    <div class="slider-labels">
                         <span id="diffLabel1">Super ľahké</span>
                         <span id="diffLabel3">Super ťažké</span>
                     </div>
@@ -720,7 +758,7 @@
                 prepTitle: 'Příprava',
                 prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvořený pro:',
-                qrInstructions: ['Na mobile si naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začít test" sa to zobrazia pokyny k úlohe', 'Na mobile sa pokús úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
+                qrInstructions: ['Na mobile naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začít test" sa to zobrazia pokyny k úlohe', 'Na mobile sa pokús úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
                 instructions: ['Na počítači si přečteš zadání úkolu', 'Na mobilu se pokusíš úkol vyřešit', 'Na počítači zapíšeš výsledek', 'Pokračuješ na další úkol'],
                 tasks: [
                     { title: 'Search and add product to cart', desc: '🛒 Pomocí hledání najdi Ibalgin 200mg a přidej dva do košíku' },
