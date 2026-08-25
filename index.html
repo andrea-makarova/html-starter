@@ -548,18 +548,13 @@
             
             <div class="form-section">
                 <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
-                <div style="display: flex; gap: 12px; margin-top: 16px;">
-                    <button type="button" onclick="setDifficulty('1')" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="1">
-                        <span id="diffLabel1">Snadné</span>
-                    </button>
-                    <button type="button" onclick="setDifficulty('3')" style="display: none; flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="3">
-                        <span id="diffLabel2">Normální</span>
-                    </button>
-                    <button type="button" onclick="setDifficulty('5')" style="flex: 1; padding: 12px; border: 2px solid #e5e7eb; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #6b7280; transition: all 0.2s;" class="difficulty-btn" data-value="5">
-                        <span id="diffLabel3">Obtížné</span>
-                    </button>
+                <div style="padding: 20px 0;">
+                    <input type="range" id="taskDifficultySlider" name="taskDifficulty" min="1" max="5" value="3" style="width: 100%; cursor: pointer; height: 6px;">
+                    <div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; color: #6b7280; font-weight: 500;">
+                        <span id="diffLabel1">Super ľahké</span>
+                        <span id="diffLabel3">Super ťažké</span>
+                    </div>
                 </div>
-                <input type="hidden" id="taskDifficultySlider" name="taskDifficulty" value="3">
             </div>
             
             <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
@@ -674,19 +669,6 @@
             
             // Trigger change event for validation
             input.dispatchEvent(new Event('change', { bubbles: true }));
-            
-            // Update button styles
-            document.querySelectorAll('.difficulty-btn').forEach(btn => {
-                if (btn.getAttribute('data-value') === value) {
-                    btn.style.background = '#48860A';
-                    btn.style.color = 'white';
-                    btn.style.borderColor = '#48860A';
-                } else {
-                    btn.style.background = 'white';
-                    btn.style.color = '#6b7280';
-                    btn.style.borderColor = '#e5e7eb';
-                }
-            });
         }
 
         // Check device on page load
