@@ -602,6 +602,11 @@
 
             <div style="height: 1px; background: #e5e7eb; margin: 32px 0;"></div>
 
+            <div class="form-section" id="missingSection" style="display: none; border-bottom: none; margin-bottom: 32px; padding-bottom: 0;">
+                <label class="form-label" id="labelMissing">Jaké akce ti u objednávky chyběly?</label>
+                <textarea id="missingActions" placeholder="" style="width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; color: #1f2937; resize: vertical; transition: border-color 0.2s;" onfocus="this.style.borderColor='#48860A'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+            </div>
+
             <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
                 <label class="form-label" id="labelAdditionalThoughts">Další poznámky <span style="font-size: 13px; font-weight: 400; color: #9ca3af;">(optional)</span></label>
                 <textarea id="additionalThoughts" placeholder="Máte něco dalšího, co byste chtěli nám sdělit?" style="width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; color: #1f2937; resize: vertical; transition: border-color 0.2s;" onmouseover="this.style.borderColor='#d1d5db'" onmouseout="this.style.borderColor='#e5e7eb'" onfocus="this.style.borderColor='#48860A'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
@@ -741,7 +746,7 @@
                 tasks: [
                     { title: 'Book an examination', desc: '📅 Zarezervuj si vyšetření' },
                     { title: 'Ask a question', desc: '💬 Najdi, jak můžeš položit otázku, a polož ji' },
-                    { title: 'Subscription order actions', desc: '🔄 Zjisti, jaké akce můžeš dělat s objednávkou v rámci předplatného' }
+                    { title: 'Order actions', desc: '📦 V sekci Můj účet → Objednávky otevři detail objednávky č. 4820001984 a prohlédni si, jaké akce s ní můžeš udělat' }
                 ],
                 labelCompleted: 'Podařilo se ti dokončit úlohu?',
                 optYes: 'Ano, podařilo',
@@ -781,7 +786,9 @@
                 qrStep5: 'Po vyřešení zapiš na počítači výsledek',
                 qrGotIt: 'Rozumím',
                 additionalThoughtsLabel: 'Další poznámky',
-                additionalThoughtsPlaceholder: 'Máš něco dalšího, co bys chtěl/a nám sdělit?'
+                additionalThoughtsPlaceholder: 'Máš něco dalšího, co bys chtěl/a nám sdělit?',
+                missingLabel: 'Jaké akce ti u objednávky chyběly?',
+                missingPlaceholder: 'Napiš, co bys s objednávkou chtěl/a udělat a nenašel/nenašla jsi to'
             },
             sk: {
                 introTitle: 'Kde ste z?',
@@ -800,7 +807,7 @@
                 tasks: [
                     { title: 'Book an examination', desc: '📅 Rezervuj si vyšetrenie' },
                     { title: 'Ask a question', desc: '💬 Nájdi, ako môžeš položiť otázku, a polož ju' },
-                    { title: 'Subscription order actions', desc: '🔄 Zisti, aké akcie môžeš robiť s objednávkou v rámci predplatného' }
+                    { title: 'Order actions', desc: '📦 V sekcii Môj účet → Objednávky otvor detail objednávky č. 4820001984 a pozri si, aké akcie s ňou môžeš urobiť' }
                 ],
                 labelCompleted: 'Podarilo sa ti dokončiť úlohu?',
                 optYes: 'Áno, podarilo',
@@ -840,7 +847,9 @@
                 qrStep5: 'Po vyriešení zapíš na počítači výsledok',
                 qrGotIt: 'Rozumiem',
                 additionalThoughtsLabel: 'Ďalšie poznámky',
-                additionalThoughtsPlaceholder: 'Máš niečo ďalšie, čo by si chcel/a nám povedať?'
+                additionalThoughtsPlaceholder: 'Máš niečo ďalšie, čo by si chcel/a nám povedať?',
+                missingLabel: 'Aké akcie ti pri objednávke chýbali?',
+                missingPlaceholder: 'Napíš, čo by si chcel/a s objednávkou urobiť a nenašiel/nenašla si to'
             },
             ro: {
                 introTitle: 'De unde ești?',
@@ -859,7 +868,7 @@
                 tasks: [
                     { title: 'Book an examination', desc: '📅 Rezervă o examinare' },
                     { title: 'Ask a question', desc: '💬 Găsește cum poți pune o întrebare și pune una' },
-                    { title: 'Subscription order actions', desc: '🔄 Află ce acțiuni poți face cu o comandă din cadrul abonamentului' }
+                    { title: 'Order actions', desc: '📦 În Contul meu → Comenzi deschide detaliile comenzii nr. 4820001984 și vezi ce acțiuni poți face cu ea' }
                 ],
                 labelCompleted: 'Ai reușit să termini sarcina?',
                 optYes: 'Da, am reușit',
@@ -899,7 +908,9 @@
                 qrStep5: 'După rezolvare, scrie rezultatul pe calculator',
                 qrGotIt: 'Am înțeles',
                 additionalThoughtsLabel: 'Observații suplimentare',
-                additionalThoughtsPlaceholder: 'Ai ceva altceva pe care ai dori să ne spui?'
+                additionalThoughtsPlaceholder: 'Ai ceva altceva pe care ai dori să ne spui?',
+                missingLabel: 'Ce acțiuni ți-au lipsit la comandă?',
+                missingPlaceholder: 'Scrie ce ai fi vrut să faci cu comanda și nu ai găsit'
             },
             pl: {
                 introTitle: 'Skąd jesteś?',
@@ -918,7 +929,7 @@
                 tasks: [
                     { title: 'Book an examination', desc: '📅 Zarezerwuj badanie' },
                     { title: 'Ask a question', desc: '💬 Znajdź, jak możesz zadać pytanie, i zadaj je' },
-                    { title: 'Subscription order actions', desc: '🔄 Sprawdź, jakie działania możesz wykonać z zamówieniem w ramach subskrypcji' }
+                    { title: 'Order actions', desc: '📦 W sekcji Moje konto → Zamówienia otwórz szczegóły zamówienia nr 4820001984 i sprawdź, jakie działania możesz z nią wykonać' }
                 ],
                 labelCompleted: 'Czy udało ci się ukończyć zadanie?',
                 optYes: 'Tak, udało się',
@@ -958,7 +969,9 @@
                 qrStep5: 'Po rozwiązaniu wpisz wynik na komputerze',
                 qrGotIt: 'Rozumiem',
                 additionalThoughtsLabel: 'Dodatkowe uwagi',
-                additionalThoughtsPlaceholder: 'Czy masz coś jeszcze, co chciałbyś nam powiedzieć?'
+                additionalThoughtsPlaceholder: 'Czy masz coś jeszcze, co chciałbyś nam powiedzieć?',
+                missingLabel: 'Jakich działań brakowało Ci przy zamówieniu?',
+                missingPlaceholder: 'Napisz, co chciał(a)byś zrobić z zamówieniem, a czego nie znalazłeś/aś'
             },
             it: {
                 introTitle: 'Da dove vieni?',
@@ -977,7 +990,7 @@
                 tasks: [
                     { title: 'Book an examination', desc: '📅 Prenota una visita' },
                     { title: 'Ask a question', desc: '💬 Trova come puoi fare una domanda e falla' },
-                    { title: 'Subscription order actions', desc: '🔄 Scopri quali azioni puoi eseguire con un ordine nell\'ambito dell\'abbonamento' }
+                    { title: 'Order actions', desc: '📦 In Il mio account → Ordini apri il dettaglio dell\'ordine n. 4820001984 e guarda quali azioni puoi eseguire' }
                 ],
                 labelCompleted: 'Sei riuscito a completare il compito?',
                 optYes: 'Sì, sono riuscito',
@@ -1017,7 +1030,9 @@
                 qrStep5: 'Dopo il completamento, scrivi il risultato sul computer',
                 qrGotIt: 'Ho capito',
                 additionalThoughtsLabel: 'Osservazioni aggiuntive',
-                additionalThoughtsPlaceholder: 'Hai qualcos\'altro che vorresti condividere con noi?'
+                additionalThoughtsPlaceholder: 'Hai qualcos\'altro che vorresti condividere con noi?',
+                missingLabel: 'Quali azioni ti sono mancate per l\'ordine?',
+                missingPlaceholder: 'Scrivi cosa avresti voluto fare con l\'ordine e non hai trovato'
             }
         };
 
@@ -1089,6 +1104,8 @@
             if (document.getElementById('labelUX')) document.getElementById('labelUX').textContent = t.labelUX;
             if (document.getElementById('labelAdditionalThoughts')) document.getElementById('labelAdditionalThoughts').textContent = t.additionalThoughtsLabel;
             if (document.getElementById('additionalThoughts')) document.getElementById('additionalThoughts').placeholder = t.additionalThoughtsPlaceholder;
+            if (document.getElementById('labelMissing')) document.getElementById('labelMissing').textContent = t.missingLabel;
+            if (document.getElementById('missingActions')) document.getElementById('missingActions').placeholder = t.missingPlaceholder;
             if (document.getElementById('diffLabel1')) document.getElementById('diffLabel1').textContent = t.optDiffEasy;
             if (document.getElementById('diffLabel2')) document.getElementById('diffLabel2').textContent = t.optDiffMedium;
             if (document.getElementById('diffLabel3')) document.getElementById('diffLabel3').textContent = t.optDiffDifficult;
@@ -1167,6 +1184,8 @@
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             setDifficulty('3');
             document.getElementById('additionalThoughts').value = '';
+            document.getElementById('missingActions').value = '';
+            document.getElementById('missingSection').style.display = currentTask === 2 ? 'block' : 'none';
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
         }
@@ -1301,6 +1320,7 @@
             formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
             formData[`task_${currentTask}_ux`] = ux;
             formData[`task_${currentTask}_additionalThoughts`] = additionalThoughts;
+            if (currentTask === 2) formData.task_2_missingActions = document.getElementById('missingActions')?.value || '';
         }
 
         function loadTaskData() {
@@ -1374,6 +1394,8 @@
                 document.getElementById('additionalThoughts').value = '';
             }
 
+            if (currentTask === 2) document.getElementById('missingActions').value = formData.task_2_missingActions || '';
+
             // Update button state
             document.getElementById('nextBtn').disabled = !validateFormComplete();
         }
@@ -1399,7 +1421,8 @@
                 task_2_steps: (formData.task_2_steps || []).join(' | '),
                 task_2_taskDifficulty: formData.task_2_taskDifficulty || '',
                 task_2_ux: formData.task_2_ux || '',
-                task_2_additionalThoughts: formData.task_2_additionalThoughts || ''
+                task_2_additionalThoughts: formData.task_2_additionalThoughts || '',
+                task_2_missingActions: formData.task_2_missingActions || ''
             };
 
             try {
