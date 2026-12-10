@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Max UX Survey Dashboard</title>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --base:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --warn-bg:#fdf3dc; --warn-ink:#6b4a00;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --base:#383835; --ring:rgba(255,255,255,.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --warn-bg:#2d2410; --warn-ink:#f1d48a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --base:#383835; --ring:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --warn-bg:#2d2410; --warn-ink:#f1d48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 2px;font-weight:600}
+.sub{color:var(--ink2);margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg-ctl{display:inline-flex;border:1px solid var(--ring);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg-ctl button{border:0;background:transparent;color:var(--ink2);padding:7px 12px;font:inherit;cursor:pointer}
+.seg-ctl button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.btn{border:1px solid var(--ring);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn:hover,.seg-ctl button:hover{filter:brightness(.97)}
+button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.banner{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.banner b{font-weight:600}
+.status{color:var(--muted);font-size:12px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px}
+.tile .lbl{color:var(--ink2);font-size:13px}
+.tile .val{font-size:30px;font-weight:600;margin:4px 0 2px}
+.tile .note{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:600}
+.card .desc{color:var(--ink2);font-size:12.5px;margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font-size:12.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:70px 1fr 40px;gap:10px;align-items:center;margin:10px 0}
+.rlabel{color:var(--ink2);font-size:13px}
+.rn{color:var(--muted);font-size:12px;text-align:right}
+.bar{display:flex;gap:2px;height:26px}
+.seg{border-radius:4px;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;padding-left:8px;min-width:0;white-space:nowrap;overflow:visible}
+.plot{position:relative;margin-left:70px;margin-right:0}
+.plotrows{position:relative;padding:4px 0}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.gl.zero{background:var(--base)}
+.hrow{position:relative;height:30px;display:flex;align-items:center}
+.hrow .rl{position:absolute;right:calc(100% + 10px);width:60px;text-align:right;color:var(--ink2);font-size:13px;white-space:nowrap}
+.hbar{height:22px;border-radius:0 4px 4px 0;background:var(--s1);position:relative}
+.hval{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--ink);white-space:nowrap}
+.ticks{position:relative;height:18px;margin-top:2px}
+.ticks span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--muted)}
+.empty{color:var(--muted);padding:16px 0}
+ul.notes{margin:0;padding-left:18px;color:var(--ink2)}
+ul.notes li{margin:6px 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0 16px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--ink2);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;border:1px solid var(--ring);color:var(--ink2)}
+.tag.test{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:7px}
+.dot.on{background:var(--s3);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:12px;max-width:260px;opacity:0;transition:opacity .08s}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Dr. Max UX Survey</h1>
+      <p class="sub">Usability test results: task completion, difficulty and experience</p>
+    </div>
+    <div class="controls">
+      <div class="seg-ctl" role="group" aria-label="Data scope">
+        <button id="scopeCur" aria-pressed="true">Current version</button>
+        <button id="scopeAll" aria-pressed="false">All records</button>
+      </div>
+      <button class="btn" id="live" aria-pressed="false"><span class="dot" id="dot"></span><span id="liveTxt">Live updates: off</span></button>
+      <button class="btn" id="load">Load JSON</button>
+      <button class="btn" id="theme" aria-label="Toggle dark mode">Dark mode</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div id="banner"></div>
+  <p class="status" id="status"></p>
+
+  <div class="seg-ctl" id="taskCtl" role="group" aria-label="Task view" style="margin-bottom:12px"></div>
+  <div class="card" id="taskList" style="margin-bottom:12px"></div>
+
+  <section class="tiles" id="tiles" aria-label="Key figures"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Task completion</h2>
+      <p class="desc">"Did I manage to complete the task?" Share of answers per task.</p>
+      <div class="legend" id="legend1"></div>
+      <div id="chartCompletion"></div>
+    </div>
+    <div class="card">
+      <h2 id="diffTitle">Average difficulty</h2>
+      <p class="desc" id="diffDesc">Slider from 1 (super easy) to 5 (super hard). Numeric answers only. The slider starts at the middle, so a 3 may be an untouched default.</p>
+      <div id="chartDifficulty"></div>
+    </div>
+    <div class="card">
+      <h2>Experience</h2>
+      <p class="desc" id="uxDesc">"What was the experience?" Number of answers per option, all tasks together.</p>
+      <div id="chartUx"></div>
+    </div>
+    <div class="card">
+      <h2>Data quality</h2>
+      <p class="desc">Things to know before trusting these numbers.</p>
+      <ul class="notes" id="notes"></ul>
+    </div>
+  </section>
+
+  <div class="card" id="taskDetail" hidden style="margin-bottom:12px"></div>
+
+  <details class="card">
+    <summary>Table view and raw responses</summary>
+    <div class="tbl" id="tables"></div>
+  </details>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const EMBEDDED = {"responses": {"-P-Ej7qnYgvT5W-n7wT5": {"country": "sk", "language": "sk", "task_0_completed": "yes", "task_0_difficulty": "easy", "task_0_steps": "test", "task_1_completed": "yes", "task_1_difficulty": "easy", "task_1_steps": "test", "task_2_completed": "yes", "task_2_difficulty": "easy", "task_2_steps": "test", "timestamp": "8/17/2026, 2:40:10 PM"}, "-P-EjGUvl4u0cvGYUOpp": {"country": "cs", "language": "cs", "task_0_completed": "yes", "task_0_difficulty": "easy", "task_0_steps": "test", "task_1_completed": "yes", "task_1_difficulty": "easy", "task_1_steps": "test", "task_2_completed": "yes", "task_2_difficulty": "easy", "task_2_steps": "test", "timestamp": "8/17/2026, 2:40:45 PM"}, "-P-EjNZfXNsr0LDwuV1a": {"country": "ro", "language": "ro", "task_0_completed": "yes", "task_0_difficulty": "easy", "task_0_steps": "test", "task_1_completed": "yes", "task_1_difficulty": "easy", "task_1_steps": "test", "task_2_completed": "yes", "task_2_difficulty": "easy", "task_2_steps": "test", "timestamp": "8/17/2026, 2:41:14 PM"}, "-P-EjUBdwbgbn_eRmNEb": {"country": "pl", "language": "pl", "task_0_completed": "yes", "task_0_difficulty": "easy", "task_0_steps": "test", "task_1_completed": "yes", "task_1_difficulty": "easy", "task_1_steps": "test", "task_2_completed": "yes", "task_2_difficulty": "easy", "task_2_steps": "test", "timestamp": "8/17/2026, 2:41:41 PM"}, "-P-EjckI59lBF31B5PHy": {"country": "it", "language": "it", "task_0_completed": "yes", "task_0_difficulty": "easy", "task_0_steps": "test", "task_1_completed": "yes", "task_1_difficulty": "easy", "task_1_steps": "test", "task_2_completed": "yes", "task_2_difficulty": "easy", "task_2_steps": "test", "timestamp": "8/17/2026, 2:42:21 PM"}, "-P-EpI7KC8A0-4otsbgL": {"country": "sk", "language": "sk", "task_0_completed": "no", "task_0_difficulty": "fast", "task_0_steps": "Abc", "task_1_completed": "no", "task_1_difficulty": "medium", "task_1_steps": "123", "task_2_completed": "no", "task_2_difficulty": "easy", "task_2_steps": "aASDasd", "timestamp": "8/17/2026, 3:07:05 PM"}, "-P-O0A-LH1yHcURNmg5q": {"country": "sk", "language": "sk", "task_0_completed": "yes", "task_0_steps": "abc", "task_0_taskDifficulty": "difficult", "task_0_ux": "intuitive", "task_1_completed": "no", "task_1_steps": "abc", "task_1_taskDifficulty": "easy", "task_1_ux": "intuitive", "task_2_completed": "unsure", "task_2_steps": "abc", "task_2_taskDifficulty": "medium", "task_2_ux": "confusing", "timestamp": "8/19/2026, 9:55:32 AM"}, "-P-O14lm0jZ33aKJ_Zq4": {"country": "sk", "language": "sk", "task_0_completed": "yes", "task_0_steps": "abc", "task_0_taskDifficulty": "easy", "task_0_ux": "intuitive", "task_1_completed": "yes", "task_1_steps": "abc", "task_1_taskDifficulty": "easy", "task_1_ux": "intuitive", "task_2_completed": "yes", "task_2_steps": "abc", "task_2_taskDifficulty": "easy", "task_2_ux": "intuitive", "timestamp": "8/19/2026, 9:59:33 AM"}, "-P-s3V2AKCpw0ZxptdGI": {"country": "sk", "language": "sk", "task_0_additionalThoughts": "", "task_0_completed": "yes", "task_0_steps": "abc", "task_0_taskDifficulty": "2", "task_0_ux": "intuitive", "task_1_additionalThoughts": "", "task_1_completed": "no", "task_1_steps": "abc", "task_1_taskDifficulty": "4", "task_1_ux": "clear", "task_2_additionalThoughts": "", "task_2_completed": "no", "task_2_steps": "abc", "task_2_taskDifficulty": "1", "task_2_ux": "unclear", "timestamp": "8/25/2026, 10:38:18 AM"}, "-P-s7cDefj7RmUtxpGiM": {"country": "sk", "language": "sk", "task_0_additionalThoughts": "", "task_0_completed": "yes", "task_0_steps": "abc", "task_0_taskDifficulty": "1", "task_0_ux": "clear", "task_1_additionalThoughts": "", "task_1_completed": "no", "task_1_steps": "abc", "task_1_taskDifficulty": "3", "task_1_ux": "intuitive", "task_2_additionalThoughts": "", "task_2_completed": "unsure", "task_2_steps": "abc", "task_2_taskDifficulty": "4", "task_2_ux": "clear", "timestamp": "8/25/2026, 10:56:20 AM"}, "-P0vhdaMIIAc81jLndf6": {"country": "sk", "language": "sk", "task_0_additionalThoughts": "", "task_0_completed": "no", "task_0_steps": "abc", "task_0_taskDifficulty": "3", "task_0_ux": "clear", "task_1_additionalThoughts": "", "task_1_completed": "no", "task_1_steps": "abc", "task_1_taskDifficulty": "3", "task_1_ux": "confusing", "task_2_additionalThoughts": "", "task_2_completed": "unsure", "task_2_steps": "abc", "task_2_taskDifficulty": "3", "task_2_ux": "clear", "timestamp": "9/7/2026, 1:52:39 PM"}, "-P6sUet-fDavRXc_ZfLN": {"country": "sk", "language": "sk", "task_0_additionalThoughts": "", "task_0_completed": "unsure", "task_0_steps": "abc", "task_0_taskDifficulty": "3", "task_0_ux": "intuitive", "task_1_additionalThoughts": "", "task_1_completed": "yes", "task_1_steps": "abc", "task_1_taskDifficulty": "5", "task_1_ux": "clear", "task_2_additionalThoughts": "", "task_2_completed": "no", "task_2_steps": "abc", "task_2_taskDifficulty": "2", "task_2_ux": "clear", "timestamp": "11/20/2026, 11:26:54 AM"}}};
+const FIREBASE_URL = "https://search-b530a-default-rtdb.europe-west1.firebasedatabase.app/responses.json";
+const TASKS = [0,1,2];
+const TASK_NAMES = ["Book an examination: skin diagnosis","Add a lactose allergy to your profile","Open a completed order and review the available actions"];
+const COMP = [
+  {key:"yes", label:"Yes, completed", color:"var(--s1)"},
+  {key:"no", label:"No, did not", color:"var(--s2)"},
+  {key:"unsure", label:"Not sure", color:"var(--s3)"}
+];
+const UX = ["intuitive","clear","unclear","confusing"];
+let ALL = [], scope = "current", sourceText = "", sel = "all";
+const shown = () => sel === "all" ? TASKS : [sel];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (n,d) => d ? Math.round(n/d*100) : 0;
+
+function normalize(obj){
+  return Object.entries(obj || {}).map(([id,r]) => {
+    const tasks = TASKS.map(i => {
+      const raw = r["task_"+i+"_taskDifficulty"] ?? r["task_"+i+"_difficulty"];
+      return {
+        completed: r["task_"+i+"_completed"] || null,
+        diffRaw: raw ?? null,
+        diff: /^[1-5]$/.test(String(raw)) ? +raw : null,
+        ux: r["task_"+i+"_ux"] || null,
+        steps: String(r["task_"+i+"_steps"] ?? ""),
+        notes: String(r["task_"+i+"_additionalThoughts"] ?? ""),
+        missing: String(r["task_"+i+"_missingActions"] ?? "")
+      };
+    });
+    const version = ("task_0_additionalThoughts" in r) ? 3 : ("task_0_ux" in r) ? 2 : 1;
+    const isTest = tasks.every(t => t.steps.trim().length <= 6 || /asd|test|abc|xxx/i.test(t.steps));
+    return {id, country:r.country||"", language:r.language||"", ts:r.timestamp||"", time:new Date(r.timestamp).getTime()||0, version, isTest, tasks};
+  }).sort((a,b) => a.time - b.time);
+}
+
+function view(){ return scope === "current" ? ALL.filter(r => r.version === 3) : ALL; }
+
+function render(){
+  const recs = view();
+  $("scopeCur").setAttribute("aria-pressed", scope === "current");
+  $("scopeAll").setAttribute("aria-pressed", scope === "all");
+  $("scopeCur").textContent = "Current version (" + ALL.filter(r=>r.version===3).length + ")";
+  $("scopeAll").textContent = "All records (" + ALL.length + ")";
+  const ctl = [["all","All tasks"],[0,"Task 1"],[1,"Task 2"],[2,"Task 3"]];
+  $("taskCtl").innerHTML = ctl.map(c => '<button data-sel="'+c[0]+'" aria-pressed="'+(String(sel)===String(c[0]))+'">'+c[1]+'</button>').join("");
+  $("taskCtl").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.sel === "all" ? "all" : +b.dataset.sel; render(); });
+  $("taskList").innerHTML = sel === "all"
+    ? "<h2>Test tasks</h2><ol class=\"notes\" style=\"margin-top:6px\">" + TASK_NAMES.map(n => "<li>"+esc(n)+"</li>").join("") + "</ol>"
+    : "<h2>Task "+(sel+1)+"</h2><p class=\"desc\" style=\"margin:2px 0 0\">"+esc(TASK_NAMES[sel])+"</p>";
+  $("status").textContent = sourceText + " · showing " + recs.length + " of " + ALL.length + " records";
+
+  const tests = ALL.filter(r => r.isTest).length;
+  $("banner").innerHTML = tests && tests === ALL.length
+    ? '<div class="banner"><b>Test data.</b><span>All ' + ALL.length + ' records have placeholder answers in the steps fields (such as "abc" or "test"), so these figures show how the survey behaves, not real participant feedback.</span></div>'
+    : tests ? '<div class="banner"><b>Test data mixed in.</b><span>' + tests + ' of ' + ALL.length + ' records look like test submissions (placeholder steps).</span></div>' : "";
+
+  const answers = recs.flatMap(r => r.tasks.map((t,i) => ({...t, task:i}))).filter(a => sel === "all" || a.task === sel);
+  const comp = answers.filter(a => a.completed);
+  const yes = comp.filter(a => a.completed === "yes").length;
+  const diffs = answers.filter(a => a.diff !== null);
+  const avg = diffs.length ? diffs.reduce((s,a) => s + a.diff, 0) / diffs.length : null;
+  const uxA = answers.filter(a => a.ux);
+  const pos = uxA.filter(a => a.ux === "intuitive" || a.ux === "clear").length;
+
+  $("tiles").innerHTML = [
+    ["Submissions", recs.length, ALL.length - recs.length ? (ALL.length - recs.length) + " older records hidden" : "all records shown"],
+    ["Tasks completed", comp.length ? pct(yes, comp.length) + "%" : "n/a", yes + " of " + comp.length + " task answers"],
+    ["Average difficulty", avg === null ? "n/a" : avg.toFixed(1) + " / 5", diffs.length + " numeric answers"],
+    ["Positive experience", uxA.length ? pct(pos, uxA.length) + "%" : "n/a", "intuitive or clear, " + uxA.length + " answers"]
+  ].map(t => '<div class="card tile"><div class="lbl">'+t[0]+'</div><div class="val">'+t[1]+'</div><div class="note">'+t[2]+'</div></div>').join("");
+
+  renderCompletion(answers);
+  renderDifficulty(answers);
+  $("uxDesc").textContent = '"What was the experience?" Number of answers per option' + (sel === "all" ? ", all tasks together." : ", Task " + (sel+1) + " only.");
+  renderUx(uxA);
+  renderNotes(recs);
+  renderTables(recs, answers);
+  renderTaskDetail(recs);
+}
+
+function renderCompletion(answers){
+  $("legend1").innerHTML = COMP.map(c => '<span><i style="background:'+c.color+'"></i>'+c.label+'</span>').join("");
+  const host = $("chartCompletion");
+  if (!answers.some(a => a.completed)) { host.innerHTML = '<div class="empty">No data in this view.</div>'; return; }
+  host.innerHTML = shown().map(i => {
+    const as = answers.filter(a => a.task === i && a.completed);
+    const n = as.length;
+    const segs = COMP.map(c => {
+      const k = as.filter(a => a.completed === c.key).length;
+      if (!k) return "";
+      const tip = "Task "+(i+1)+" ("+TASK_NAMES[i]+") · "+c.label+": "+k+" of "+n+" ("+pct(k,n)+"%)";
+      return '<div class="seg" style="flex:'+k+';background:'+c.color+'" tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'" data-n="'+k+'"></div>';
+    }).join("");
+    return '<div class="row"><div class="rlabel">Task '+(i+1)+'</div><div class="bar">'+segs+'</div><div class="rn">n='+n+'</div></div>';
+  }).join("");
+  host.querySelectorAll(".seg").forEach(s => { if (s.offsetWidth >= 32) s.textContent = s.dataset.n; });
+}
+
+function renderDiffDist(answers){
+  const host = $("chartDifficulty");
+  $("diffTitle").textContent = "Difficulty ratings";
+  $("diffDesc").textContent = "Number of answers per slider position, from 1 (super easy) to 5 (super hard). The slider starts at 3, so some 3s may be untouched.";
+  const ds = answers.filter(a => a.diff !== null);
+  if (!ds.length) { host.innerHTML = '<div class="empty">No numeric difficulty answers in this view.</div>'; return; }
+  const names = {1:"1 easy",2:"2",3:"3 start",4:"4",5:"5 hard"};
+  const counts = [1,2,3,4,5].map(v => ({v, k: ds.filter(a => a.diff === v).length}));
+  const max = Math.max(1, ...counts.map(c => c.k));
+  const gl = [0,0.25,0.5,0.75,1].map((f,idx) => '<div class="gl'+(idx===0?' zero':'')+'" style="left:'+(f*100)+'%"></div>').join("");
+  const bars = counts.map(c => {
+    const tip = "Rating "+c.v+": "+c.k+" of "+ds.length+" answers ("+pct(c.k,ds.length)+"%)";
+    return '<div class="hrow"><span class="rl">'+names[c.v]+'</span>'+(c.k ? '<div class="hbar" style="width:'+(c.k/max*100)+'%" tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'"><span class="hval">'+c.k+'</span></div>' : '<span class="hval" style="left:8px;color:var(--muted)">0</span>')+'</div>';
+  }).join("");
+  host.innerHTML = '<div class="plot"><div class="plotrows">'+gl+bars+'</div></div>';
+}
+
+function renderDifficulty(answers){
+  const host = $("chartDifficulty");
+  if (sel !== "all") return renderDiffDist(answers);
+  $("diffTitle").textContent = "Average difficulty";
+  $("diffDesc").textContent = "Slider from 1 (super easy) to 5 (super hard). Numeric answers only. The slider starts at the middle, so a 3 may be an untouched default.";
+  const rows = TASKS.map(i => {
+    const ds = answers.filter(a => a.task === i && a.diff !== null).map(a => a.diff);
+    return {i, n: ds.length, avg: ds.length ? ds.reduce((s,x)=>s+x,0)/ds.length : null};
+  });
+  if (!rows.some(r => r.avg !== null)) { host.innerHTML = '<div class="empty">No numeric difficulty answers in this view.</div>'; return; }
+  const gl = [0,1,2,3,4,5].map(v => '<div class="gl'+(v===0?' zero':'')+'" style="left:'+(v/5*100)+'%"></div>').join("");
+  const bars = rows.map(r => {
+    if (r.avg === null) return '<div class="hrow"><span class="rl">Task '+(r.i+1)+'</span><span class="hval" style="left:8px;color:var(--muted)">no data</span></div>';
+    const tip = "Task "+(r.i+1)+" · average difficulty "+r.avg.toFixed(2)+" of 5 ("+r.n+" answers)";
+    return '<div class="hrow"><span class="rl">Task '+(r.i+1)+'</span><div class="hbar" style="width:'+(r.avg/5*100)+'%" tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'"><span class="hval">'+r.avg.toFixed(1)+'</span></div></div>';
+  }).join("");
+  const ticks = [0,1,2,3,4,5].map(v => '<span style="left:'+(v/5*100)+'%">'+v+'</span>').join("");
+  host.innerHTML = '<div class="plot"><div class="plotrows">'+gl+bars+'</div><div class="ticks">'+ticks+'</div></div>';
+}
+
+function renderUx(uxA){
+  const host = $("chartUx");
+  if (!uxA.length) { host.innerHTML = '<div class="empty">No experience answers in this view.</div>'; return; }
+  const counts = UX.map(u => ({u, k: uxA.filter(a => a.ux === u).length}));
+  const max = Math.max(1, ...counts.map(c => c.k));
+  const labels = {intuitive:"Intuitive", clear:"Clear", unclear:"Unclear", confusing:"Confusing"};
+  const gl = [0,0.25,0.5,0.75,1].map((f,idx) => '<div class="gl'+(idx===0?' zero':'')+'" style="left:'+(f*100)+'%"></div>').join("");
+  const bars = counts.map(c => {
+    const tip = labels[c.u]+": "+c.k+" of "+uxA.length+" answers ("+pct(c.k,uxA.length)+"%)";
+    return '<div class="hrow"><span class="rl">'+labels[c.u]+'</span>'+
+      (c.k ? '<div class="hbar" style="width:'+(c.k/max*100)+'%" tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'"><span class="hval">'+c.k+'</span></div>'
+           : '<span class="hval" style="left:8px;color:var(--muted)">0</span>')+'</div>';
+  }).join("");
+  host.innerHTML = '<div class="plot"><div class="plotrows">'+gl+bars+'</div></div>';
+}
+
+function renderNotes(recs){
+  const items = [];
+  const tests = ALL.filter(r => r.isTest).length;
+  items.push(tests + " of " + ALL.length + " records have placeholder steps (\"abc\", \"test\"); treat them as test data.");
+  const versions = [1,2,3].map(v => ALL.filter(r=>r.version===v).length);
+  items.push("The questionnaire changed twice: " + versions[0] + " records use the first version (no experience question), " + versions[1] + " the second (text difficulty) and " + versions[2] + " the current one (1 to 5 difficulty). Use the \"Current version\" scope for comparisons.");
+  const mism = recs.flatMap(r => r.tasks).filter(t => t.diff !== null && ((t.completed==="no" && t.diff<=2) || (t.completed==="yes" && t.diff>=4))).length;
+  if (mism) items.push(mism + " task answers pair a failed task with an easy rating, or a completed task with a hard one. Check whether the slider was understood.");
+  const threes = recs.flatMap(r => r.tasks).filter(t => t.diff === 3).length, nd = recs.flatMap(r => r.tasks).filter(t => t.diff !== null).length;
+  if (nd) items.push(threes + " of " + nd + " difficulty ratings are exactly 3, the slider's starting position. Some may be people who never moved it.");
+  const noteCount = recs.flatMap(r => r.tasks).filter(t => t.notes.trim()).length;
+  items.push(noteCount ? noteCount + " answers include extra notes." : "No one has written extra notes yet.");
+  const cs = new Set(recs.map(r => r.country)); 
+  items.push("Countries in view: " + ([...cs].filter(Boolean).join(", ") || "none") + ". Country and language always have the same value.");
+  items.push("Timestamps are stored as US-format text and there is no participant ID, so repeat submissions can't be told apart.");
+  $("notes").innerHTML = items.map(t => "<li>"+esc(t)+"</li>").join("");
+}
+
+function renderTables(recs, answers){
+  const sum = shown().map(i => {
+    const as = answers.filter(a => a.task === i);
+    const c = k => as.filter(a => a.completed === k).length;
+    const ds = as.filter(a => a.diff !== null);
+    return '<tr><td>Task '+(i+1)+'</td><td class="num">'+c("yes")+'</td><td class="num">'+c("no")+'</td><td class="num">'+c("unsure")+'</td><td class="num">'+(ds.length ? (ds.reduce((s,a)=>s+a.diff,0)/ds.length).toFixed(2) : "n/a")+'</td><td class="num">'+ds.length+'</td></tr>';
+  }).join("");
+  const raw = recs.map(r => {
+    const cell = t => esc([t.completed||"-", t.diffRaw ?? "-", t.ux||"-"].join(" · "));
+    return '<tr><td>'+esc(r.ts)+'</td><td>'+esc(r.country)+'</td><td>v'+r.version+'</td><td>'+cell(r.tasks[0])+'</td><td>'+cell(r.tasks[1])+'</td><td>'+cell(r.tasks[2])+'</td><td>'+(r.isTest?'<span class="tag test">test data</span>':'<span class="tag">real</span>')+'</td></tr>';
+  }).join("");
+  $("tables").innerHTML =
+    '<table><caption style="text-align:left;color:var(--ink2);padding:4px 0">Summary by task</caption><thead><tr><th>Task</th><th class="num">Yes</th><th class="num">No</th><th class="num">Not sure</th><th class="num">Avg difficulty</th><th class="num">Difficulty n</th></tr></thead><tbody>'+sum+'</tbody></table>'+
+    '<table><caption style="text-align:left;color:var(--ink2);padding:4px 0">Responses (completed · difficulty · experience)</caption><thead><tr><th>Time</th><th>Country</th><th>Version</th><th>Task 1</th><th>Task 2</th><th>Task 3</th><th>Type</th></tr></thead><tbody>'+raw+'</tbody></table>';
+}
+
+function renderTaskDetail(recs){
+  const host = $("taskDetail");
+  if (sel === "all") { host.hidden = true; return; }
+  host.hidden = false;
+  const rows = recs.map(r => { const t = r.tasks[sel]; return '<tr><td>'+esc(r.ts)+'</td><td>'+esc(t.completed||"-")+'</td><td>'+esc(t.diffRaw ?? "-")+'</td><td>'+esc(t.ux||"-")+'</td><td style="white-space:normal;min-width:180px">'+esc(t.steps||"-")+'</td><td style="white-space:normal;min-width:140px">'+esc(t.notes||"-")+'</td>'+(sel === 2 ? '<td style="white-space:normal;min-width:200px">'+esc(t.missing||"-")+'</td>' : "")+'</tr>'; }).join("");
+  host.innerHTML = '<h2>Task '+(sel+1)+': steps and notes</h2><p class="desc">What each participant said they did, in order of submission.</p><div class="tbl"><table><thead><tr><th>Time</th><th>Completed</th><th>Difficulty</th><th>Experience</th><th>Steps</th><th>Notes</th>'+(sel === 2 ? "<th>Missing actions</th>" : "")+'</tr></thead><tbody>'+(rows || '<tr><td colspan="6" class="empty">No records in this view.</td></tr>')+'</tbody></table></div>';
+}
+
+// tooltip
+const tip = $("tip");
+function showTip(el, x, y){ tip.textContent = el.dataset.tip; tip.style.opacity = 1; tip.style.left = Math.min(x + 12, innerWidth - 270) + "px"; tip.style.top = (y + 14) + "px"; }
+document.addEventListener("mousemove", e => { const el = e.target.closest("[data-tip]"); if (el) showTip(el, e.clientX, e.clientY); else tip.style.opacity = 0; });
+document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el){ const b = el.getBoundingClientRect(); showTip(el, b.left + b.width/2, b.bottom); } });
+document.addEventListener("focusout", () => tip.style.opacity = 0);
+
+// controls
+$("scopeCur").onclick = () => { scope = "current"; render(); };
+$("scopeAll").onclick = () => { scope = "all"; render(); };
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  $("theme").textContent = dark ? "Dark mode" : "Light mode";
+};
+$("load").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); setData(j.responses || j, "Loaded from " + f.name); }
+  catch(err){ $("status").textContent = "Could not read that file: " + err.message; }
+};
+let es = null, liveObj = {}, pushTimer = null;
+function setLive(on, msg){
+  $("live").setAttribute("aria-pressed", on);
+  $("dot").className = "dot" + (on ? " on" : "");
+  $("liveTxt").textContent = "Live updates: " + (on ? "on" : "off");
+  if (msg) $("status").textContent = msg;
+}
+function applyPut(path, data){
+  if (path === "/" ) { liveObj = (data && typeof data === "object") ? data : {}; return; }
+  const parts = path.split("/").filter(Boolean); let o = liveObj;
+  parts.slice(0,-1).forEach(k => { if (typeof o[k] !== "object" || o[k] === null) o[k] = {}; o = o[k]; });
+  const last = parts[parts.length-1];
+  if (data === null) delete o[last]; else o[last] = data;
+}
+function pushLive(){
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => { setData(liveObj, "Live from Firebase, updated " + new Date().toLocaleTimeString()); }, 150);
+}
+function stopLive(msg){ if (es) { es.close(); es = null; } setLive(false, msg); }
+function startLive(){
+  stopLive(); setLive(true, "Connecting to Firebase...");
+  try { es = new EventSource(FIREBASE_URL); } catch(err){ stopLive("Live updates are not available here: " + err.message); return; }
+  es.addEventListener("put", e => { const m = JSON.parse(e.data); applyPut(m.path, m.data); pushLive(); });
+  es.addEventListener("patch", e => { const m = JSON.parse(e.data); Object.keys(m.data || {}).forEach(k => applyPut((m.path === "/" ? "" : m.path) + "/" + k, m.data[k])); pushLive(); });
+  es.addEventListener("auth_revoked", () => stopLive("Firebase sign-in expired. Live updates stopped."));
+  es.addEventListener("cancel", () => stopLive("Firebase refused the connection (database rules do not allow public reads). Showing the embedded export."));
+  es.onerror = () => {
+    if (es && es.readyState === 2) stopLive("Could not connect to Firebase. Either the database rules do not allow public reads, or this page is opened somewhere that blocks outside connections. Showing the embedded export; try Load JSON or open the file in a normal browser tab.");
+    else $("status").textContent = "Connection lost, reconnecting...";
+  };
+}
+$("live").onclick = () => { if (es) { stopLive("Live updates paused. Showing data as of the last update."); } else startLive(); };
+function setData(obj, src){ ALL = normalize(obj); sourceText = src; render(); }
+setData(EMBEDDED.responses, "Embedded export (Nov 20, 2026)");
+startLive();
+</script>
+</body>
+</html>
