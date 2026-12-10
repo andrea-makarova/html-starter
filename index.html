@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Max UX Research Survey</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -467,7 +466,7 @@
             <button id="qrGotItBtn" onclick="closeQRInstructions()" style="background: #48860A; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; flex-shrink: 0;">Got it</button>
         </div>
     </div>
-    
+
     <div id="deviceWarning" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
         <div style="background: white; border-radius: 12px; padding: 32px; max-width: 400px; margin: 16px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
             <div style="font-size: 48px; margin-bottom: 16px;">💻</div>
@@ -480,19 +479,19 @@
         </div>
         </div>
     </div>
-    
+
     <div id="countryScreen" class="screen active">
         <div class="container">
             <div style="margin-bottom: 24px;">
                 <img src="Logo-drmax.svg" alt="Dr. Max" style="height: 48px;">
             </div>
-            
+
             <h2 style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 16px;">Hello! You have been invited to participate in a UX research test</h2>
-            
+
             <div class="intro-section">
                 <div class="intro-text" id="introText">We're conducting a research study on the Dr. Max online pharmacy to understand how users search and purchase products. Your feedback helps us improve the experience. The test takes about <strong>15 minutes</strong> and is <strong>completely anonymous</strong>.</div>
             </div>
-            
+
             <div style="margin-bottom: 20px; font-size: 16px; font-weight: 600; color: #1f2937;">To continue, please select your country:</div>
             <div class="country-grid" id="countryGrid"></div>
         </div>
@@ -555,11 +554,11 @@
             <div class="task-counter" id="taskCounter" style="display: none;">1 / 3 - Dr. Max usability test</div>
             <h1 id="taskTitle" style="display: none;">Task title</h1>
             <p id="taskDesc" style="font-size: 18px; font-weight: 600; color: #1f2937; margin-bottom: 40px; line-height: 1.6; padding: 20px; background-color: #E8F5E9; border-radius: 8px;">Task description</p>
-            
+
             <button class="btn-primary" id="readyForQuestionsBtn" onclick="showQuestions()" style="width: 100%; margin-bottom: 40px;">Jsem hotový, pojďme na otázky</button>
-            
+
             <div id="formQuestionsContainer">
-            
+
             <div class="form-section">
                 <label class="form-label" id="labelCompleted">Podařilo se mi úkol dokončit?</label>
                 <div class="radio-group">
@@ -568,7 +567,7 @@
                     <label class="radio-item"><input type="radio" name="completed" value="unsure"><span id="optUnsure">Nejsem si jistý</span></label>
                 </div>
             </div>
-            
+
             <div class="form-section">
                 <label class="form-label">
                     <span id="labelSteps">Jakými kroky jsem postupoval/a:</span>
@@ -577,7 +576,7 @@
                 <div class="steps-container" id="stepsContainer"></div>
                 <div class="error-message" id="stepsError">Please fill in at least one step</div>
             </div>
-            
+
             <div class="form-section">
                 <label class="form-label" id="labelTaskDifficulty">Jaká byla obtížnost?</label>
                 <div class="slider-container">
@@ -590,7 +589,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
                 <label class="form-label" id="labelUX">Jaký byl zážitek?</label>
                 <div class="radio-group">
@@ -600,16 +599,16 @@
                     <label class="radio-item"><input type="radio" name="ux" value="confusing"><span id="optConfusing">Matoucí</span></label>
                 </div>
             </div>
-            
+
             <div style="height: 1px; background: #e5e7eb; margin: 32px 0;"></div>
-            
+
             <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
                 <label class="form-label" id="labelAdditionalThoughts">Další poznámky <span style="font-size: 13px; font-weight: 400; color: #9ca3af;">(optional)</span></label>
                 <textarea id="additionalThoughts" placeholder="Máte něco dalšího, co byste chtěli nám sdělit?" style="width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; color: #1f2937; resize: vertical; transition: border-color 0.2s;" onmouseover="this.style.borderColor='#d1d5db'" onmouseout="this.style.borderColor='#e5e7eb'" onfocus="this.style.borderColor='#48860A'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
             </div>
             </div>
             </div>
-            
+
             <div class="button-group">
                 <button class="btn-secondary" id="formBackBtn" onclick="backTask();">Zpět</button>
                 <button class="btn-primary" id="nextBtn" onclick="nextTask()" disabled>Další</button>
@@ -655,7 +654,7 @@
 
         function showDeviceWarning() {
             const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-            
+
             // Only show modal on screens smaller than 768px (phones only)
             // Ignore user agent - viewport width is the primary check
             if (viewportWidth < 768) {
@@ -683,7 +682,7 @@
             const t = translations[currentLang];
             document.getElementById('qrInstructionsTitle').textContent = t.qrHowToScanTitle;
             document.getElementById('qrGotItBtn').textContent = t.qrGotIt;
-            
+
             // Map language codes to image filenames
             const imageMap = {
                 'cs': 'qr_instructions_czech.png',
@@ -692,7 +691,7 @@
                 'pl': 'qr_instructions_polish.png',
                 'it': 'qr_instructions_italian.png'
             };
-            
+
             const imageName = imageMap[currentLang] || 'qr_instructions_czech.png';
             document.getElementById('qrInstructionsImage').src = imageName;
         }
@@ -701,7 +700,7 @@
             const input = document.getElementById('taskDifficultySlider');
             input.value = value;
             updateSliderFill(input);
-            
+
             // Trigger change event for validation
             input.dispatchEvent(new Event('change', { bubbles: true }));
         }
@@ -737,7 +736,7 @@
                 prepTitle: 'Příprava',
                 prepSubtitle: 'Na mobilu naskenuj fotoaparátem:',
                 qrLabel: 'QR kód vytvořený pro:',
-                qrInstructions: ['Na mobile naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začít test" sa to zobrazia pokyny k úlohe', 'Na mobile sa pokús úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
+                qrInstructions: ['Na mobile naskenuj QR kód, nechaj načítať stránku a pokračuj na ďalší bod.', 'Po kliknutí na tlačítko "začít test" se to zobrazí pokyny k úloze', 'Na mobile se pokús úlohu vyriešiť', 'Po vyriešení zapíš na počítači výsledok', 'Pokračuj na ďalšiu úlohu'],
                 instructions: ['Na počítači si přečteš zadání úkolu', 'Na mobilu se pokusíš úkol vyřešit', 'Na počítači zapíšeš výsledek', 'Pokračuješ na další úkol'],
                 tasks: [
                     { title: 'Search and add product to cart', desc: '🛒 Pomocí hledání najdi Ibalgin 200mg a přidej dva do košíku' },
@@ -1074,7 +1073,7 @@
             const instructions = t.qrInstructions || t.instructions;
             let instructionsHTML = `<li style="margin-bottom: 12px; text-align: center;">${instructions[0]}</li>`;
             instructionsHTML += `<li style="margin: 24px 0; display: flex; justify-content: center; list-style: none; text-indent: 0; width: 100%;">
-                    <img id="qrImage" src="qr-code-${currentLang}.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
+                    <img id="qrImage" src="strategia.png" alt="QR Code" style="max-width: 200px; width: 100%; border: 2px solid #48860A; border-radius: 8px; padding: 12px; background: white;">
                 </li>`;
             for (let i = 1; i < instructions.length; i++) {
                 const marginBottom = i === instructions.length - 1 ? '0' : '12px';
@@ -1101,7 +1100,7 @@
             if (document.getElementById('helpStepsLabel')) document.getElementById('helpStepsLabel').textContent = t.labelSteps;
             if (document.getElementById('helpStepsList')) document.getElementById('helpStepsList').innerHTML = t.exampleSteps.map(s => `<li>${s}</li>`).join('');
             if (document.getElementById('stepsError')) document.getElementById('stepsError').textContent = t.stepsError;
-            
+
             // Update navigation buttons
             if (document.getElementById('reqBackBtn')) document.getElementById('reqBackBtn').textContent = t.backBtn;
             if (document.getElementById('reqContinueBtn')) document.getElementById('reqContinueBtn').textContent = t.continueBtn;
@@ -1145,12 +1144,12 @@
             const t = translations[currentLang].tasks[currentTask];
             const tLang = translations[currentLang];
             const progressPercent = ((currentTask + 1) / 3) * 100;
-            
+
             document.getElementById('progressText').textContent = `${currentTask + 1} / 3`;
             document.getElementById('progressBar').style.width = `${progressPercent}%`;
             document.getElementById('taskDesc').textContent = t.desc;
             document.getElementById('nextBtn').textContent = currentTask === 2 ? tLang.submitBtn : tLang.nextBtn;
-            
+
             // Only show first step initially
             document.getElementById('stepsContainer').innerHTML = `
                 <div class="step-input-wrapper">
@@ -1158,33 +1157,33 @@
                     <input type="text" class="step-input" data-step="1" placeholder="${tLang.stepPlaceholder} 1...">
                 </div>
             `;
-            
+
             // Add event listeners for dynamic step display
             attachStepListeners(tLang);
-            
+
             // Hide questions initially
             hideQuestions();
-            
+
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             setDifficulty('3');
             document.getElementById('additionalThoughts').value = '';
             document.getElementById('nextBtn').disabled = true;
             document.getElementById('stepsError').classList.remove('show');
         }
-        
+
         function attachStepListeners(tLang) {
             const stepsContainer = document.getElementById('stepsContainer');
             const existingInputs = document.querySelectorAll('.step-input');
-            
+
             const handleStepInput = function() {
                 const currentStep = parseInt(this.getAttribute('data-step'));
                 const value = this.value.trim();
-                
+
                 // If current step has 3+ characters and next step doesn't exist, add it
                 if (value.length >= 3 && currentStep < 5) {
                     const nextStep = currentStep + 1;
                     const existingNextStep = document.querySelector(`[data-step="${nextStep}"]`);
-                    
+
                     if (!existingNextStep) {
                         const wrapper = document.createElement('div');
                         wrapper.className = 'step-input-wrapper';
@@ -1193,7 +1192,7 @@
                             <input type="text" class="step-input" data-step="${nextStep}" placeholder="${tLang.stepPlaceholder} ${nextStep}...">
                         `;
                         stepsContainer.appendChild(wrapper);
-                        
+
                         // Attach listener to the new input
                         const newInput = wrapper.querySelector('.step-input');
                         newInput.addEventListener('input', handleStepInput);
@@ -1209,11 +1208,11 @@
                         nextStep++;
                     }
                 }
-                
+
                 // Validate form
                 document.getElementById('nextBtn').disabled = !validateFormComplete();
             };
-            
+
             existingInputs.forEach((input) => {
                 input.removeEventListener('input', null);
                 input.addEventListener('input', handleStepInput);
@@ -1226,7 +1225,7 @@
             const uxChecked = document.querySelector('input[name="ux"]:checked');
             const firstStep = document.querySelector('.step-input');
             const firstStepLength = firstStep ? firstStep.value.trim().length : 0;
-            
+
             return completedChecked && taskDifficultySlider && uxChecked && firstStepLength >= 3;
         }
 
@@ -1258,13 +1257,13 @@
 
         function nextTask() {
             const firstStep = document.querySelector('.step-input').value.trim();
-            
+
             // Validate first step has at least 3 characters
             if (firstStep.length < 3) {
                 document.getElementById('stepsError').classList.add('show');
                 return;
             }
-            
+
             document.getElementById('stepsError').classList.remove('show');
             saveCurrentTaskData();
 
@@ -1296,7 +1295,7 @@
             const taskDifficulty = document.getElementById('taskDifficultySlider')?.value;
             const ux = document.querySelector('input[name="ux"]:checked')?.value;
             const additionalThoughts = document.getElementById('additionalThoughts')?.value;
-            
+
             formData[`task_${currentTask}_completed`] = completed;
             formData[`task_${currentTask}_steps`] = steps;
             formData[`task_${currentTask}_taskDifficulty`] = taskDifficulty;
@@ -1306,7 +1305,7 @@
 
         function loadTaskData() {
             const tLang = translations[currentLang];
-            
+
             // Show questions immediately when loading previous task data
             document.getElementById('readyForQuestionsBtn').style.display = 'none';
             document.getElementById('formQuestionsContainer').classList.add('show');
@@ -1366,7 +1365,7 @@
 
             // Re-attach all listeners
             attachStepListeners(tLang);
-            
+
             // Restore additional thoughts
             const additionalThoughts = formData[`task_${currentTask}_additionalThoughts`];
             if (additionalThoughts) {
@@ -1374,7 +1373,7 @@
             } else {
                 document.getElementById('additionalThoughts').value = '';
             }
-            
+
             // Update button state
             document.getElementById('nextBtn').disabled = !validateFormComplete();
         }
@@ -1451,7 +1450,6 @@
             if (lang && translations[lang]) {
                 currentLang = lang;
                 updateLanguage();
-                generateQRCode();
                 goToScreen('formScreen');
                 updateFormUI();
             }
